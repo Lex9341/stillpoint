@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/l10n/l10n.dart';
+import '../../../core/theme/tokens.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/responsive_scaffold.dart';
 
@@ -16,7 +17,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
       l10n.privacyDataStoredOnServer,
       l10n.privacyBackendSync,
       l10n.privacyAccountDeletion,
-      l10n.privacyNoPayments,
+      l10n.privacyVipPurchase,
       l10n.privacyNoAnalytics,
       l10n.privacyLocalDeviceApis,
       l10n.privacyNoSale,
@@ -32,12 +33,12 @@ class PrivacyPolicyScreen extends StatelessWidget {
               l10n.privacyPolicy,
               style: Theme.of(context).textTheme.headlineLarge,
             ),
-            const SizedBox(height: 10),
+            const SizedBox(height: Space.md),
             Text(
               l10n.privacyIntro,
               style: Theme.of(context).textTheme.bodyMedium,
             ),
-            const SizedBox(height: 24),
+            const SizedBox(height: Space.xl),
             AppCard(
               child: Column(
                 children: [
@@ -65,7 +66,7 @@ class _PolicyStatement extends StatelessWidget {
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       Icon(Icons.circle, size: 8, color: Theme.of(context).colorScheme.primary),
-      const SizedBox(width: 12),
+      const SizedBox(width: Space.md),
       Expanded(child: Text(text)),
     ],
   );

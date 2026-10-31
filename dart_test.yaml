@@ -1,0 +1,6 @@
+tags:
+  # Visual review screenshots: platform-dependent rendering and today's date
+  # (Stats), so not part of the normal run. Regenerate with:
+  #   flutter test test/golden --tags golden --run-skipped --update-goldens
+  golden:
+    skip: "Visual review only; run with --tags golden --run-skipped"

@@ -5,6 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'support/ui.dart';
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -14,6 +16,7 @@ void main() {
   });
 
   testWidgets('app launches with four English destinations', (tester) async {
+    usePhoneSurface(tester);
     await AppPreferencesRepository.instance.setLanguage('en');
     await tester.pumpWidget(const FlipFocusApp());
     await tester.pumpAndSettle();
@@ -47,6 +50,7 @@ void main() {
   testWidgets('Russian locale translates navigation and privacy policy', (
     tester,
   ) async {
+    usePhoneSurface(tester);
     await AppPreferencesRepository.instance.setLanguage('ru');
     await tester.pumpWidget(const FlipFocusApp());
     await tester.pumpAndSettle();
@@ -60,9 +64,24 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Настройки'));
     await tester.pumpAndSettle();
+    // Language lives in the "Appearance" section further down.
+    await tester.scrollUntilVisible(
+      find.text('Язык'),
+      200,
+      scrollable: find.byType(Scrollable).last,
+    );
     expect(find.text('Язык'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Политика конфиденциальности'),
+      200,
+      scrollable: find.byType(Scrollable).last,
+    );
     expect(find.text('Политика конфиденциальности'), findsOneWidget);
 
+    // The settings list is taller than the test viewport since the focus
+    // settings were added; bring the privacy entry into view first.
+    await tester.ensureVisible(find.text('Политика конфиденциальности'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Политика конфиденциальности'));
     await tester.pumpAndSettle();
     expect(
@@ -72,7 +91,9 @@ void main() {
       findsOneWidget,
     );
     expect(
-      find.text('Платежи, подписки и покупки VIP недоступны в этой бете.'),
+      find.text(
+        'Flip Focus предлагает одну опциональную разовую покупку (пожизненный VIP) через Google Play. Google Play обрабатывает платёж напрямую — Flip Focus никогда не видит данные вашей карты. Покупка проверяется на серверах Google Play перед разблокировкой VIP. Подписок нет.',
+      ),
       findsOneWidget,
     );
     expect(
@@ -84,6 +105,7 @@ void main() {
   testWidgets('Settings language picker changes the app locale', (
     tester,
   ) async {
+    usePhoneSurface(tester);
     await AppPreferencesRepository.instance.setLanguage('en');
     await tester.pumpWidget(const FlipFocusApp());
     await tester.pumpAndSettle();
@@ -91,6 +113,13 @@ void main() {
     await _tapDestination(tester, 3);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Settings'));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.text('Language'),
+      200,
+      scrollable: find.byType(Scrollable).last,
+    );
+    await tester.ensureVisible(find.text('Language'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Language'));
     await tester.pumpAndSettle();

@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 
+import '../../core/utils/serial_queue.dart';
 import '../local/session_local_storage.dart';
 import '../models/focus_session.dart';
 import '../models/running_checkpoint.dart';
@@ -49,13 +50,54 @@ class SessionRepository extends ChangeNotifier {
   }
 
   Future<void> deleteAllSessions() async {
+    // Capture the ids being wiped *before* clearing so each one can still be
+    // mirrored to the server via onSessionDeleted - otherwise a signed-in
+    // user's "delete all" only clears this device, and the next sync pulls
+    // every "deleted" session right back down from the server.
+    final timerIds = (await getTimerSessions()).map((s) => s.id).toList();
+    final focusIds = (await getFocusSessions()).map((s) => s.id).toList();
     await _storage.clear(SessionLocalStorage.timerKey);
     await _storage.clear(SessionLocalStorage.focusKey);
     notifyListeners();
+    for (final id in timerIds) {
+      onSessionDeleted?.call(id, SessionType.timer);
+    }
+    for (final id in focusIds) {
+      onSessionDeleted?.call(id, SessionType.focus);
+    }
   }
 
-  Future<void> saveCheckpoint(RunningCheckpoint checkpoint) => _storage
-      .writeObject(SessionLocalStorage.checkpointKey, checkpoint.toJson());
+  /// Serializes checkpoint writes and clears so an in-flight checkpoint can
+  /// never land *after* the finished session cleared it (which would
+  /// resurrect a completed session on the next launch).
+  final _checkpoints = SerialQueue();
+
+  Future<void> saveCheckpoint(RunningCheckpoint checkpoint) => _checkpoints.run(
+    () => _storage.writeObject(
+      SessionLocalStorage.checkpointKey,
+      checkpoint.toJson(),
+    ),
+  );
+
+  /// Like [saveCheckpoint] but skips the write if [isCurrent] reports false
+  /// by the time this write reaches the front of the queue. Screens pass a
+  /// closure over their `_saved` flag so a checkpoint snapshot that was taken
+  /// just before the session was saved/cleared is dropped instead of being
+  /// written after the clear and resurrecting the session.
+  Future<void> saveCheckpointIfActive(
+    RunningCheckpoint checkpoint,
+    bool Function() isCurrent,
+  ) => _checkpoints.run(() async {
+    if (!isCurrent()) return;
+    await _storage.writeObject(
+      SessionLocalStorage.checkpointKey,
+      checkpoint.toJson(),
+    );
+  });
+
+  Future<void> clearCheckpoint() => _checkpoints.run(
+    () => _storage.removeObject(SessionLocalStorage.checkpointKey),
+  );
 
   Future<RunningCheckpoint?> readCheckpoint() async {
     final json = await _storage.readObject(SessionLocalStorage.checkpointKey);
@@ -66,9 +108,6 @@ class SessionRepository extends ChangeNotifier {
       return null;
     }
   }
-
-  Future<void> clearCheckpoint() =>
-      _storage.removeObject(SessionLocalStorage.checkpointKey);
 
   /// Saves an unresumed checkpoint as a partial session, then clears it.
   Future<void> discardCheckpointAsPartialSession(
@@ -86,6 +125,8 @@ class SessionRepository extends ChangeNotifier {
           completedSeconds: checkpoint.accumulatedSeconds,
           isFinished: false,
           sessionType: SessionType.timer,
+          tag: checkpoint.tag,
+          interruptions: checkpoint.interruptions,
         ),
       );
     } else {
@@ -100,6 +141,8 @@ class SessionRepository extends ChangeNotifier {
           cyclesCompleted: checkpoint.cyclesCompleted,
           totalFocusCompletedSeconds: checkpoint.focusCompletedSeconds,
           isFinished: false,
+          tag: checkpoint.tag,
+          interruptions: checkpoint.interruptions,
         ),
       );
     }
@@ -108,11 +151,11 @@ class SessionRepository extends ChangeNotifier {
 
   Future<List<TimerSession>> getTimerSessions() async => (await _storage.read(
     SessionLocalStorage.timerKey,
-  )).map(_tryParseTimerSession).nonNulls.toList();
+  )).map(tryParseTimerSession).nonNulls.toList();
 
   Future<List<FocusSession>> getFocusSessions() async => (await _storage.read(
     SessionLocalStorage.focusKey,
-  )).map(_tryParseFocusSession).nonNulls.toList();
+  )).map(tryParseFocusSession).nonNulls.toList();
 
   Future<List<SessionSummary>> getAllSessions() async {
     final timers = await getTimerSessions();
@@ -126,6 +169,8 @@ class SessionRepository extends ChangeNotifier {
           completedSeconds: session.completedSeconds,
           isFinished: session.isFinished,
           type: session.sessionType,
+          tag: session.tag,
+          interruptions: session.interruptions,
         ),
       ),
       ...focuses.map(
@@ -136,6 +181,8 @@ class SessionRepository extends ChangeNotifier {
           completedSeconds: session.totalFocusCompletedSeconds,
           isFinished: session.isFinished,
           type: SessionType.focus,
+          tag: session.tag,
+          interruptions: session.interruptions,
         ),
       ),
     ]..sort((a, b) => b.date.compareTo(a.date));
@@ -202,6 +249,7 @@ class SessionRepository extends ChangeNotifier {
         bestDay = entry.key;
       }
     }
+    final activeDays = byDay.keys.toSet();
     return SessionStatistics(
       todaySeconds: sum(
         sessions.where((session) => !session.date.isBefore(today)),
@@ -218,10 +266,50 @@ class SessionRepository extends ChangeNotifier {
       averagePerDaySeconds: byDay.isEmpty ? 0 : total ~/ byDay.length,
       sessionCount: sessions.length,
       partialCount: sessions.where((session) => !session.isFinished).length,
+      currentStreakDays: _currentStreakDays(activeDays, today),
+      bestStreakDays: _bestStreakDays(activeDays),
+      byDay: byDay,
     );
   }
 
-  TimerSession? _tryParseTimerSession(Map<String, dynamic> json) {
+  /// Counts back from [today] (or, if today has no session yet, from
+  /// yesterday - a missed *today* doesn't zero the streak until tomorrow,
+  /// same convention as most habit-streak counters) while each day in the
+  /// run is present in [activeDays].
+  static int _currentStreakDays(Set<DateTime> activeDays, DateTime today) {
+    var cursor = activeDays.contains(today)
+        ? today
+        : today.subtract(const Duration(days: 1));
+    if (!activeDays.contains(cursor)) {
+      return 0;
+    }
+    var streak = 0;
+    while (activeDays.contains(cursor)) {
+      streak++;
+      cursor = cursor.subtract(const Duration(days: 1));
+    }
+    return streak;
+  }
+
+  static int _bestStreakDays(Set<DateTime> activeDays) {
+    if (activeDays.isEmpty) {
+      return 0;
+    }
+    final sorted = activeDays.toList()..sort();
+    var best = 1;
+    var current = 1;
+    for (var i = 1; i < sorted.length; i++) {
+      current = sorted[i].difference(sorted[i - 1]).inDays == 1
+          ? current + 1
+          : 1;
+      if (current > best) {
+        best = current;
+      }
+    }
+    return best;
+  }
+
+  static TimerSession? tryParseTimerSession(Map<String, dynamic> json) {
     try {
       return TimerSession.fromJson(json);
     } on Object {
@@ -229,7 +317,7 @@ class SessionRepository extends ChangeNotifier {
     }
   }
 
-  FocusSession? _tryParseFocusSession(Map<String, dynamic> json) {
+  static FocusSession? tryParseFocusSession(Map<String, dynamic> json) {
     try {
       return FocusSession.fromJson(json);
     } on Object {

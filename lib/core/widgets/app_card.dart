@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 
+import '../theme/tokens.dart';
+
 class AppCard extends StatelessWidget {
   const AppCard({
     required this.child,
-    this.padding = const EdgeInsets.all(20),
+    this.padding = const EdgeInsets.all(Space.xl),
     super.key,
   });
 

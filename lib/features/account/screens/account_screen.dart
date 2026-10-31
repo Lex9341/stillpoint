@@ -1,3 +1,4 @@
+import '../../../core/theme/tokens.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -25,37 +26,59 @@ class AccountScreen extends StatelessWidget {
           context.l10n.account,
           style: Theme.of(context).textTheme.headlineLarge,
         ),
-        const SizedBox(height: 24),
-        AppCard(
-          child: Row(
-            children: [
-              CircleAvatar(
-                radius: 28,
-                backgroundColor: Theme.of(context).colorScheme.primaryContainer,
-                child: const Icon(Icons.person_outline),
+        const SizedBox(height: Space.xl),
+        ListenableBuilder(
+          listenable: Listenable.merge([
+            AuthRepository.instance,
+            BillingRepository.instance,
+          ]),
+          builder: (context, _) {
+            final auth = AuthRepository.instance;
+            final billing = BillingRepository.instance;
+            final isSignedIn = auth.isSignedIn;
+            final hasVip = billing.hasVip;
+            final title = isSignedIn
+                ? (auth.currentEmail ?? context.l10n.flipFocusUser)
+                : context.l10n.flipFocusUser;
+            final subtitle = isSignedIn
+                ? (hasVip ? context.l10n.vipUnlocked : context.l10n.freePlan)
+                : context.l10n.freePlan;
+            return AppCard(
+              child: Row(
+                children: [
+                  CircleAvatar(
+                    radius: 28,
+                    backgroundColor: Theme.of(
+                      context,
+                    ).colorScheme.primaryContainer,
+                    child: const Icon(Icons.person_outline),
+                  ),
+                  const SizedBox(width: Space.lg),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(title, overflow: TextOverflow.ellipsis),
+                        const SizedBox(height: Space.xs),
+                        Text(subtitle),
+                      ],
+                    ),
+                  ),
+                  Chip(
+                    label: Text(hasVip ? context.l10n.vip : context.l10n.free),
+                  ),
+                ],
               ),
-              const SizedBox(width: 16),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(context.l10n.flipFocusUser),
-                    const SizedBox(height: 4),
-                    Text(context.l10n.freePlan),
-                  ],
-                ),
-              ),
-              Chip(label: Text(context.l10n.free)),
-            ],
-          ),
+            );
+          },
         ),
-        const SizedBox(height: 14),
+        const SizedBox(height: Space.md),
         ListenableBuilder(
           listenable: BillingRepository.instance,
           builder: (context, _) {
             final hasVip = BillingRepository.instance.hasVip;
             return InkWell(
-              borderRadius: BorderRadius.circular(20),
+              borderRadius: BorderRadius.circular(Radii.lg),
               onTap: () => Navigator.of(
                 context,
               ).push(MaterialPageRoute(builder: (_) => const ThemesScreen())),
@@ -63,7 +86,7 @@ class AccountScreen extends StatelessWidget {
                 child: Row(
                   children: [
                     Icon(hasVip ? Icons.auto_awesome : Icons.lock_outline),
-                    const SizedBox(width: 14),
+                    const SizedBox(width: Space.md),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -74,7 +97,7 @@ class AccountScreen extends StatelessWidget {
                                 : context.l10n.vipThemeCollection,
                             style: Theme.of(context).textTheme.titleLarge,
                           ),
-                          const SizedBox(height: 4),
+                          const SizedBox(height: Space.xs),
                           Text(
                             hasVip
                                 ? context.l10n.vipUnlockedDescription
@@ -90,7 +113,7 @@ class AccountScreen extends StatelessWidget {
             );
           },
         ),
-        const SizedBox(height: 28),
+        const SizedBox(height: Space.xxl),
         SectionTitle(context.l10n.personalize),
         AppCard(
           padding: EdgeInsets.zero,
@@ -116,7 +139,7 @@ class AccountScreen extends StatelessWidget {
             ],
           ),
         ),
-        const SizedBox(height: 28),
+        const SizedBox(height: Space.xxl),
         SectionTitle(context.l10n.account),
         const _AccountAuthSection(),
       ],
@@ -192,23 +215,23 @@ class _AccountAuthSectionState extends State<_AccountAuthSection> {
               Row(
                 children: [
                   const Icon(Icons.verified_user_outlined),
-                  const SizedBox(width: 14),
+                  const SizedBox(width: Space.md),
                   Expanded(
                     child: Text(l10n.signedInAs(auth.currentEmail ?? '')),
                   ),
                 ],
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: Space.sm),
               Text(
                 l10n.accountSyncNote,
                 style: Theme.of(context).textTheme.bodySmall,
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: Space.lg),
               SecondaryButton(
                 label: l10n.signOut,
                 onPressed: () => AuthRepository.instance.signOut(),
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: Space.sm),
               TextButton(
                 onPressed: _confirmDeleteAccount,
                 style: TextButton.styleFrom(
@@ -229,32 +252,34 @@ class _AccountAuthSectionState extends State<_AccountAuthSection> {
               _isRegisterMode ? l10n.createAccount : l10n.signIn,
               style: Theme.of(context).textTheme.titleLarge,
             ),
-            const SizedBox(height: 14),
+            const SizedBox(height: Space.md),
             TextField(
               controller: _emailController,
               keyboardType: TextInputType.emailAddress,
               autocorrect: false,
               decoration: InputDecoration(labelText: l10n.email),
             ),
-            const SizedBox(height: 10),
+            const SizedBox(height: Space.md),
             TextField(
               controller: _passwordController,
               obscureText: true,
               decoration: InputDecoration(labelText: l10n.password),
             ),
             if (_errorText != null) ...[
-              const SizedBox(height: 8),
+              const SizedBox(height: Space.sm),
               Text(
                 _errorText!,
-                style: TextStyle(color: Theme.of(context).colorScheme.error),
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  color: Theme.of(context).colorScheme.error,
+                ),
               ),
             ],
-            const SizedBox(height: 16),
+            const SizedBox(height: Space.lg),
             PrimaryButton(
               label: _isRegisterMode ? l10n.createAccount : l10n.signIn,
               onPressed: _isSubmitting ? null : _submit,
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: Space.sm),
             TextButton(
               onPressed: _isSubmitting
                   ? null
@@ -319,7 +344,7 @@ class _DeleteAccountDialogState extends State<_DeleteAccountDialog> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(widget.l10n.deleteAccountConfirmMessage),
-        const SizedBox(height: 12),
+        const SizedBox(height: Space.md),
         TextField(
           controller: _passwordController,
           obscureText: true,
@@ -327,10 +352,12 @@ class _DeleteAccountDialogState extends State<_DeleteAccountDialog> {
           decoration: InputDecoration(labelText: widget.l10n.password),
         ),
         if (_errorText != null) ...[
-          const SizedBox(height: 8),
+          const SizedBox(height: Space.sm),
           Text(
             _errorText!,
-            style: TextStyle(color: Theme.of(context).colorScheme.error),
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+              color: Theme.of(context).colorScheme.error,
+            ),
           ),
         ],
       ],

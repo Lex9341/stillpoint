@@ -1,6 +1,8 @@
 import 'package:flip_focus/data/repositories/app_preferences_repository.dart';
 import 'package:flip_focus/data/models/completion_sound.dart';
 import 'package:flip_focus/features/themes/controllers/theme_controller.dart';
+import 'package:flip_focus/l10n/generated/app_localizations_en.dart';
+import 'package:flip_focus/l10n/generated/app_localizations_ru.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -30,11 +32,11 @@ void main() {
     expect(restored.language, 'ru');
   });
 
-  test('default completion sound preference is soft bell', () async {
+  test('default completion sound preference is Bloom', () async {
     final repository = AppPreferencesRepository();
     await repository.initialize();
 
-    expect(repository.completionSound, CompletionSound.softBell);
+    expect(repository.completionSound, CompletionSound.bloom);
     expect(repository.soundEnabled, isTrue);
   });
 
@@ -60,5 +62,16 @@ void main() {
 
     expect(restored.completionSound, CompletionSound.silent);
     expect(restored.soundEnabled, isFalse);
+  });
+
+  test('completion sound names are localized, not hardcoded English', () {
+    final en = AppLocalizationsEn();
+    final ru = AppLocalizationsRu();
+
+    expect(CompletionSound.softBell.label(en), 'Soft Bell');
+    expect(CompletionSound.softBell.label(ru), 'Мягкий колокольчик');
+    expect(CompletionSound.digitalPing.label(ru), 'Цифровой сигнал');
+    expect(CompletionSound.calmChime.label(ru), 'Спокойный перезвон');
+    expect(CompletionSound.silent.label(ru), 'Без звука');
   });
 }

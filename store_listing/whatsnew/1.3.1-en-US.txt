@@ -1,0 +1,5 @@
+• New timer look: big flip-clock digits, a progress bar and the time it ends
+• Home, Focus and Timers now behave the same: "+1 min" and "+5 min" extend the current session, and leaving the screen no longer stops it
+• New sounds: the gentle but noticeable "Bloom" finish and the "Signal" cue set; sound and vibration live in one settings section
+• "As in system" theme, better contrast, nicer on tablets
+• Flip to focus works as before

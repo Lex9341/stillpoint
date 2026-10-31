@@ -1,14 +1,27 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/l10n/l10n.dart';
+import '../../../core/theme/tokens.dart';
 import '../../../core/utils/time_formatters.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/responsive_scaffold.dart';
 import '../../../data/models/session_summary.dart';
+import '../../../data/models/timer_session.dart';
 import '../../../data/repositories/session_repository.dart';
+import '../../../data/services/session_export_service.dart';
 
-class HistoryScreen extends StatelessWidget {
+enum _HistoryAction { export, import, deleteAll }
+
+class HistoryScreen extends StatefulWidget {
   const HistoryScreen({super.key});
+
+  @override
+  State<HistoryScreen> createState() => _HistoryScreenState();
+}
+
+class _HistoryScreenState extends State<HistoryScreen> {
+  SessionType? _typeFilter;
+  bool? _finishedFilter;
 
   Future<bool> _confirm(
     BuildContext context, {
@@ -71,6 +84,50 @@ class HistoryScreen extends StatelessWidget {
     }
   }
 
+  Future<void> _exportSessions(BuildContext context) async {
+    final l10n = context.l10n;
+    final ok = await SessionExportService.instance.exportSessions();
+    if (!context.mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(ok ? l10n.exportSuccess : l10n.exportFailed)),
+    );
+  }
+
+  Future<void> _importSessions(BuildContext context) async {
+    final l10n = context.l10n;
+    final confirmed = await _confirm(
+      context,
+      title: l10n.importConfirmTitle,
+      message: l10n.importConfirmMessage,
+    );
+    if (!confirmed) return;
+    final result = await SessionExportService.instance.importSessions();
+    if (!context.mounted) return;
+    if (result == null) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.importCancelled)));
+      return;
+    }
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          l10n.importSuccess(result.importedCount, result.skippedCount),
+        ),
+      ),
+    );
+  }
+
+  List<SessionSummary> _applyFilters(List<SessionSummary> sessions) {
+    return sessions
+        .where((session) => _typeFilter == null || session.type == _typeFilter)
+        .where(
+          (session) =>
+              _finishedFilter == null || session.isFinished == _finishedFilter,
+        )
+        .toList();
+  }
+
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(
@@ -82,10 +139,33 @@ class HistoryScreen extends StatelessWidget {
             future: SessionRepository.instance.getAllSessions(),
             builder: (context, snapshot) {
               final hasSessions = (snapshot.data ?? const []).isNotEmpty;
-              return IconButton(
-                icon: const Icon(Icons.delete_sweep_outlined),
-                tooltip: context.l10n.deleteAll,
-                onPressed: hasSessions ? () => _deleteAll(context) : null,
+              return PopupMenuButton<_HistoryAction>(
+                onSelected: (action) {
+                  switch (action) {
+                    case _HistoryAction.export:
+                      _exportSessions(context);
+                    case _HistoryAction.import:
+                      _importSessions(context);
+                    case _HistoryAction.deleteAll:
+                      _deleteAll(context);
+                  }
+                },
+                itemBuilder: (context) => [
+                  PopupMenuItem(
+                    value: _HistoryAction.export,
+                    enabled: hasSessions,
+                    child: Text(context.l10n.export),
+                  ),
+                  PopupMenuItem(
+                    value: _HistoryAction.import,
+                    child: Text(context.l10n.import),
+                  ),
+                  PopupMenuItem(
+                    value: _HistoryAction.deleteAll,
+                    enabled: hasSessions,
+                    child: Text(context.l10n.deleteAll),
+                  ),
+                ],
               );
             },
           ),
@@ -101,11 +181,11 @@ class HistoryScreen extends StatelessWidget {
             if (!snapshot.hasData) {
               return const Center(child: CircularProgressIndicator());
             }
-            final sessions = snapshot.data!;
-            if (sessions.isEmpty) {
+            final allSessions = snapshot.data!;
+            if (allSessions.isEmpty) {
               return Center(
                 child: Padding(
-                  padding: const EdgeInsets.all(24),
+                  padding: const EdgeInsets.all(Space.xl),
                   child: Text(
                     context.l10n.historyEmpty,
                     textAlign: TextAlign.center,
@@ -113,19 +193,96 @@ class HistoryScreen extends StatelessWidget {
                 ),
               );
             }
-            return ListView.separated(
-              itemCount: sessions.length,
-              separatorBuilder: (_, _) => const SizedBox(height: 10),
-              itemBuilder: (context, index) => _HistoryRow(
-                session: sessions[index],
-                onDelete: () => _deleteSession(context, sessions[index]),
-              ),
+            final sessions = _applyFilters(allSessions);
+            return Column(
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(bottom: Space.md),
+                  child: _FilterRow(
+                    typeFilter: _typeFilter,
+                    finishedFilter: _finishedFilter,
+                    onTypeChanged: (value) =>
+                        setState(() => _typeFilter = value),
+                    onFinishedChanged: (value) =>
+                        setState(() => _finishedFilter = value),
+                  ),
+                ),
+                Expanded(
+                  child: sessions.isEmpty
+                      ? Center(
+                          child: Padding(
+                            padding: const EdgeInsets.all(Space.xl),
+                            child: Text(
+                              context.l10n.historyFilterEmpty,
+                              textAlign: TextAlign.center,
+                            ),
+                          ),
+                        )
+                      : ListView.separated(
+                          itemCount: sessions.length,
+                          separatorBuilder: (_, _) =>
+                              const SizedBox(height: Space.md),
+                          itemBuilder: (context, index) => _HistoryRow(
+                            session: sessions[index],
+                            onDelete: () =>
+                                _deleteSession(context, sessions[index]),
+                          ),
+                        ),
+                ),
+              ],
             );
           },
         ),
       ),
     ),
   );
+}
+
+class _FilterRow extends StatelessWidget {
+  const _FilterRow({
+    required this.typeFilter,
+    required this.finishedFilter,
+    required this.onTypeChanged,
+    required this.onFinishedChanged,
+  });
+
+  final SessionType? typeFilter;
+  final bool? finishedFilter;
+  final ValueChanged<SessionType?> onTypeChanged;
+  final ValueChanged<bool?> onFinishedChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Wrap(
+      spacing: 8,
+      runSpacing: 8,
+      children: [
+        FilterChip(
+          label: Text(l10n.focus),
+          selected: typeFilter == SessionType.focus,
+          onSelected: (selected) =>
+              onTypeChanged(selected ? SessionType.focus : null),
+        ),
+        FilterChip(
+          label: Text(l10n.timer),
+          selected: typeFilter == SessionType.timer,
+          onSelected: (selected) =>
+              onTypeChanged(selected ? SessionType.timer : null),
+        ),
+        FilterChip(
+          label: Text(l10n.finished),
+          selected: finishedFilter == true,
+          onSelected: (selected) => onFinishedChanged(selected ? true : null),
+        ),
+        FilterChip(
+          label: Text(l10n.partial),
+          selected: finishedFilter == false,
+          onSelected: (selected) => onFinishedChanged(selected ? false : null),
+        ),
+      ],
+    );
+  }
 }
 
 class _HistoryRow extends StatelessWidget {
@@ -142,7 +299,10 @@ class _HistoryRow extends StatelessWidget {
         : '${formatDuration(session.completedSeconds, l10n)} / '
               '${formatDuration(session.plannedSeconds, l10n)}';
     return AppCard(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+      padding: const EdgeInsets.symmetric(
+        horizontal: Space.md,
+        vertical: Space.xs,
+      ),
       child: ListTile(
         leading: Icon(
           session.type.name == 'focus'

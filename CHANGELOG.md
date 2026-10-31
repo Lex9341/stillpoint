@@ -1,6 +1,36 @@
 # Changelog
 
-## Unreleased
+## v1.1.0 - Flip, Goals and Growth
+
+- Added **flip to focus**: with flip mode on (Settings, default on for phones), a session waits until the phone lies face down, pauses and counts an interruption when it is picked up during focus, and resumes when it is put back down. The screen goes black while face down. Breaks are never interrupted. Finished screens show the interruption count.
+- Added **background session notifications**: when the app leaves the foreground mid-session, a live system countdown plus break/back-to-focus/finish alerts are scheduled, and cancelled on return. Previously Android could freeze the app and the end-of-session sound never played. Alerts use exact alarms when "Alarms & reminders" is allowed (the app explains this once) and fall back to inexact delivery otherwise. The in-app sound is skipped while a system alert is responsible, so it never rings twice.
+- Fixed: the three completion sounds peaked at about -40 dBFS and were barely audible on phones; all sounds are now normalized to -3 dBFS.
+- Added a **daily goal** (home screen ring, configurable or off) and a **daily reminder** that only fires on days the goal isn't met yet, mentioning the current streak.
+- Added **session labels** (Work / Study / Reading built in, custom labels) with a per-label breakdown in Stats. Free: up to 5 labels; VIP: unlimited.
+- Added **achievements** (15, derived from history so they never drift from the data) with an unlock toast; existing users aren't flooded with toasts for what they had already earned.
+- Added **share my week**: a generated image card with this week's total, a 7-day chart and the streak, shared with a store link.
+- Added an Android **home-screen widget**: today's progress toward the goal, streak, and a one-tap start for the last timer length.
+- Added an in-app **review prompt**, asked once, right after the third finished session.
+- **VIP** now unlocks Amber Gold plus two new themes (Forest Night, Ocean Deep), two new completion sounds (Singing bowl, Wood block) and unlimited labels. VIP themes are listed (locked) for everyone so users can see what the purchase includes.
+- Added **Spanish, Portuguese, German, Turkish, Indonesian, Hindi, French and Simplified Chinese**; a test now keeps every language in sync with the English template. (Play Console's automatic translation only covers Android string resources, not the Flutter UI, so these are shipped in the app instead.)
+- "Pomodoro" is now mentioned in the focus description and share texts (main store search term for this category).
+- Privacy policy (in-app and PRIVACY.md) updated for flip mode, notifications, exact alarms, the widget and synced labels.
+
+## Unreleased (before v1.1.0)
+
+- Fixed: the in-app Privacy Policy screen told users "Payments, subscriptions, and VIP purchases are not available in this beta" - false, since VIP billing is fully implemented and live. Rewrote it to accurately describe the one-time Google Play purchase, and added the missing disclosure that purchase token/product id/entitlement status are stored server-side for VIP buyers.
+- Hardened `SessionLocalStorage.append` to upsert by id instead of always prepending - not reachable today (every session id comes from a fresh start timestamp), but would have silently duplicated history entries once import/export (already on the backlog) lets the same id be saved twice.
+
+- Redesigned the shared UI system (`AppTheme`, buttons, cards, chips, inputs, nav bar, list tiles): every one of the 4 themes now goes through one builder, so they all get the same complete type scale and component styling - previously only `dark` defined a text theme, input theme, and nav bar theme at all, and `softLight`/`cleanGrey`/`amberGold` silently fell back to plain Material defaults. Cards now have a subtle hairline border instead of being flat color fills.
+- Fixed: the fullscreen timer and focus screens completely ignored the selected theme - background and the giant countdown clock's text color were hardcoded to the `dark` theme's colors. On `softLight` this made the clock nearly unreadable (near-white text on its own hardcoded dark background, clashing with everything else on screen). All 4 themes now render correctly there.
+
+- Fixed: resuming a timer/focus session that was paused when the app died no longer force-starts it running again - `wasRunning` on the checkpoint is now actually respected.
+- Fixed: "Delete all sessions" now mirrors every deleted id to the server for signed-in users, so they don't silently come back on the next sync.
+- Fixed: a revoked VIP entitlement (refund, failed re-verification) now immediately stops applying the Amber Gold theme instead of continuing to render it forever; re-granting VIP re-applies it automatically with no action needed.
+- Fixed: VIP status no longer leaks across sign-out/sign-in - it's cleared on sign-out and account deletion, and refreshed for the account actually being signed into (previously a stale cached value from a prior session/account could persist until the next cold app launch).
+- Fixed: "Test sound" and every completion sound name (Soft Bell, Digital Ping, Calm Chime, Silent) were hardcoded in English and showed up untranslated in the Russian UI; both are now localized.
+- Housekeeping: bumped `package_info_plus`/`intl` patch versions, which removes half of the Kotlin-Gradle-Plugin deprecation warning at build time; the remainder (`wakelock_plus`) is blocked on that package's own upstream migration, not something fixable here (see BACKLOG.md).
+- Housekeeping: completed the two outstanding pre-release security reviews from BACKLOG.md (auth/billing implementation, and the refresh-token rotation/reuse-detection design) - both reviewed sound, see BACKLOG.md for details.
 
 - Moved onto `~/Projects/platform-server`, a shared multi-tenant backend (Node/Express/PostgreSQL/Prisma) instead of a Flip-Focus-specific server: email/password accounts, rotating refresh tokens, generic session history sync, account deletion, and Google Play Billing purchase verification. See `platform-server/README.md`. Accounts remain fully optional; the app works offline without one.
 - Added real sign-in/create-account UI, session sync to the backend when signed in, and a "Delete account" flow (Account screen).

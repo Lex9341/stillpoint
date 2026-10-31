@@ -4,6 +4,7 @@
   "home": "Home",
   "focus": "Focus",
   "stats": "Stats",
+  "statsLoadFailed": "Couldn't load statistics.",
   "account": "Account",
   "themes": "Themes",
   "settings": "Settings",
@@ -25,6 +26,11 @@
   "free": "FREE",
   "vip": "VIP",
   "sound": "Sound",
+  "testSound": "Test sound",
+  "soundSoftBell": "Soft Bell",
+  "soundDigitalPing": "Digital Ping",
+  "soundCalmChime": "Calm Chime",
+  "soundSilent": "Silent",
   "vibration": "Vibration",
   "keepScreenAwake": "Keep screen awake",
   "privacyPolicy": "Privacy Policy",
@@ -42,16 +48,31 @@
   "cancel": "Cancel",
   "set": "Set",
   "completedTimeEmpty": "Your completed time will appear here.",
-  "focusDescription": "Focused time followed by a quiet break.",
+  "focusDescription": "Pomodoro cycles: focused time followed by a short break.",
   "sessionPlan": "Session plan",
   "cycleProgress": "Cycle {current} of {total}",
-  "@cycleProgress": {"placeholders": {"current": {"type": "int"}, "total": {"type": "int"}}},
+  "@cycleProgress": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "sessionComplete": "Session complete",
   "focusComplete": "Focus complete",
   "statsDescription": "Time as it happened. Nothing more, nothing less.",
   "bestDay": "Best day",
   "bestDayWithDate": "Best day · {date}",
-  "@bestDayWithDate": {"placeholders": {"date": {"type": "String"}}},
+  "@bestDayWithDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "averagePerActiveDay": "Average per active day",
   "sessions": "Sessions",
   "partialSessions": "Partial sessions",
@@ -62,34 +83,72 @@
   "softLight": "Soft Light",
   "cleanGrey": "Clean Grey",
   "amberGold": "Amber Gold",
-  "vipThemeCollection": "VIP theme collection",
+  "vipThemeCollection": "Flip Focus VIP",
   "upgradeToVip": "Unlock VIP",
   "vipUnlocked": "VIP unlocked",
-  "vipDescriptionReal": "Unlock the Amber Gold theme with a one-time purchase.",
-  "vipUnlockedDescription": "The Amber Gold theme is available in Personalize → Themes.",
+  "vipDescriptionReal": "One-time purchase. Unlocks premium themes, extra sounds and unlimited labels.",
+  "vipUnlockedDescription": "Premium themes are in Personalize → Themes, extra sounds in Settings → Sound, and labels are unlimited.",
   "signInToUpgrade": "Sign in to your account first to purchase VIP.",
   "purchasePending": "Finishing purchase...",
   "localDataOnly": "Local data only",
   "privacyIntro": "This policy describes how Flip Focus handles data in the current beta.",
   "privacyAccountsOptional": "Creating an account is optional. Flip Focus works fully offline without one.",
   "privacyLocalStorage": "Timer sessions, focus sessions, statistics, theme, language, and settings always stay on the user's device first, whether or not an account exists.",
-  "privacyDataStoredOnServer": "If you create an account, the server stores your email address, a hashed password (never the plain-text password), and your timer/focus session history.",
+  "privacyDataStoredOnServer": "If you create an account, the server stores your email address, a hashed password (never the plain-text password), your timer/focus session history including the labels you give sessions, and - only if you buy VIP - your purchase token, product id, and entitlement status.",
   "privacyBackendSync": "Signed-in sessions sync to our server so your history is available if you sign in on another device. This only happens after you explicitly create an account or sign in.",
   "privacyAccountDeletion": "You can permanently delete your account and all of its server-side data at any time from Account -> Delete account.",
-  "privacyNoPayments": "Payments, subscriptions, and VIP purchases are not available in this beta.",
+  "privacyVipPurchase": "Flip Focus offers one optional one-time purchase (VIP lifetime unlock) through Google Play. Google Play handles your payment directly - Flip Focus never sees your card details. The purchase is verified with Google Play's servers before VIP is unlocked. No subscriptions are offered.",
   "privacyNoAnalytics": "The app does not include analytics or crash reporting.",
-  "privacyLocalDeviceApis": "Sound, vibration, and keep-screen-awake use local device APIs where supported.",
-  "privacyFutureFeatures": "If payments, analytics, or crash reporting are added later, this policy must be updated first.",
+  "privacyLocalDeviceApis": "Sound, vibration, keep-screen-awake, notifications, the home-screen widget and the motion sensor (for flip mode) use local device APIs. Motion data is read only while a session screen is open, is processed on the device and is never stored or sent.",
+  "privacyFutureFeatures": "If analytics or crash reporting are ever added, this policy will be updated first.",
   "privacyNoSale": "The app does not sell personal data.",
   "privacyFutureUpdate": "You can delete local data on this device by clearing app data or uninstalling the app; this is separate from deleting your account on the server.",
   "durationMinutes": "{count, plural, =0{0 min} =1{1 min} other{{count} min}}",
-  "@durationMinutes": {"placeholders": {"count": {"type": "int"}}},
+  "@durationMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "currentStreak": "Current streak",
+  "bestStreak": "Best streak",
+  "streakDaysValue": "{count, plural, =0{0 days} =1{1 day} other{{count} days}}",
+  "@streakDaysValue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dailyFocusTime": "Daily focus time (30 days)",
   "durationHours": "{count, plural, =1{1 h} other{{count} h}}",
-  "@durationHours": {"placeholders": {"count": {"type": "int"}}},
+  "@durationHours": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "durationHoursMinutes": "{hours} h {minutes} min",
-  "@durationHoursMinutes": {"placeholders": {"hours": {"type": "int"}, "minutes": {"type": "int"}}},
+  "@durationHoursMinutes": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
   "minutesValue": "{count} min",
-  "@minutesValue": {"placeholders": {"count": {"type": "int"}}},
+  "@minutesValue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "customTimeInvalid": "Enter a number between 1 and 1440.",
   "history": "History",
   "viewAll": "View all",
@@ -102,6 +161,30 @@
   "sessionDeleted": "Session deleted",
   "allSessionsDeleted": "All sessions deleted",
   "historyEmpty": "No sessions yet. Finished and stopped sessions appear here.",
+  "historyFilterEmpty": "No sessions match these filters.",
+  "export": "Export",
+  "import": "Import",
+  "exportSuccess": "Sessions exported.",
+  "exportFailed": "Export failed.",
+  "importConfirmTitle": "Import sessions?",
+  "importConfirmMessage": "Sessions from the chosen file will be added to your local history. Sessions already present (by id) are skipped.",
+  "importSuccess": "{imported, plural, =0{No new sessions} =1{1 session} other{{imported} sessions}} imported, {skipped} skipped.",
+  "@importSuccess": {
+    "placeholders": {
+      "imported": {
+        "type": "int"
+      },
+      "skipped": {
+        "type": "int"
+      }
+    }
+  },
+  "importFailed": "Import failed.",
+  "importCancelled": "Import cancelled.",
+  "addPreset": "Add preset",
+  "presetAlreadyExists": "That preset already exists.",
+  "presetRemoved": "Preset removed.",
+  "undo": "Undo",
   "resumeSessionTitle": "Continue your session?",
   "resumeSessionMessage": "Flip Focus found an unfinished session that didn't get saved last time.",
   "resumeAction": "Continue",
@@ -113,11 +196,870 @@
   "alreadyHaveAccount": "Already have an account? Sign in",
   "needAccount": "Need an account? Create one",
   "signedInAs": "Signed in as {email}",
-  "@signedInAs": {"placeholders": {"email": {"type": "String"}}},
+  "@signedInAs": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
   "signOut": "Sign out",
   "accountSyncNote": "Sessions saved from now on will sync to your account across devices.",
   "deleteAccount": "Delete account",
   "deleteAccountConfirmTitle": "Delete your account?",
   "deleteAccountConfirmMessage": "This permanently deletes your account and all sessions stored on the server. Local history on this device is not affected unless you also clear it from History. Enter your password to confirm.",
-  "accountDeleted": "Account deleted."
+  "accountDeleted": "Account deleted.",
+  "notifTimerRunningTitle": "Timer running",
+  "notifFocusRunningTitle": "Focus in progress",
+  "notifBreakRunningTitle": "Break in progress",
+  "notifRunningBody": "Tap to return to Flip Focus",
+  "notifBreakStartedTitle": "Focus block {cycle} of {total} done",
+  "@notifBreakStartedTitle": {
+    "placeholders": {
+      "cycle": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "notifBreakStartedBody": "Time for a break: stand up, stretch, breathe.",
+  "notifFocusStartedTitle": "Break over: focus block {cycle} of {total}",
+  "@notifFocusStartedTitle": {
+    "placeholders": {
+      "cycle": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "notifFocusStartedBody": "Flip your phone face down and get back to it.",
+  "notifFinishedTitle": "Session complete",
+  "notifFinishedBody": "Great work! Your focus time is saved.",
+  "reminderTitle": "Time to focus",
+  "reminderBody": "A short focus session today keeps the habit going.",
+  "reminderGoalBody": "Today's goal: {minutes} min of focus.",
+  "@reminderGoalBody": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "reminderStreakBody": "{days, plural, =1{Keep your 1-day streak going!} other{Keep your {days}-day streak going!}}",
+  "@reminderStreakBody": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "notificationsSetting": "Session notifications",
+  "notificationsSettingSubtitle": "Countdown and alerts while the app is in background",
+  "exactAlarmsSetting": "Precise alerts",
+  "exactAlarmsOn": "Alerts fire exactly on time",
+  "exactAlarmsOff": "Allow so battery saving can't delay alerts",
+  "exactAlarmDialogTitle": "Get alerts exactly on time",
+  "exactAlarmDialogBody": "To save battery, Android may delay the end-of-session alert by several minutes. Allow “Alarms & reminders” for Flip Focus so it rings on time.",
+  "allowAction": "Allow",
+  "notNowAction": "Not now",
+  "flipModeSetting": "Flip to focus",
+  "flipModeSettingSubtitle": "Starts when the phone is face down, pauses when it's picked up",
+  "dailyGoalSetting": "Daily goal",
+  "dailyGoalOff": "Off",
+  "remindersSetting": "Daily reminder",
+  "reminderTimeSetting": "Reminder time",
+  "flipToStartTitle": "Flip your phone face down",
+  "flipToStartBody": "The timer starts as soon as the screen faces the table.",
+  "startWithoutFlip": "Start without flipping",
+  "phonePickedUpTitle": "Phone picked up",
+  "phonePickedUpBody": "Focus is paused. Flip the phone back down to continue.",
+  "interruptionsValue": "{count, plural, =0{No interruptions} =1{1 interruption} other{{count} interruptions}}",
+  "@interruptionsValue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "goalProgress": "{done} of {goal} min",
+  "@goalProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "goal": {
+        "type": "int"
+      }
+    }
+  },
+  "goalReached": "Goal reached!",
+  "goalRemaining": "{minutes} min to go",
+  "@goalRemaining": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "focusedTodayValue": "{minutes} min focused today",
+  "@focusedTodayValue": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "setDailyGoal": "Set a daily goal",
+  "tagLabel": "Label",
+  "tagNone": "No label",
+  "tagWork": "Work",
+  "tagStudy": "Study",
+  "tagReading": "Reading",
+  "addTag": "New label",
+  "tagNameHint": "Label name",
+  "tagDuplicate": "That label already exists",
+  "tagInvalid": "Enter 1 to 24 characters",
+  "tagLimitReached": "The free version has up to {limit} labels. VIP removes the limit.",
+  "@tagLimitReached": {
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "removeTagTitle": "Remove label “{name}”?",
+  "@removeTagTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "removeTagMessage": "Past sessions keep their label.",
+  "removeAction": "Remove",
+  "byTagTitle": "By label",
+  "achievementsTitle": "Achievements",
+  "achievementUnlocked": "Achievement unlocked: {name}",
+  "@achievementUnlocked": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "achievementsProgress": "{unlocked} of {total}",
+  "@achievementsProgress": {
+    "placeholders": {
+      "unlocked": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "achFirstFocus": "First focus",
+  "achFirstFocusDesc": "Finish your first session",
+  "achSessions10": "Warming up",
+  "achSessions10Desc": "Finish 10 sessions",
+  "achSessions50": "Regular",
+  "achSessions50Desc": "Finish 50 sessions",
+  "achSessions100": "Centurion",
+  "achSessions100Desc": "Finish 100 sessions",
+  "achHours1": "First hour",
+  "achHours1Desc": "Focus for 1 hour in total",
+  "achHours10": "Ten hours",
+  "achHours10Desc": "Focus for 10 hours in total",
+  "achHours50": "Deep diver",
+  "achHours50Desc": "Focus for 50 hours in total",
+  "achHours100": "Master of focus",
+  "achHours100Desc": "Focus for 100 hours in total",
+  "achStreak3": "On a roll",
+  "achStreak3Desc": "Focus 3 days in a row",
+  "achStreak7": "Week strong",
+  "achStreak7Desc": "Focus 7 days in a row",
+  "achStreak30": "Unstoppable",
+  "achStreak30Desc": "Focus 30 days in a row",
+  "achDeepWork": "Deep work",
+  "achDeepWorkDesc": "Finish a single session of 60+ minutes",
+  "achEarlyBird": "Early bird",
+  "achEarlyBirdDesc": "Finish a session before 9 AM",
+  "achNightOwl": "Night owl",
+  "achNightOwlDesc": "Finish a session after 10 PM",
+  "achGoalWeek": "Goal getter",
+  "achGoalWeekDesc": "Reach your daily goal on 7 days",
+  "shareWeek": "Share my week",
+  "shareAction": "Share",
+  "shareCardTitle": "My focus week",
+  "shareCardFooter": "Flip Focus · Pomodoro & focus timer",
+  "shareText": "My focus week in Flip Focus: {hours}. Try it:",
+  "@shareText": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "shareFailed": "Couldn't share right now",
+  "forestNight": "Forest Night",
+  "oceanDeep": "Ocean Deep",
+  "soundSingingBowl": "Singing bowl",
+  "soundWoodBlock": "Wood block",
+  "vipOnly": "Available with VIP",
+  "vipBenefitThemes": "3 premium themes",
+  "vipBenefitSounds": "2 extra completion sounds",
+  "vipBenefitTags": "Unlimited session labels",
+  "widgetStart": "Start {minutes} min",
+  "@widgetStart": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "restorePurchases": "Restore purchases",
+  "vipPendingPayment": "Payment is pending. VIP unlocks automatically once Google confirms it.",
+  "vipNotFound": "No VIP purchase found on this Google account.",
+  "upgradeToVipPrice": "Unlock VIP · {price}",
+  "@upgradeToVipPrice": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "storeUnavailable": "Google Play is not available on this device.",
+  "vipUnavailable": "VIP is not available for purchase yet.",
+  "vipOneTime": "One-time purchase. No subscription.",
+  "purchaseFailed": "The purchase did not go through.",
+  "modeCountdown": "Timer",
+  "modeStopwatch": "Stopwatch",
+  "modePomodoro": "Pomodoro",
+  "modeInterval": "Intervals",
+  "modeMulti": "Multi-timer",
+  "modeScenario": "Scenario",
+  "stageTimer": "Timer",
+  "stagePrepare": "Get ready",
+  "stageWork": "Work",
+  "stageRest": "Rest",
+  "stageLongRest": "Long break",
+  "stageCooldown": "Cool-down",
+  "stageWarmUp": "Warm-up",
+  "stageLearn": "Learn",
+  "stageReview": "Review",
+  "stageSet": "Set",
+  "stageInhale": "Inhale",
+  "stageHold": "Hold",
+  "stageExhale": "Exhale",
+  "stageSettle": "Settle in",
+  "stageMeditate": "Meditate",
+  "stageReturn": "Come back",
+  "stageStretch": "Stretch",
+  "stagePlanDay": "Plan the day",
+  "stageRead": "Read",
+  "stageRound": "Round",
+  "categoryWork": "Work",
+  "categoryStudy": "Study",
+  "categorySport": "Sport",
+  "categoryCooking": "Cooking",
+  "categoryRest": "Rest",
+  "categorySleep": "Sleep",
+  "categoryMeditation": "Meditation",
+  "categoryGames": "Games",
+  "categoryHome": "Home",
+  "categoryOther": "Other",
+  "statusReady": "Ready",
+  "statusRunning": "Running",
+  "statusPaused": "Paused",
+  "statusWaiting": "Waiting for you",
+  "statusFinished": "Finished",
+  "reasonCompleted": "Completed",
+  "reasonStopped": "Stopped early",
+  "tplPomodoro": "Classic Pomodoro",
+  "tplPomodoroDesc": "4 × 25 min work with 5 min breaks, then a 15 min break",
+  "tplDeepWork": "Deep work",
+  "tplDeepWorkDesc": "3 × 50 min of focus with 10 min breaks",
+  "tplStudy": "Study session",
+  "tplStudyDesc": "3 × 45 min learning blocks and a 15 min review",
+  "tplHiit": "HIIT",
+  "tplHiitDesc": "Warm-up, 10 rounds of 40 s work / 20 s rest, cool-down",
+  "tplTabata": "Tabata",
+  "tplTabataDesc": "8 rounds of 20 s all-out / 10 s rest",
+  "tplStrength": "Strength sets",
+  "tplStrengthDesc": "5 sets with 90 s rest; waits for you after each set",
+  "tplEggs": "Boiled eggs",
+  "tplEggsDesc": "Medium-boiled; a reminder one minute before",
+  "tplTea": "Tea",
+  "tplPasta": "Pasta",
+  "tplBreathing": "Box breathing",
+  "tplBreathingDesc": "Inhale, hold, exhale, hold — 4 s each, 8 rounds",
+  "tplMeditation": "Meditation",
+  "tplMeditationDesc": "10 minutes with a gentle start and end",
+  "tplNap": "Power nap",
+  "tplNapDesc": "20 minutes, so you wake up fresh",
+  "tplSleep": "Wind down",
+  "tplSleepDesc": "30 minutes to unwind before sleep",
+  "tplMorning": "Morning routine",
+  "tplMorningDesc": "Stretch, plan the day, read",
+  "tplGameRounds": "Game rounds",
+  "tplGameRoundsDesc": "3 rounds of 3 min; waits between rounds",
+  "tplCleaning": "Quick tidy-up",
+  "tplCleaningDesc": "15 minutes of focused cleaning",
+  "timeRemaining": "{time} remaining",
+  "@timeRemaining": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "elapsedTime": "{time} elapsed",
+  "@elapsedTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "resetAction": "Reset",
+  "resetTimerTitle": "Reset this timer?",
+  "resetTimerMessage": "It goes back to the start. Time spent so far is saved to history.",
+  "finishAction": "Finish",
+  "finishTimerTitle": "Finish now?",
+  "finishTimerMessage": "The timer stops and is saved to history as stopped early.",
+  "nextAction": "Next",
+  "repeatAction": "Repeat",
+  "lapAction": "Lap",
+  "minusMinute": "−1 min",
+  "plusMinute": "+1 min",
+  "plusFiveMinutes": "+5 min",
+  "skipStage": "Skip",
+  "fullscreen": "Fullscreen",
+  "exitFullscreen": "Exit fullscreen",
+  "holdToReset": "Press and hold to reset",
+  "pomodoroSessionOf": "Session {current} of {total}",
+  "@pomodoroSessionOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "pomodoroDone": "{count} sessions done",
+  "@pomodoroDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "roundOf": "Round {current} of {total}",
+  "@roundOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "cycleOf": "Cycle {current} of {total}",
+  "@cycleOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "cycleNumber": "Cycle {current}",
+  "@cycleNumber": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      }
+    }
+  },
+  "nextStage": "Next: {name}, {duration}",
+  "@nextStage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "overallProgress": "Overall progress",
+  "totalLeft": "{time} left in total",
+  "@totalLeft": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "lapNumber": "Lap {number}",
+  "@lapNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "lapsTitle": "{count, plural, =1{1 lap} other{{count} laps}}",
+  "@lapsTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "lapTime": "Lap",
+  "lapTotal": "Total",
+  "lapDiff": "Difference",
+  "lapBest": "Best",
+  "lapWorst": "Slowest",
+  "lapAverage": "Average",
+  "noLapsYet": "Press Lap to record split times.",
+  "sortByNumber": "Sort by number",
+  "sortByLapTime": "Sort by lap time",
+  "copyAction": "Copy",
+  "copied": "Copied",
+  "renameAction": "Rename",
+  "timerNameHint": "Name (optional)",
+  "save": "Save",
+  "ok": "OK",
+  "timerGone": "This timer is no longer running.",
+  "tooManyTimers": "Too many timers. Remove finished ones first.",
+  "durationSeconds": "{count} s",
+  "@durationSeconds": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "unitHours": "hours",
+  "unitMinutes": "min",
+  "unitSeconds": "sec",
+  "increase": "Increase",
+  "decrease": "Decrease",
+  "tapToType": "Tap to type a duration",
+  "enterDuration": "Enter duration",
+  "typeDigits": "Type digits",
+  "keypadHint": "Digits fill from the right: 1 5 3 0 = 15:30",
+  "clearAction": "Clear",
+  "deleteDigit": "Delete digit",
+  "timerDoneTitle": "{name} is done",
+  "@timerDoneTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "timerDoneBody": "Open the app to repeat, extend or close it.",
+  "stageEndedTitle": "{name}: stage over",
+  "@stageEndedTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "stageWaitingBody": "Tap Next in the app to continue.",
+  "nextStageStarted": "Next stage started",
+  "packMinimal": "Minimal",
+  "packDigital": "Digital",
+  "packSoft": "Soft",
+  "packSport": "Sport",
+  "eventStart": "Start",
+  "eventWarning": "Warning before end",
+  "eventLastSeconds": "Last 3 seconds",
+  "eventFinish": "Finish",
+  "eventWorkStart": "Work starts",
+  "eventRestStart": "Rest starts",
+  "ringThin": "Thin",
+  "ringThick": "Thick",
+  "ringDouble": "Double",
+  "ringMinimal": "Minimal",
+  "ringGlow": "Glow",
+  "timersTab": "Timers",
+  "activeSessionsAction": "Active timers",
+  "libraryAction": "Library",
+  "historyStatsAction": "Timer history & stats",
+  "timerSettingsAction": "Timer settings",
+  "importExportAction": "Import / export",
+  "newTimerAction": "New timer",
+  "quickPresetsTitle": "Quick presets",
+  "editPresetsAction": "Edit presets",
+  "addPresetAction": "Add preset",
+  "presetLabelHint": "Label (optional)",
+  "presetLimitReached": "You can keep up to 30 presets.",
+  "suggestedTitle": "Suggested for you",
+  "suggestionReason": "Started {count} times",
+  "@suggestionReason": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "suggestionsExplain": "Suggestions come only from timers you start here and stay on this device.",
+  "nameLabel": "Name",
+  "categoryLabel": "Category",
+  "repeatLabel": "Repeat",
+  "repeatOnce": "Once",
+  "repeatTimes": "{count} times",
+  "@repeatTimes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "repeatForever": "Until stopped",
+  "warningsLabel": "Warn before the end",
+  "customWarning": "Custom…",
+  "setDurationFirst": "Set a duration first.",
+  "pomodoroWorkLabel": "Work",
+  "pomodoroShortLabel": "Short break",
+  "pomodoroLongLabel": "Long break",
+  "pomodoroBeforeLongLabel": "Sessions before a long break",
+  "pomodoroCyclesLabel": "Cycles",
+  "autoStartNextLabel": "Start the next stage automatically",
+  "projectLabel": "Project",
+  "taskLabel": "Current task",
+  "todayWork": "Today: {duration} of work",
+  "@todayWork": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "skipBreakAction": "Skip break",
+  "endCycleAction": "End cycle",
+  "workoutsTitle": "Workouts",
+  "newWorkoutAction": "New workout",
+  "stagesCount": "{count, plural, =1{1 stage} other{{count} stages}}",
+  "@stagesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "foreverLabel": "repeats until stopped",
+  "multiEmpty": "No timers yet. Add several to run them side by side — each one is independent.",
+  "addTimerAction": "Add timer",
+  "searchTimersHint": "Search timers",
+  "pauseAllAction": "Pause all",
+  "colorLabel": "Color",
+  "showAllTimers": "Back to setup",
+  "currentTimerTitle": "Current timer",
+  "otherRunningCount": "{count, plural, =1{1 more timer running} other{{count} more timers running}}",
+  "@otherRunningCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "activeSessionsTitle": "Active timers",
+  "noActiveTimers": "Nothing is running right now.",
+  "nextToFinish": "Next to finish: {name} in {time}",
+  "@nextToFinish": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "activeSummary": "{running} running · {paused} paused",
+  "@activeSummary": {
+    "placeholders": {
+      "running": {
+        "type": "int"
+      },
+      "paused": {
+        "type": "int"
+      }
+    }
+  },
+  "sortByEndTime": "Sort by end time",
+  "groupByCategory": "Group by category",
+  "clearFinishedAction": "Clear finished",
+  "libraryTitle": "Library",
+  "templatesTitle": "Templates",
+  "myProgramsTitle": "My programs",
+  "favoritesTitle": "Favorites",
+  "allFilter": "All",
+  "searchProgramsHint": "Search by name",
+  "newProgramAction": "New program",
+  "editAction": "Edit",
+  "duplicateAction": "Duplicate",
+  "deleteProgramTitle": "Delete “{name}”?",
+  "@deleteProgramTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteProgramMessage": "Timers already running from it keep going.",
+  "addFavoriteAction": "Add to favorites",
+  "removeFavoriteAction": "Remove from favorites",
+  "copyName": "{name} (copy)",
+  "@copyName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "emptyLibrary": "Nothing matches. Try another search or category.",
+  "saveAsProgramAction": "Save as program",
+  "programSaved": "Saved to your library",
+  "moveAction": "Move to category",
+  "editorNewTitle": "New program",
+  "editorEditTitle": "Edit program",
+  "descriptionLabel": "Description",
+  "iconLabel": "Icon",
+  "typeLabel": "Type",
+  "addBlockAction": "Add block",
+  "addStageAction": "Add stage",
+  "blockTitle": "Block {number}",
+  "@blockTitle": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "blockRepeatLabel": "Repeat block",
+  "stageNameHint": "Stage name (optional)",
+  "programRepeatLabel": "Repeat whole program",
+  "autoAdvanceLabel": "Continue automatically",
+  "autoAdvanceHint": "When off, it waits for you at the end of every stage.",
+  "previewTitle": "Preview",
+  "totalDurationLabel": "Total: {duration}",
+  "@totalDurationLabel": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "nameRequired": "Give it a name.",
+  "discardChangesTitle": "Discard changes?",
+  "removeStageAction": "Remove stage",
+  "removeBlockAction": "Remove block",
+  "moveUpAction": "Move up",
+  "moveDownAction": "Move down",
+  "startNowAction": "Start now",
+  "editorIntro": "A program is a list of stages. Group stages into a block to repeat them, e.g. 40 s work + 20 s rest × 10.",
+  "timerFinishedTitle": "{name} finished",
+  "@timerFinishedTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "howDidItGo": "How did it go? (optional, only for you)",
+  "noteHint": "Add a note",
+  "closeAction": "Close",
+  "rateValue": "{rating} of 5",
+  "@rateValue": {
+    "placeholders": {
+      "rating": {
+        "type": "int"
+      }
+    }
+  },
+  "activityTitle": "Timer history",
+  "overviewTab": "Overview",
+  "historyTab": "History",
+  "totalTimeLabel": "Total time",
+  "completedLabel": "Completed",
+  "stoppedLabel": "Stopped early",
+  "averageLabel": "Average",
+  "longestLabel": "Longest",
+  "byModeTitle": "By mode",
+  "byCategoryTitle": "By category",
+  "dailyTitle": "Last 14 days",
+  "weeklyTitle": "Last 8 weeks",
+  "monthlyTitle": "Last 6 months",
+  "periodCompareTitle": "This week vs last week",
+  "topProgramsTitle": "Most used",
+  "noActivityYet": "Nothing here yet. Finished and stopped timers appear here.",
+  "completedFilter": "Completed",
+  "stoppedFilter": "Stopped",
+  "newestSort": "Newest",
+  "longestSort": "Longest",
+  "searchHistoryHint": "Search history",
+  "deleteEntryTitle": "Delete this entry?",
+  "clearActivityTitle": "Delete all timer history?",
+  "clearActivityMessage": "This removes every entry in timer history from this device. Focus sessions are not affected.",
+  "plannedLabel": "Planned",
+  "actualLabel": "Actual",
+  "startedLabel": "Started",
+  "endedLabel": "Ended",
+  "resultLabel": "Result",
+  "stagesLabel": "Stages",
+  "workTimeLabel": "Work time",
+  "exportCsvAction": "Export CSV",
+  "ratingLabel": "Your rating",
+  "noteLabel": "Note",
+  "changeUp": "+{percent}% vs last week",
+  "@changeUp": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "changeDown": "−{percent}% vs last week",
+  "@changeDown": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionsCount": "{count, plural, =1{1 session} other{{count} sessions}}",
+  "@sessionsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "skippedEntries": "{count, plural, =1{1 entry couldn't be read and was skipped.} other{{count} entries couldn't be read and were skipped.}}",
+  "@skippedEntries": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "soundsSection": "Sounds",
+  "soundPackLabel": "Sound set",
+  "volumeLabel": "Volume",
+  "previewAction": "Preview",
+  "vibrationSection": "Vibration",
+  "appearanceSection": "Appearance",
+  "ringStyleLabel": "Progress bar",
+  "ringThicknessLabel": "Bar thickness",
+  "digitSizeLabel": "Digit size",
+  "showHundredthsLabel": "Hundredths on the stopwatch",
+  "reduceMotionLabel": "Reduce motion",
+  "suggestionsSection": "Suggestions",
+  "smartSuggestionsLabel": "Suggest timers you use often",
+  "clearSuggestionsAction": "Clear suggestion history",
+  "dataSection": "Data",
+  "resetToolkitSettings": "Reset timer settings",
+  "resetToolkitMessage": "Sounds, presets and appearance go back to defaults. History and programs stay.",
+  "deleteActivityAction": "Delete timer history",
+  "soundSystemNote": "Sounds follow the phone's volume and silent / Do Not Disturb mode.",
+  "vipPackNote": "Soft and Sport sets are part of VIP.",
+  "exportWhatTitle": "What to export",
+  "exportEverything": "Everything",
+  "exportSettingsOnly": "Settings",
+  "exportPresetsOnly": "Quick presets",
+  "exportProgramsOnly": "Programs",
+  "exportHistoryOnly": "History",
+  "exportPeriodLabel": "History period",
+  "periodAll": "All time",
+  "periodLast30": "Last 30 days",
+  "periodLast7": "Last 7 days",
+  "exportSaved": "Saved.",
+  "importPreviewTitle": "Import this file?",
+  "importPreviewPrograms": "{count, plural, =1{1 program} other{{count} programs}}",
+  "@importPreviewPrograms": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importPreviewRecords": "{count, plural, =1{1 history entry} other{{count} history entries}}",
+  "@importPreviewRecords": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importPreviewSettings": "Timer settings and presets (replace current)",
+  "importPreviewInvalid": "{count, plural, =1{1 item is invalid and will be skipped} other{{count} items are invalid and will be skipped}}",
+  "@importPreviewInvalid": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importDone": "Imported {added}, skipped {skipped}.",
+  "@importDone": {
+    "placeholders": {
+      "added": {
+        "type": "int"
+      },
+      "skipped": {
+        "type": "int"
+      }
+    }
+  },
+  "importInvalidFile": "This file isn't a Flip Focus timer export or is damaged.",
+  "importAction": "Import",
+  "nothingToImport": "Nothing to import in this file.",
+  "themeMidnight": "Midnight",
+  "themeAmoled": "AMOLED black",
+  "themeViolet": "Violet",
+  "themeMono": "Monochrome",
+  "themeMint": "Mint",
+  "moreOptions": "More options",
+  "restoreDefaultsAction": "Restore defaults",
+  "themeSystem": "As in system",
+  "themeSystemHint": "Signal palette, light or dark like your device",
+  "endsAt": "Ends at {time}",
+  "@endsAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "moreActions": "More",
+  "stopAction": "Stop",
+  "settingsSectionTimer": "Timer",
+  "settingsSectionSound": "Sound & vibration",
+  "settingsSectionNotifications": "Notifications",
+  "settingsSectionAppearance": "Appearance",
+  "settingsSectionAbout": "About",
+  "timerSettingsHint": "Progress bar, digits, sounds per event, data",
+  "tapToShowControls": "Tap to show controls",
+  "soundBloom": "Bloom",
+  "packSignal": "Signal",
+  "finishSoundLabel": "Finish sound",
+  "stageSoundsLabel": "Stage sounds",
+  "stageSoundsHint": "Start, next stage, last seconds",
+  "perEventSoundsLabel": "Sounds per event"
 }

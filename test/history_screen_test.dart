@@ -8,6 +8,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'support/ui.dart';
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -36,6 +38,7 @@ void main() {
   testWidgets('History screen deletes all sessions and shows empty state', (
     tester,
   ) async {
+    usePhoneSurface(tester);
     await tester.pumpWidget(const FlipFocusApp());
     await tester.pumpAndSettle();
 
@@ -53,7 +56,9 @@ void main() {
     expect(find.text('History'), findsOneWidget);
     expect(find.byIcon(Icons.delete_outline), findsOneWidget);
 
-    await tester.tap(find.byIcon(Icons.delete_sweep_outlined));
+    await tester.tap(find.byIcon(Icons.more_vert));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Delete all'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Delete'));
     await tester.pumpAndSettle();
@@ -62,6 +67,65 @@ void main() {
       find.text('No sessions yet. Finished and stopped sessions appear here.'),
       findsOneWidget,
     );
+  });
+
+  testWidgets('History screen filters by type and finished state', (
+    tester,
+  ) async {
+    usePhoneSurface(tester);
+    final now = DateTime.now();
+    SharedPreferences.setMockInitialValues({
+      SessionLocalStorage.timerKey: [
+        jsonEncode(
+          TimerSession(
+            id: 'finished-timer',
+            createdAt: now,
+            startedAt: now,
+            endedAt: now,
+            plannedSeconds: 600,
+            completedSeconds: 600,
+            isFinished: true,
+            sessionType: SessionType.timer,
+          ).toJson(),
+        ),
+        jsonEncode(
+          TimerSession(
+            id: 'partial-timer',
+            createdAt: now,
+            startedAt: now,
+            endedAt: now.subtract(const Duration(minutes: 1)),
+            plannedSeconds: 600,
+            completedSeconds: 300,
+            isFinished: false,
+            sessionType: SessionType.timer,
+          ).toJson(),
+        ),
+      ],
+    });
+    await AppPreferencesRepository.instance.initialize();
+    await AppPreferencesRepository.instance.setLanguage('en');
+
+    await tester.pumpWidget(const FlipFocusApp());
+    await tester.pumpAndSettle();
+
+    await _tapDestination(tester, 2);
+    await tester.pumpAndSettle();
+
+    await tester.scrollUntilVisible(
+      find.text('View all'),
+      300,
+      scrollable: find.byType(Scrollable).last,
+    );
+    await tester.tap(find.text('View all'));
+    await tester.pumpAndSettle();
+
+    // Both sessions visible before filtering.
+    expect(find.byIcon(Icons.delete_outline), findsNWidgets(2));
+
+    await tester.tap(find.widgetWithText(FilterChip, 'Finished'));
+    await tester.pumpAndSettle();
+
+    expect(find.byIcon(Icons.delete_outline), findsOneWidget);
   });
 }
 

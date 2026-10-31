@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flip_focus/data/network/api_client.dart';
 import 'package:flip_focus/data/network/token_store.dart';
 import 'package:flip_focus/data/repositories/auth_repository.dart';
+import 'package:flip_focus/data/repositories/billing_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/fake_dio_adapter.dart';
@@ -191,6 +192,15 @@ void main() {
             'user': {'id': 'u1', 'email': 'deleteme2@example.com'},
           });
         }
+        // The wrong password is rejected on the account endpoint while the
+        // tokens themselves are still valid, so the client succeeds in
+        // refreshing them. The session must survive the failed delete.
+        if (options.path == '/v1/auth/refresh') {
+          return const FakeResponse(200, {
+            'accessToken': 'access-6b',
+            'refreshToken': 'refresh-6b',
+          });
+        }
         return const FakeResponse(401, {'error': 'Incorrect password.'});
       });
       final auth = AuthRepository(
@@ -204,6 +214,123 @@ void main() {
       expect(result.isSuccess, isFalse);
       expect(result.errorMessage, 'Incorrect password.');
       expect(auth.isSignedIn, isTrue);
+    });
+
+    test(
+      'signs out when a refresh fails on an authenticated request',
+      () async {
+        final store = InMemorySecureStore();
+        // The session is genuinely dead: the delete hits a 401 that cannot be
+        // recovered because the refresh endpoint rejects us too. The account
+        // UI must then stop claiming the user is signed in.
+        final apiClient = _buildClient(store: store, (options) {
+          if (options.path == '/v1/auth/register') {
+            return const FakeResponse(201, {
+              'accessToken': 'access-6c',
+              'refreshToken': 'refresh-6c',
+              'user': {'id': 'u1', 'email': 'deadsession@example.com'},
+            });
+          }
+          return const FakeResponse(401, {'error': 'Unauthorized.'});
+        });
+        final auth = AuthRepository(
+          apiClient: apiClient,
+          tokenStore: TokenStore(storage: store),
+        );
+        await auth.register('deadsession@example.com', 'password123');
+
+        final result = await auth.deleteAccount('password123');
+
+        expect(result.isSuccess, isFalse);
+        expect(await store.read('ff_refresh_token'), isNull);
+        // Force sign-out runs on a microtask, so let the event loop turn.
+        await Future<void>.delayed(Duration.zero);
+        expect(auth.isSignedIn, isFalse);
+      },
+    );
+  });
+
+  group('AuthRepository VIP entitlement handling', () {
+    test(
+      'signing in refreshes entitlement for the account just signed into',
+      () async {
+        final store = InMemorySecureStore();
+        final apiClient = _buildClient(store: store, (options) {
+          if (options.path == '/v1/auth/login') {
+            return const FakeResponse(200, {
+              'accessToken': 'access-7',
+              'refreshToken': 'refresh-7',
+              'user': {'id': 'u1', 'email': 'vip@example.com'},
+            });
+          }
+          expect(options.path, '/v1/billing/entitlement');
+          return const FakeResponse(200, {'hasEntitlement': true});
+        });
+        final billing = BillingRepository(apiClient: apiClient);
+        final auth = AuthRepository(
+          apiClient: apiClient,
+          tokenStore: TokenStore(storage: store),
+          billingRepository: billing,
+        );
+
+        await auth.login('vip@example.com', 'password123');
+        // refreshEntitlement is intentionally fire-and-forget so sign-in
+        // doesn't block on it - give it a moment to actually land.
+        await Future<void>.delayed(const Duration(milliseconds: 200));
+
+        expect(billing.hasVip, isTrue);
+      },
+    );
+
+    test('signing out clears any cached VIP entitlement immediately', () async {
+      final store = InMemorySecureStore();
+      final apiClient = _buildClient(store: store, (options) {
+        if (options.path == '/v1/auth/register') {
+          return const FakeResponse(201, {
+            'accessToken': 'access-8',
+            'refreshToken': 'refresh-8',
+            'user': {'id': 'u1', 'email': 'wasvip@example.com'},
+          });
+        }
+        return const FakeResponse(204, null);
+      });
+      final billing = BillingRepository(apiClient: apiClient)..hasVip = true;
+      final auth = AuthRepository(
+        apiClient: apiClient,
+        tokenStore: TokenStore(storage: store),
+        billingRepository: billing,
+      );
+      await auth.register('wasvip@example.com', 'password123');
+      expect(billing.hasVip, isTrue);
+
+      await auth.signOut();
+
+      expect(billing.hasVip, isFalse);
+    });
+
+    test('deleting the account clears any cached VIP entitlement', () async {
+      final store = InMemorySecureStore();
+      final apiClient = _buildClient(store: store, (options) {
+        if (options.path == '/v1/auth/register') {
+          return const FakeResponse(201, {
+            'accessToken': 'access-9',
+            'refreshToken': 'refresh-9',
+            'user': {'id': 'u1', 'email': 'wasvip2@example.com'},
+          });
+        }
+        return const FakeResponse(204, null);
+      });
+      final billing = BillingRepository(apiClient: apiClient)..hasVip = true;
+      final auth = AuthRepository(
+        apiClient: apiClient,
+        tokenStore: TokenStore(storage: store),
+        billingRepository: billing,
+      );
+      await auth.register('wasvip2@example.com', 'password123');
+
+      await auth.deleteAccount('password123');
+
+      expect(billing.hasVip, isFalse);
     });
   });
 }

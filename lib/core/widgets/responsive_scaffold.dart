@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 
 import '../constants/app_constants.dart';
+import '../theme/tokens.dart';
 
 class ResponsiveScaffold extends StatelessWidget {
   const ResponsiveScaffold({
     required this.child,
-    this.padding = const EdgeInsets.all(20),
+    this.padding = const EdgeInsets.all(Space.xl),
     super.key,
   });
 

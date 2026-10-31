@@ -1,8 +1,11 @@
+import 'dart:async';
+
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 
 import '../network/api_client.dart';
 import '../network/token_store.dart';
+import 'billing_repository.dart';
 
 class AuthResult {
   const AuthResult.success() : errorMessage = null;
@@ -16,14 +19,23 @@ class AuthResult {
 /// initialize()/register()/login(). This only talks to the network when the
 /// user explicitly opts in from the Account screen.
 class AuthRepository extends ChangeNotifier {
-  AuthRepository({ApiClient? apiClient, TokenStore? tokenStore})
-    : _apiClient = apiClient ?? ApiClient.instance,
-      _tokenStore = tokenStore ?? TokenStore.instance;
+  AuthRepository({
+    ApiClient? apiClient,
+    TokenStore? tokenStore,
+    BillingRepository? billingRepository,
+  }) : _apiClient = apiClient ?? ApiClient.instance,
+       _tokenStore = tokenStore ?? TokenStore.instance,
+       _billingRepository = billingRepository ?? BillingRepository.instance {
+    // A rejected refresh clears the stored tokens; reflect that in UI state
+    // instead of showing "signed in" with no credentials left.
+    _apiClient.onSignedOut = _handleForcedSignOut;
+  }
 
   static final instance = AuthRepository();
 
   final ApiClient _apiClient;
   final TokenStore _tokenStore;
+  final BillingRepository _billingRepository;
 
   bool isSignedIn = false;
   String? currentEmail;
@@ -47,23 +59,41 @@ class AuthRepository extends ChangeNotifier {
         path,
         data: {'email': email, 'password': password},
       );
-      final data = response.data!;
-      final user = data['user'] as Map<String, dynamic>;
+      final data = response.data;
+      final accessToken = data?['accessToken'] as String?;
+      final refreshToken = data?['refreshToken'] as String?;
+      final user = data?['user'];
+      final serverEmail = (user is Map<String, dynamic>)
+          ? user['email'] as String?
+          : null;
+      if (accessToken == null || refreshToken == null || serverEmail == null) {
+        return AuthResult.failure(
+          'Unexpected server response. Please try again later.',
+        );
+      }
       await _tokenStore.save(
-        accessToken: data['accessToken'] as String,
-        refreshToken: data['refreshToken'] as String,
-        email: user['email'] as String,
+        accessToken: accessToken,
+        refreshToken: refreshToken,
+        email: serverEmail,
       );
-      currentEmail = user['email'] as String;
+      currentEmail = serverEmail;
       isSignedIn = true;
       notifyListeners();
+      // This account's VIP status might differ from whatever was cached
+      // for a previous session/account - fetch the real value for it
+      // rather than keep showing a stale one.
+      unawaited(_billingRepository.refreshEntitlement());
       return const AuthResult.success();
     } on DioException catch (error) {
       return AuthResult.failure(_errorMessage(error));
+    } on Object {
+      return AuthResult.failure(
+        'Unexpected server response. Please try again later.',
+      );
     }
   }
 
-  /// Permanently deletes the account and all its server-side data. Local
+  /// Permanent deletion of the account and all server-side data. Local
   /// session history on this device is untouched (that's a separate,
   /// explicit action via the History screen).
   Future<AuthResult> deleteAccount(String password) async {
@@ -76,10 +106,28 @@ class AuthRepository extends ChangeNotifier {
       isSignedIn = false;
       currentEmail = null;
       notifyListeners();
+      _billingRepository.clearLocalEntitlement();
       return const AuthResult.success();
     } on DioException catch (error) {
       return AuthResult.failure(_errorMessage(error));
+    } on Object {
+      return AuthResult.failure(
+        'Unexpected server response. Please try again later.',
+      );
     }
+  }
+
+  /// The [ApiClient] cleared the tokens after a failed refresh. When that
+  /// happens the session is gone for good, so the account UI must stop
+  /// claiming the user is signed in.
+  void _handleForcedSignOut() {
+    scheduleMicrotask(() {
+      if (!isSignedIn && currentEmail == null) return;
+      isSignedIn = false;
+      currentEmail = null;
+      notifyListeners();
+      _billingRepository.clearLocalEntitlement();
+    });
   }
 
   Future<void> signOut() async {
@@ -88,6 +136,7 @@ class AuthRepository extends ChangeNotifier {
     isSignedIn = false;
     currentEmail = null;
     notifyListeners();
+    _billingRepository.clearLocalEntitlement();
     if (refreshToken == null) return;
     try {
       await _apiClient.dio.post<void>(

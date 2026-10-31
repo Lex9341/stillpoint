@@ -8,6 +8,8 @@ class SessionSummary {
     required this.completedSeconds,
     required this.isFinished,
     required this.type,
+    this.tag,
+    this.interruptions = 0,
   });
 
   final String id;
@@ -16,6 +18,8 @@ class SessionSummary {
   final int completedSeconds;
   final bool isFinished;
   final SessionType type;
+  final String? tag;
+  final int interruptions;
 }
 
 class SessionStatistics {
@@ -29,6 +33,9 @@ class SessionStatistics {
     required this.averagePerDaySeconds,
     required this.sessionCount,
     required this.partialCount,
+    required this.currentStreakDays,
+    required this.bestStreakDays,
+    required this.byDay,
   });
 
   final int todaySeconds;
@@ -40,4 +47,10 @@ class SessionStatistics {
   final int averagePerDaySeconds;
   final int sessionCount;
   final int partialCount;
+  final int currentStreakDays;
+  final int bestStreakDays;
+
+  /// Completed seconds per calendar day (y/m/d-truncated keys), every day
+  /// that has at least one session - not bounded to any lookback window.
+  final Map<DateTime, int> byDay;
 }

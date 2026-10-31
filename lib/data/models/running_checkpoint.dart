@@ -17,6 +17,8 @@ class RunningCheckpoint {
     this.isBreakPhase = false,
     this.remainingInPhaseSeconds = 0,
     this.focusCompletedSeconds = 0,
+    this.tag,
+    this.interruptions = 0,
   });
 
   final CheckpointType type;
@@ -36,6 +38,8 @@ class RunningCheckpoint {
   final bool isBreakPhase;
   final int remainingInPhaseSeconds;
   final int focusCompletedSeconds;
+  final String? tag;
+  final int interruptions;
 
   Map<String, dynamic> toJson() => {
     'type': type.name,
@@ -50,6 +54,8 @@ class RunningCheckpoint {
     'isBreakPhase': isBreakPhase,
     'remainingInPhaseSeconds': remainingInPhaseSeconds,
     'focusCompletedSeconds': focusCompletedSeconds,
+    if (tag != null) 'tag': tag,
+    'interruptions': interruptions,
   };
 
   factory RunningCheckpoint.fromJson(Map<String, dynamic> json) =>
@@ -66,5 +72,7 @@ class RunningCheckpoint {
         isBreakPhase: json['isBreakPhase'] as bool? ?? false,
         remainingInPhaseSeconds: json['remainingInPhaseSeconds'] as int? ?? 0,
         focusCompletedSeconds: json['focusCompletedSeconds'] as int? ?? 0,
+        tag: json['tag'] as String?,
+        interruptions: json['interruptions'] as int? ?? 0,
       );
 }
