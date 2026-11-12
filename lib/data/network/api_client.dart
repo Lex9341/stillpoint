@@ -30,6 +30,10 @@ class ApiClient {
     String? baseUrl,
     String? projectApiKey,
   }) : _tokenStore = tokenStore ?? TokenStore.instance,
+       isConfigured =
+           dio != null ||
+           baseUrl != null ||
+           const bool.hasEnvironment('API_BASE_URL'),
        baseUrl =
            baseUrl ??
            const String.fromEnvironment(
@@ -103,6 +107,11 @@ class ApiClient {
   }
 
   static final instance = ApiClient();
+
+  /// False in builds made without `--dart-define=API_BASE_URL=...`: there is
+  /// no backend to talk to, so accounts and sync are hidden and nothing is
+  /// sent to the localhost default. VIP still works through Google Play.
+  final bool isConfigured;
 
   final String baseUrl;
   final String projectApiKey;

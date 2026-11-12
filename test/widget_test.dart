@@ -37,14 +37,13 @@ void main() {
 
     await _tapDestination(tester, 3);
     await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(
-      find.widgetWithText(TextField, 'Email'),
-      300,
-      scrollable: find.byType(Scrollable).last,
-    );
-    expect(find.text('Sign in'), findsWidgets);
-    expect(find.widgetWithText(TextField, 'Email'), findsOneWidget);
-    expect(find.widgetWithText(TextField, 'Password'), findsOneWidget);
+    // Tests run without --dart-define=API_BASE_URL, like a release built
+    // without a backend: sign-in is hidden, VIP and themes stay.
+    await tester.drag(find.byType(Scrollable).last, const Offset(0, -2000));
+    await tester.pumpAndSettle();
+    expect(find.text('Themes'), findsWidgets);
+    expect(find.widgetWithText(TextField, 'Email'), findsNothing);
+    expect(find.widgetWithText(TextField, 'Password'), findsNothing);
   });
 
   testWidgets('Russian locale translates navigation and privacy policy', (

@@ -8,6 +8,7 @@ import '../../../core/widgets/app_buttons.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/responsive_scaffold.dart';
 import '../../../core/widgets/section_title.dart';
+import '../../../data/network/api_client.dart';
 import '../../../data/repositories/auth_repository.dart';
 import '../../../data/repositories/billing_repository.dart';
 import '../../../data/repositories/sync_repository.dart';
@@ -40,8 +41,8 @@ class AccountScreen extends StatelessWidget {
             final title = isSignedIn
                 ? (auth.currentEmail ?? context.l10n.flipFocusUser)
                 : context.l10n.flipFocusUser;
-            final subtitle = isSignedIn
-                ? (hasVip ? context.l10n.vipUnlocked : context.l10n.freePlan)
+            final subtitle = hasVip
+                ? context.l10n.vipUnlocked
                 : context.l10n.freePlan;
             return AppCard(
               child: Row(
@@ -139,9 +140,12 @@ class AccountScreen extends StatelessWidget {
             ],
           ),
         ),
-        const SizedBox(height: Space.xxl),
-        SectionTitle(context.l10n.account),
-        const _AccountAuthSection(),
+        // Sign-in needs the backend; builds without one hide it entirely.
+        if (ApiClient.instance.isConfigured) ...[
+          const SizedBox(height: Space.xxl),
+          SectionTitle(context.l10n.account),
+          const _AccountAuthSection(),
+        ],
       ],
     ),
   );

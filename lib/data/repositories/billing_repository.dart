@@ -167,6 +167,7 @@ class BillingRepository extends ChangeNotifier {
   /// configured and reachable. Purely additive: it can grant, never revoke
   /// what Google Play says this device owns.
   Future<void> refreshEntitlement() async {
+    if (!_apiClient.isConfigured) return;
     try {
       final response = await _apiClient.dio.get<Map<String, dynamic>>(
         '/v1/billing/entitlement',
@@ -245,6 +246,7 @@ class BillingRepository extends ChangeNotifier {
   }
 
   Future<void> _reportToServer(PurchaseDetails purchase) async {
+    if (!_apiClient.isConfigured) return;
     try {
       final response = await _apiClient.dio.post<Map<String, dynamic>>(
         '/v1/billing/google/verify',
