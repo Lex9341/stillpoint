@@ -6,7 +6,7 @@ this machine doesn't have (a Google Play Console account, a real production
 host/domain, or a physical phone) and must be finished by a human.
 
 - [x] App name is correct — "Flip Focus" (`pubspec.yaml`, Android manifest `android:label`)
-- [x] Package ID is final — `com.flipfocus.app` (not the `com.example` placeholder)
+- [x] Package ID is final — `com.FlipFocus.Akiro` (applicationId; Kotlin namespace stays `com.flipfocus.app`)
 - [x] Version is configured — `1.0.0+2`
 - [x] App icon exists — custom 1024×1024 source art, real per-density `ic_launcher.png` mipmaps generated (not the default Flutter logo)
 - [x] README complete
