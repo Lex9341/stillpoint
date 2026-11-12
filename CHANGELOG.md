@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.3.2
+
+- Sign-in and sync are hidden in builds without a backend; VIP works through Google Play alone, with "Restore purchases" in Themes.
+- The account card shows VIP for owners who are not signed in.
+- Dependency updates (Android: compileSdk 37, AGP 9.1.1).
+
 ## v1.1.0 - Flip, Goals and Growth
 
 - Added **flip to focus**: with flip mode on (Settings, default on for phones), a session waits until the phone lies face down, pauses and counts an interruption when it is picked up during focus, and resumes when it is put back down. The screen goes black while face down. Breaks are never interrupted. Finished screens show the interruption count.
