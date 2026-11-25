@@ -168,7 +168,15 @@ class _ModeSwitcher extends StatelessWidget {
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(horizontal: Space.lg),
         children: [
-          for (final mode in ToolkitMode.values)
+          // Pomodoro (the focus mode) right after the plain timer, so it
+          // is never cut off at the edge of a phone screen.
+          for (final mode in const [
+            ToolkitMode.countdown,
+            ToolkitMode.pomodoro,
+            ToolkitMode.stopwatch,
+            ToolkitMode.interval,
+            ToolkitMode.multi,
+          ])
             Padding(
               padding: const EdgeInsets.only(right: Space.sm),
               child: ChoiceChip(

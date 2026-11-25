@@ -55,18 +55,23 @@ class AccountScreen extends StatelessWidget {
                     child: const Icon(Icons.person_outline),
                   ),
                   const SizedBox(width: Space.lg),
+                  // The plan used to sit in a trailing Chip, which squeezed
+                  // the name to "Пользо…" on a 360 dp phone. A pill under
+                  // the name says the same thing once and never wraps.
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(title, overflow: TextOverflow.ellipsis),
-                        const SizedBox(height: Space.xs),
-                        Text(subtitle),
+                        Text(
+                          title,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: Theme.of(context).textTheme.titleMedium,
+                        ),
+                        const SizedBox(height: Space.sm),
+                        _PlanPill(label: subtitle, vip: hasVip),
                       ],
                     ),
-                  ),
-                  Chip(
-                    label: Text(hasVip ? context.l10n.vip : context.l10n.free),
                   ),
                 ],
               ),
@@ -380,4 +385,50 @@ class _DeleteAccountDialogState extends State<_DeleteAccountDialog> {
       ),
     ],
   );
+}
+
+class _PlanPill extends StatelessWidget {
+  const _PlanPill({required this.label, required this.vip});
+
+  final String label;
+  final bool vip;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final background = vip ? scheme.primary : scheme.surfaceContainerHighest;
+    final foreground = vip ? scheme.onPrimary : scheme.onSurfaceVariant;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: background,
+        borderRadius: BorderRadius.circular(999),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(
+          horizontal: Space.md,
+          vertical: Space.xs,
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              vip ? Icons.auto_awesome : Icons.person_outline,
+              size: 14,
+              color: foreground,
+            ),
+            const SizedBox(width: Space.xs),
+            Flexible(
+              child: Text(
+                label,
+                overflow: TextOverflow.ellipsis,
+                style: Theme.of(
+                  context,
+                ).textTheme.labelMedium?.copyWith(color: foreground),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }

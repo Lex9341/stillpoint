@@ -66,6 +66,25 @@ abstract final class SessionLauncher {
     tag: tag,
   );
 
+  /// A Pomodoro from the Timers tab is a focus session too: it gets the
+  /// label, flip mode and the full-screen run, like the old Focus tab did.
+  static Future<void> startPomodoro(
+    BuildContext context,
+    TimerProgram program, {
+    String? name,
+    String? project,
+    String? task,
+    String? tag,
+  }) => _start(
+    context,
+    program: program,
+    source: RunSource.focus,
+    tag: tag,
+    name: name,
+    project: project,
+    task: task,
+  );
+
   static TimerProgram focusProgram({
     required String name,
     required int focusMinutes,
@@ -87,18 +106,32 @@ abstract final class SessionLauncher {
     required TimerProgram program,
     required RunSource source,
     String? tag,
+    String? name,
+    String? project,
+    String? task,
   }) async {
     await prepareAlerts(context);
     if (!context.mounted) return;
     final flip =
         AppPreferencesRepository.instance.flipModeEnabled &&
         FlipDetector.instance.isSupported;
-    final run = TimerHub.instance.startProgram(
-      program,
-      source: source,
-      tag: tag,
-      autoStart: !flip,
-    );
+    final ProgramRun run;
+    try {
+      run = TimerHub.instance.startProgram(
+        program,
+        name: name,
+        project: project,
+        task: task,
+        source: source,
+        tag: tag,
+        autoStart: !flip,
+      );
+    } on StateError {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(context.l10n.tooManyTimers)));
+      return;
+    }
     if (!flip) {
       unawaited(ToolkitFeedbackService.instance.play(ToolkitEvent.start));
     }

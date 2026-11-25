@@ -12,6 +12,9 @@ import '../../../core/time/timer_hub.dart';
 import '../../../core/time/timer_program.dart';
 import '../../../core/widgets/app_buttons.dart';
 import '../../../core/widgets/flip_clock.dart';
+import '../../../data/models/session_summary.dart';
+import '../../../data/repositories/app_preferences_repository.dart';
+import '../../../data/repositories/session_repository.dart';
 import '../../../data/repositories/toolkit_settings_repository.dart';
 import '../../../data/services/screen_awake_service.dart';
 import '../../../data/services/toolkit_feedback_service.dart';
@@ -166,11 +169,14 @@ class RunView extends StatelessWidget {
         );
         if (large) return dial;
         final details = run is ProgramRun
-            ? LiveTicker(
-                active: run.status == RunStatus.running,
-                interval: const Duration(milliseconds: 500),
-                builder: (context) => _ProgramDetails(run: run, look: look),
-              )
+            ? run.status == RunStatus.finished
+                  ? _FinishedSummary(run: run)
+                  : LiveTicker(
+                      active: run.status == RunStatus.running,
+                      interval: const Duration(milliseconds: 500),
+                      builder: (context) =>
+                          _ProgramDetails(run: run, look: look),
+                    )
             : null;
         final controls = showControls
             ? _Controls(run: run, onDismissed: onDismissed)
@@ -830,6 +836,129 @@ class _Controls extends StatelessWidget {
           ],
         ),
       ],
+    );
+  }
+}
+
+/// What a finished run achieved, instead of a bare "00:00": the time spent,
+/// its label, and - for focus sessions, which count toward it - where the
+/// daily goal stands now.
+class _FinishedSummary extends StatefulWidget {
+  const _FinishedSummary({required this.run});
+
+  final ProgramRun run;
+
+  @override
+  State<_FinishedSummary> createState() => _FinishedSummaryState();
+}
+
+class _FinishedSummaryState extends State<_FinishedSummary> {
+  late Future<SessionStatistics> _stats;
+
+  @override
+  void initState() {
+    super.initState();
+    _stats = SessionRepository.instance.getStatistics();
+    // The session is saved a moment after the run finishes; pick it up.
+    SessionRepository.instance.addListener(_reload);
+  }
+
+  @override
+  void dispose() {
+    SessionRepository.instance.removeListener(_reload);
+    super.dispose();
+  }
+
+  void _reload() {
+    if (!mounted) return;
+    setState(() => _stats = SessionRepository.instance.getStatistics());
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final run = widget.run;
+    final time = TimerHub.instance.time;
+    final work = run.workSeconds(time);
+    final seconds = work > 0 ? work : run.activeTime(time).inSeconds;
+    final goal = AppPreferencesRepository.instance.dailyGoalMinutes;
+    final countsTowardGoal = run.isSession && goal > 0;
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: Space.sm),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                Icons.check_circle_rounded,
+                color: theme.colorScheme.primary,
+                size: 22,
+              ),
+              const SizedBox(width: Space.sm),
+              Flexible(
+                child: Text(
+                  l10n.sessionComplete,
+                  style: theme.textTheme.titleMedium,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: Space.xs),
+          Text(
+            formatDurationShort(seconds, l10n),
+            style: theme.textTheme.headlineMedium?.copyWith(
+              color: theme.colorScheme.primary,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          if (run.tag != null || run.project != null) ...[
+            const SizedBox(height: Space.xs),
+            Text(
+              [run.tag, run.project, run.task].whereType<String>().join(' · '),
+              textAlign: TextAlign.center,
+              style: theme.textTheme.bodyMedium,
+            ),
+          ],
+          if (countsTowardGoal)
+            FutureBuilder<SessionStatistics>(
+              future: _stats,
+              builder: (context, snapshot) {
+                final stats = snapshot.data;
+                if (stats == null) return const SizedBox(height: 44);
+                final done = stats.todaySeconds ~/ 60;
+                final reached = done >= goal;
+                return ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 320),
+                  child: Padding(
+                    padding: const EdgeInsets.only(top: Space.md),
+                    child: Column(
+                      children: [
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(Radii.sm),
+                          child: LinearProgressIndicator(
+                            value: (done / goal).clamp(0.0, 1.0),
+                            minHeight: 8,
+                          ),
+                        ),
+                        const SizedBox(height: Space.xs),
+                        Text(
+                          reached
+                              ? l10n.goalReached
+                              : '${l10n.goalProgress(done, goal)} · '
+                                    '${l10n.goalRemaining(goal - done)}',
+                          style: theme.textTheme.bodySmall,
+                        ),
+                      ],
+                    ),
+                  ),
+                );
+              },
+            ),
+        ],
+      ),
     );
   }
 }

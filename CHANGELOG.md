@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- **Four tabs instead of five.** The Focus tab duplicated the Pomodoro mode in Timers; it is gone, and Pomodoro now does everything it did: session labels, flip to focus, the full-screen timer, and counting toward the daily goal and stats. Pomodoro moved next to Timer in the mode switcher so it is never cut off on narrow phones.
+- **Finished screen shows the result**: "Session complete", the time spent, the label/project, and the daily goal progress, instead of a bare 00:00.
+- **Compact Stats**: today first and big with the streak and goal bar, then two tiles per row (three on wide screens) instead of one large card per number; an empty state replaces rows of "0 min" before the first session.
+- Fixed: the account card squeezed the name to "Пользо…" and broke "Бесплатный план" over two lines on 360 dp phones; the plan is now a pill under the name.
+
 ## v1.3.2
 
 - Sign-in and sync are hidden in builds without a backend; VIP works through Google Play alone, with "Restore purchases" in Themes.

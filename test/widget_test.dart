@@ -23,7 +23,7 @@ void main() {
 
     expect(find.text('Flip Focus'), findsOneWidget);
     expect(find.text('Home'), findsOneWidget);
-    expect(find.text('Focus'), findsWidgets);
+    expect(find.text('Timers'), findsWidgets);
     expect(find.text('Stats'), findsOneWidget);
     expect(find.text('Account'), findsOneWidget);
     expect(
@@ -33,7 +33,8 @@ void main() {
 
     await _tapDestination(tester, 2);
     await tester.pumpAndSettle();
-    expect(find.text('Last 7 days'), findsOneWidget);
+    // No sessions yet: the stats tab shows its empty state, not rows of 0.
+    expect(find.text('No sessions yet.'), findsOneWidget);
 
     await _tapDestination(tester, 3);
     await tester.pumpAndSettle();
@@ -55,7 +56,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Главная'), findsOneWidget);
-    expect(find.text('Фокус'), findsWidgets);
+    expect(find.text('Таймеры'), findsWidgets);
     expect(find.text('Статистика'), findsOneWidget);
     expect(find.text('Аккаунт'), findsOneWidget);
 

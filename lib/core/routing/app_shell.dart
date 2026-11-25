@@ -13,7 +13,6 @@ import '../../features/session/checkpoint_migration.dart';
 import '../../features/session/session_launcher.dart';
 import '../../features/stats/widgets/achievements_section.dart';
 import '../../features/account/screens/account_screen.dart';
-import '../../features/focus/screens/focus_screen.dart';
 import '../../features/home/screens/home_screen.dart';
 import '../../features/stats/screens/stats_screen.dart';
 import '../../features/timers/screens/timers_screen.dart';
@@ -36,7 +35,6 @@ class _AppShellState extends State<AppShell> {
   static const _screens = <Widget>[
     HomeScreen(),
     TimersScreen(),
-    FocusScreen(),
     StatsScreen(),
     AccountScreen(),
   ];
@@ -175,11 +173,6 @@ class _AppShellState extends State<AppShell> {
   List<(IconData, IconData, String)> _destinations(BuildContext context) => [
     (Icons.home_outlined, Icons.home, context.l10n.home),
     (Icons.timer_outlined, Icons.timer, context.l10n.timersTab),
-    (
-      Icons.center_focus_strong_outlined,
-      Icons.center_focus_strong,
-      context.l10n.focus,
-    ),
     (Icons.bar_chart_outlined, Icons.bar_chart, context.l10n.stats),
     (Icons.person_outline, Icons.person, context.l10n.account),
   ];

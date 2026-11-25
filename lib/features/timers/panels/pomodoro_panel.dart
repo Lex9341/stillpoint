@@ -6,6 +6,9 @@ import '../../../core/time/timer_program.dart';
 import '../../../data/repositories/activity_repository.dart';
 import '../../../data/repositories/toolkit_settings_repository.dart';
 import '../timer_labels.dart';
+import '../../../core/widgets/tag_picker.dart';
+import '../../../data/repositories/tags_repository.dart';
+import '../../session/session_launcher.dart';
 import '../timer_launcher.dart';
 import 'countdown_panel.dart';
 
@@ -87,12 +90,14 @@ class _PomodoroSetupState extends State<_PomodoroSetup> {
       autoAdvance: s.pomodoroAutoAdvance,
       warnings: s.warnings.where((w) => w >= 30).toList(),
     );
-    await TimerLauncher.start(
+    // A focus session: label, flip mode and the full-screen timer.
+    await SessionLauncher.startPomodoro(
       context,
       program,
       name: project.isEmpty ? context.l10n.modePomodoro : project,
       project: project.isEmpty ? null : project,
       task: _task.text.trim().isEmpty ? null : _task.text.trim(),
+      tag: TagsRepository.instance.selected,
     );
   }
 
@@ -211,6 +216,8 @@ class _PomodoroSetupState extends State<_PomodoroSetup> {
               ),
             ),
             const SizedBox(height: Space.xs),
+            const TagPicker(),
+            const SizedBox(height: Space.md),
             Text(
               l10n.totalDurationLabel(formatDurationShort(total, l10n)),
               textAlign: TextAlign.center,
