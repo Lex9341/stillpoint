@@ -1093,7 +1093,7 @@
   "ambientBrownNoise": "Brown noise",
   "ambientPinkNoise": "Pink noise",
   "yearHeatmapTitle": "Your year",
-  "yearHeatmapHint": "Each square is a day; darker means more focus. Blue days were saved by the streak freeze.",
+  "yearHeatmapHint": "Each square is a day; the brighter, the more focus. Purple days were saved by the streak freeze.",
   "yearHeatmapLocked": "VIP: a year of focus at a glance, a monthly report and streak freeze.",
   "exportReport": "Monthly report (CSV)",
   "reportFailed": "Couldn't create the report.",

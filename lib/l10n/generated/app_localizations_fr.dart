@@ -2146,7 +2146,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get yearHeatmapHint =>
-      'Chaque case est un jour ; plus c\'est foncé, plus il y a de concentration. Les jours bleus ont été sauvés par la protection de série.';
+      'Chaque case est un jour ; plus elle est vive, plus il y a de concentration. Les jours violets ont été sauvés par la protection de série.';
 
   @override
   String get yearHeatmapLocked =>

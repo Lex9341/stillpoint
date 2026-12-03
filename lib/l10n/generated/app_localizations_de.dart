@@ -2138,7 +2138,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get yearHeatmapHint =>
-      'Jedes Feld ist ein Tag; je dunkler, desto mehr Fokus. Blaue Tage hat der Serienschutz gerettet.';
+      'Jedes Feld ist ein Tag; je kräftiger, desto mehr Fokus. Violette Tage hat der Serienschutz gerettet.';
 
   @override
   String get yearHeatmapLocked =>

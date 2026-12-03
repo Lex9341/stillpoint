@@ -617,7 +617,7 @@
   "ambientBrownNoise": "Braunes Rauschen",
   "ambientPinkNoise": "Rosa Rauschen",
   "yearHeatmapTitle": "Dein Jahr",
-  "yearHeatmapHint": "Jedes Feld ist ein Tag; je dunkler, desto mehr Fokus. Blaue Tage hat der Serienschutz gerettet.",
+  "yearHeatmapHint": "Jedes Feld ist ein Tag; je kräftiger, desto mehr Fokus. Violette Tage hat der Serienschutz gerettet.",
   "yearHeatmapLocked": "VIP: ein Jahr Fokus auf einen Blick, Monatsbericht und Serienschutz.",
   "exportReport": "Monatsbericht (CSV)",
   "reportFailed": "Bericht konnte nicht erstellt werden.",

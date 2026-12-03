@@ -26,7 +26,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.akiro.stillpoint"
+        applicationId = "com.FlipFocus.Akiro"
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode

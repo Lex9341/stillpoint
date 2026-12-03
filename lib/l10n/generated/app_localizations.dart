@@ -3821,7 +3821,7 @@ abstract class AppLocalizations {
   /// No description provided for @yearHeatmapHint.
   ///
   /// In en, this message translates to:
-  /// **'Each square is a day; darker means more focus. Blue days were saved by the streak freeze.'**
+  /// **'Each square is a day; the brighter, the more focus. Purple days were saved by the streak freeze.'**
   String get yearHeatmapHint;
 
   /// No description provided for @yearHeatmapLocked.

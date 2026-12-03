@@ -2065,7 +2065,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get yearHeatmapTitle => '你的一年';
 
   @override
-  String get yearHeatmapHint => '每个方块代表一天，颜色越深专注越多。蓝色的日子由连续天数保护挽回。';
+  String get yearHeatmapHint => '每个方块代表一天，颜色越亮专注越多。紫色的日子由连续天数保护挽回。';
 
   @override
   String get yearHeatmapLocked => 'VIP：一眼看清全年专注、月度报告和连续天数保护。';

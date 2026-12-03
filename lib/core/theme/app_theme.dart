@@ -7,6 +7,10 @@ abstract final class AppTheme {
   @visibleForTesting
   static String? debugFontFamily;
 
+  /// Test/screenshot rendering: fonts for scripts the main one lacks
+  /// (Devanagari, CJK). On devices the system provides these.
+  static List<String>? debugFontFamilyFallback;
+
   /// Brand palette "Signal": acid lime on warm near-black, lavender for
   /// breaks. Light variant for "As in system".
   static const brandLime = Color(0xFFCCFF33);
@@ -205,6 +209,7 @@ abstract final class AppTheme {
 
     return ThemeData(
       useMaterial3: true,
+      fontFamilyFallback: debugFontFamilyFallback,
       brightness: brightness,
       extensions: [tokens == null ? baseTokens : tokens(baseTokens)],
       colorScheme: scheme,
@@ -359,6 +364,7 @@ abstract final class AppTheme {
           color: color,
           height: h,
           fontFamily: debugFontFamily,
+          fontFamilyFallback: debugFontFamilyFallback,
         );
     const regular = FontWeight.w400;
     const semi = FontWeight.w600;

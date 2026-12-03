@@ -1,0 +1,4 @@
+• New name: Flip Focus is now Stillpoint, with a new icon.
+• Strict mode: pick up the phone and you have 10 seconds to put it back, or the session fails.
+• Flip mode works with the screen off, so it saves battery.
+• VIP: year heatmap, monthly report, focus sounds (rain, waves, fireplace, noise) and streak freeze.

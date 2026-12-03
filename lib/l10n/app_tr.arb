@@ -617,7 +617,7 @@
   "ambientBrownNoise": "Kahverengi gürültü",
   "ambientPinkNoise": "Pembe gürültü",
   "yearHeatmapTitle": "Senin yılın",
-  "yearHeatmapHint": "Her kare bir gün; koyu renk daha çok odak demek. Mavi günleri seri koruması kurtardı.",
+  "yearHeatmapHint": "Her kare bir gün; renk ne kadar canlıysa o kadar çok odak. Mor günleri seri koruması kurtardı.",
   "yearHeatmapLocked": "VIP: bir yıllık odak tek bakışta, aylık rapor ve seri koruması.",
   "exportReport": "Aylık rapor (CSV)",
   "reportFailed": "Rapor oluşturulamadı.",

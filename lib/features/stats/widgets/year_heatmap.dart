@@ -113,7 +113,8 @@ class _Grid extends StatelessWidget {
     );
     final maxSeconds = byDay.values.fold<int>(0, (m, v) => v > m ? v : m);
     Color shade(DateTime day) {
-      if (protectedDays.contains(day)) return colors.tertiary;
+      // Fixed purple in every theme, so the hint text can name the colour.
+      if (protectedDays.contains(day)) return const Color(0xFF9D8CFF);
       final seconds = byDay[day] ?? 0;
       if (seconds <= 0 || maxSeconds <= 0) {
         return colors.surfaceContainerHighest;

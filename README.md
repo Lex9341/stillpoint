@@ -4,7 +4,7 @@ Stillpoint (formerly Flip Focus) is a Flutter focus timer built around one
 habit: put the phone face down and leave it there. It works fully offline;
 an account is optional.
 
-Android id: `com.akiro.stillpoint` · version 1.4.0 · not yet on Google Play.
+Google Play id: `com.FlipFocus.Akiro` (kept from Flip Focus so the app updates in place) · version 1.4.0.
 
 ## What it does
 
@@ -49,6 +49,19 @@ Linux sound playback uses GStreamer through `audioplayers`. On Arch Linux:
 ```sh
 sudo pacman -S --needed gstreamer gst-plugins-base gst-plugins-good gst-plugins-bad gst-plugins-ugly gst-libav
 ```
+
+## Store page
+
+Texts, screenshots and feature graphics for Google Play live in `store/`:
+
+```sh
+python3 store/listing.py              # texts, checks Play limits
+flutter test test/store --tags store --run-skipped --update-goldens   # raw screenshots
+python3 store/make_store_assets.py    # captioned screenshots + feature graphics
+```
+
+Icon sources: `store/brand/icon.svg` (render with rsvg-convert, then
+`dart run flutter_launcher_icons`).
 
 ## Release build
 

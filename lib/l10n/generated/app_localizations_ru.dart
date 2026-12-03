@@ -2156,7 +2156,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get yearHeatmapHint =>
-      'Каждый квадрат — день; чем темнее, тем больше фокуса. Голубые дни спасла защита серии.';
+      'Каждый квадрат — день; чем ярче, тем больше фокуса. Фиолетовые дни спасла защита серии.';
 
   @override
   String get yearHeatmapLocked =>

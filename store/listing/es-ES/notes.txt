@@ -1,0 +1,4 @@
+• Nuevo nombre: Flip Focus ahora es Stillpoint, con un icono nuevo.
+• Modo estricto: si levantas el teléfono tienes 10 segundos para dejarlo, o la sesión falla.
+• El modo volteo funciona con la pantalla apagada y ahorra batería.
+• VIP: mapa del año, informe mensual, sonidos de enfoque (lluvia, olas, chimenea, ruido) y protección de racha.

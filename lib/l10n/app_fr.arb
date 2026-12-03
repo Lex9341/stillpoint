@@ -617,7 +617,7 @@
   "ambientBrownNoise": "Bruit brun",
   "ambientPinkNoise": "Bruit rose",
   "yearHeatmapTitle": "Votre année",
-  "yearHeatmapHint": "Chaque case est un jour ; plus c'est foncé, plus il y a de concentration. Les jours bleus ont été sauvés par la protection de série.",
+  "yearHeatmapHint": "Chaque case est un jour ; plus elle est vive, plus il y a de concentration. Les jours violets ont été sauvés par la protection de série.",
   "yearHeatmapLocked": "VIP : une année de concentration d'un coup d'œil, un rapport mensuel et la protection de série.",
   "exportReport": "Rapport mensuel (CSV)",
   "reportFailed": "Impossible de créer le rapport.",

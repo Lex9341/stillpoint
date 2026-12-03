@@ -1,0 +1,4 @@
+• Nouveau nom : Flip Focus devient Stillpoint, avec une nouvelle icône.
+• Mode strict : téléphone repris ? 10 secondes pour le reposer, sinon la séance échoue.
+• Le mode retournement fonctionne écran éteint et économise la batterie.
+• VIP : carte de l'année, rapport mensuel, sons de concentration (pluie, vagues, cheminée, bruit) et protection de série.

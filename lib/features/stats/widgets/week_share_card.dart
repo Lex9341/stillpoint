@@ -11,7 +11,7 @@ import '../../../core/utils/time_formatters.dart';
 import '../../../data/models/session_summary.dart';
 
 const playStoreUrl =
-    'https://play.google.com/store/apps/details?id=com.akiro.stillpoint';
+    'https://play.google.com/store/apps/details?id=com.FlipFocus.Akiro';
 
 /// Shows a preview of the weekly card and shares it as an image, with a
 /// store link in the text so every share is also an invite.

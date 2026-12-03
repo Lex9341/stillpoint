@@ -1,0 +1,41 @@
+Telefonu ekranı aşağı bakacak şekilde bırak ve işe koyul. Stillpoint basit ve dürüst bir odak zamanlayıcısıdır: telefonu çevirdiğinde başlar, eline aldığın anda durur.
+
+ÇEVİR VE ODAKLAN
+• Başlatmak için telefonu çevir; eline alınca oturum duraklar
+• Ekran kapalıyken de çalışır, pil tasarrufu sağlar
+• Her eline alış sayılır: gerçekte ne kadar odaklandığını görürsün
+
+KATI MOD
+• Telefonu mu aldın? Geri bırakmak için 10 saniyen var
+• Yoksa oturum başarısız olur ve süresi sayılmaz
+• Alışkanlığı kalıcı kılan küçük bir sonuç
+
+POMODORO VE ZAMANLAYICILAR
+• Klasik Pomodoro: odak, kısa ve uzun mola
+• Geri sayım, aralıklar ve tur kaydeden kronometre, aynı anda birden fazla
+• Kendi programların ve hızlı ön ayarlar
+• Ekran kapalıyken bile mola ve oturum sonu uyarıları
+
+ALIŞKANLIK KAZAN
+• Ana ekranda ilerleme halkalı günlük hedef
+• Seriler ve nazik bir günlük hatırlatma
+• İlk oturumdan 100 saate kadar 15 başarım
+• İş, Ders, Okuma gibi etiketler ve etiket başına süre
+
+İLERLEMENİ GÖR
+• Bugün, hafta, ay ve toplam; en iyi gün, günlük ortalama
+• 7 ve 30 günlük grafikler, paylaşılabilir hafta kartı
+• Tek dokunuşla başlatan ana ekran widget'ı
+• Geçmişini dosya olarak dışa ve içe aktar
+
+GİZLİLİK
+• Tamamen çevrimdışı çalışır, hesap gerekmez
+• Reklam, analiz ve takip yok
+
+VIP — tek seferlik satın alma, abonelik yok:
+• Bütün yılının ısı haritası ve aylık rapor (CSV)
+• Odak sesleri: yağmur, dalga, şömine, kahverengi ve pembe gürültü
+• Seri koruması: haftada bir kaçırılan gün serini bozmaz
+• Premium temalar, ek sesler ve sınırsız etiket
+
+Diller: Türkçe, English, Русский, Deutsch, Español, Français, Português, Bahasa Indonesia, हिन्दी, O‘zbek, 简体中文.

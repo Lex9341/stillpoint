@@ -617,7 +617,7 @@
   "ambientBrownNoise": "Derau cokelat",
   "ambientPinkNoise": "Derau merah muda",
   "yearHeatmapTitle": "Tahunmu",
-  "yearHeatmapHint": "Setiap kotak adalah satu hari; makin gelap makin banyak fokus. Hari biru diselamatkan oleh pelindung runtunan.",
+  "yearHeatmapHint": "Setiap kotak adalah satu hari; makin terang, makin banyak fokus. Hari ungu diselamatkan oleh pelindung runtunan.",
   "yearHeatmapLocked": "VIP: setahun fokus dalam sekali lihat, laporan bulanan, dan pelindung runtunan.",
   "exportReport": "Laporan bulanan (CSV)",
   "reportFailed": "Gagal membuat laporan.",

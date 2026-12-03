@@ -2113,7 +2113,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get yearHeatmapHint =>
-      'Setiap kotak adalah satu hari; makin gelap makin banyak fokus. Hari biru diselamatkan oleh pelindung runtunan.';
+      'Setiap kotak adalah satu hari; makin terang, makin banyak fokus. Hari ungu diselamatkan oleh pelindung runtunan.';
 
   @override
   String get yearHeatmapLocked =>

@@ -1,0 +1,4 @@
+• Yeni ad: Flip Focus artık Stillpoint, yeni simgesiyle.
+• Katı mod: telefonu aldıysan geri bırakmak için 10 saniyen var, yoksa oturum başarısız olur.
+• Çevirme modu ekran kapalıyken de çalışır ve pil tasarrufu sağlar.
+• VIP: yıl ısı haritası, aylık rapor, odak sesleri (yağmur, dalga, şömine, gürültü) ve seri koruması.

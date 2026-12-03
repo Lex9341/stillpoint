@@ -617,7 +617,7 @@
   "ambientBrownNoise": "棕噪音",
   "ambientPinkNoise": "粉噪音",
   "yearHeatmapTitle": "你的一年",
-  "yearHeatmapHint": "每个方块代表一天，颜色越深专注越多。蓝色的日子由连续天数保护挽回。",
+  "yearHeatmapHint": "每个方块代表一天，颜色越亮专注越多。紫色的日子由连续天数保护挽回。",
   "yearHeatmapLocked": "VIP：一眼看清全年专注、月度报告和连续天数保护。",
   "exportReport": "月度报告（CSV）",
   "reportFailed": "无法生成报告。",

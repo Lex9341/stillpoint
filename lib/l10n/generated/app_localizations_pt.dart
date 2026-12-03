@@ -2131,7 +2131,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get yearHeatmapHint =>
-      'Cada quadrado é um dia; mais escuro significa mais foco. Os dias azuis foram salvos pela proteção de sequência.';
+      'Cada quadrado é um dia; quanto mais forte a cor, mais foco. Os dias roxos foram salvos pela proteção de sequência.';
 
   @override
   String get yearHeatmapLocked =>

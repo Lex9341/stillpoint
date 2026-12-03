@@ -2129,7 +2129,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get yearHeatmapHint =>
-      'Each square is a day; darker means more focus. Blue days were saved by the streak freeze.';
+      'Each square is a day; the brighter, the more focus. Purple days were saved by the streak freeze.';
 
   @override
   String get yearHeatmapLocked =>

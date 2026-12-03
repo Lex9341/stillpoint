@@ -2126,7 +2126,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get yearHeatmapHint =>
-      'Her kare bir gün; koyu renk daha çok odak demek. Mavi günleri seri koruması kurtardı.';
+      'Her kare bir gün; renk ne kadar canlıysa o kadar çok odak. Mor günleri seri koruması kurtardı.';
 
   @override
   String get yearHeatmapLocked =>

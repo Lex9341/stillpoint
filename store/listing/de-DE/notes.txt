@@ -1,0 +1,4 @@
+• Neuer Name: Aus Flip Focus wird Stillpoint, mit neuem Symbol.
+• Strenger Modus: Nach dem Aufheben hast du 10 Sekunden, sonst scheitert die Sitzung.
+• Der Umdrehen-Modus funktioniert bei ausgeschaltetem Bildschirm und spart Akku.
+• VIP: Jahres-Heatmap, Monatsbericht, Fokus-Klänge (Regen, Wellen, Kamin, Rauschen) und Serienschutz.

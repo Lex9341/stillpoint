@@ -193,7 +193,7 @@ class FlipService : Service(), SensorEventListener {
 
     private fun sessionNotification(title: String, body: String): Notification =
         builder(SESSION_CHANNEL)
-            .setSmallIcon(R.mipmap.ic_launcher)
+            .setSmallIcon(R.drawable.ic_stat_stillpoint)
             .setContentTitle(title)
             .setContentText(body)
             .setOngoing(true)
@@ -214,7 +214,7 @@ class FlipService : Service(), SensorEventListener {
         manager().notify(
             ALERT_ID,
             builder(ALERT_CHANNEL)
-                .setSmallIcon(R.mipmap.ic_launcher)
+                .setSmallIcon(R.drawable.ic_stat_stillpoint)
                 .setContentTitle(title)
                 .setContentText(body)
                 .setOnlyAlertOnce(true)

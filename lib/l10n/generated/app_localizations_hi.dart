@@ -2122,7 +2122,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get yearHeatmapHint =>
-      'हर खाना एक दिन है; जितना गहरा, उतना ज़्यादा फ़ोकस। नीले दिन स्ट्रीक सुरक्षा ने बचाए।';
+      'हर खाना एक दिन है; जितना चमकीला, उतना ज़्यादा फ़ोकस। बैंगनी दिन स्ट्रीक सुरक्षा ने बचाए।';
 
   @override
   String get yearHeatmapLocked =>

@@ -67,3 +67,4 @@ server/*serviceaccount*.json
 server/**/service-account*.json
 server/docker-compose.override.yml
 
+store/raw/

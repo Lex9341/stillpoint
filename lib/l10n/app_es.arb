@@ -617,7 +617,7 @@
   "ambientBrownNoise": "Ruido marrón",
   "ambientPinkNoise": "Ruido rosa",
   "yearHeatmapTitle": "Tu año",
-  "yearHeatmapHint": "Cada cuadro es un día; más oscuro significa más enfoque. Los días azules los salvó la protección de racha.",
+  "yearHeatmapHint": "Cada cuadro es un día; cuanto más intenso, más enfoque. Los días morados los salvó la protección de racha.",
   "yearHeatmapLocked": "VIP: un año de enfoque de un vistazo, informe mensual y protección de racha.",
   "exportReport": "Informe mensual (CSV)",
   "reportFailed": "No se pudo crear el informe.",

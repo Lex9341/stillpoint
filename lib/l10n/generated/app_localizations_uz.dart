@@ -2120,7 +2120,7 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get yearHeatmapHint =>
-      'Har bir katak — bir kun; qanchalik to‘q bo‘lsa, shuncha ko‘p fokus. Ko‘k kunlarni ketma-ketlik himoyasi saqlab qolgan.';
+      'Har bir katak — bir kun; qanchalik yorqin bo‘lsa, shuncha ko‘p fokus. Binafsha kunlarni ketma-ketlik himoyasi saqlab qolgan.';
 
   @override
   String get yearHeatmapLocked =>

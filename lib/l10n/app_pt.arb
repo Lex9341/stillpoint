@@ -617,7 +617,7 @@
   "ambientBrownNoise": "Ruído marrom",
   "ambientPinkNoise": "Ruído rosa",
   "yearHeatmapTitle": "Seu ano",
-  "yearHeatmapHint": "Cada quadrado é um dia; mais escuro significa mais foco. Os dias azuis foram salvos pela proteção de sequência.",
+  "yearHeatmapHint": "Cada quadrado é um dia; quanto mais forte a cor, mais foco. Os dias roxos foram salvos pela proteção de sequência.",
   "yearHeatmapLocked": "VIP: um ano de foco num relance, relatório mensal e proteção de sequência.",
   "exportReport": "Relatório mensal (CSV)",
   "reportFailed": "Não foi possível criar o relatório.",

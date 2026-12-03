@@ -2138,7 +2138,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get yearHeatmapHint =>
-      'Cada cuadro es un día; más oscuro significa más enfoque. Los días azules los salvó la protección de racha.';
+      'Cada cuadro es un día; cuanto más intenso, más enfoque. Los días morados los salvó la protección de racha.';
 
   @override
   String get yearHeatmapLocked =>

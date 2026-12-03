@@ -4,3 +4,7 @@ tags:
   #   flutter test test/golden --tags golden --run-skipped --update-goldens
   golden:
     skip: "Visual review only; run with --tags golden --run-skipped"
+  # Google Play screenshots (store/raw). Regenerate with:
+  #   flutter test test/store --tags store --run-skipped --update-goldens
+  store:
+    skip: "Store screenshots only; run with --tags store --run-skipped"
