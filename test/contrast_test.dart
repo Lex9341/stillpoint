@@ -1,6 +1,6 @@
-import 'package:flip_focus/core/theme/app_theme.dart';
-import 'package:flip_focus/core/theme/tokens.dart';
-import 'package:flip_focus/core/widgets/flip_clock.dart';
+import 'package:stillpoint/core/theme/app_theme.dart';
+import 'package:stillpoint/core/theme/tokens.dart';
+import 'package:stillpoint/core/widgets/flip_clock.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 

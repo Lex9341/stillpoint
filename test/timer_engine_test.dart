@@ -1,7 +1,7 @@
-import 'package:flip_focus/core/time/clock.dart';
-import 'package:flip_focus/core/time/runs.dart';
-import 'package:flip_focus/core/time/timer_hub.dart';
-import 'package:flip_focus/core/time/timer_program.dart';
+import 'package:stillpoint/core/time/clock.dart';
+import 'package:stillpoint/core/time/runs.dart';
+import 'package:stillpoint/core/time/timer_hub.dart';
+import 'package:stillpoint/core/time/timer_program.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

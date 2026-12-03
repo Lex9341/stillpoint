@@ -1,8 +1,8 @@
-import 'package:flip_focus/data/repositories/app_preferences_repository.dart';
-import 'package:flip_focus/data/models/completion_sound.dart';
-import 'package:flip_focus/features/themes/controllers/theme_controller.dart';
-import 'package:flip_focus/l10n/generated/app_localizations_en.dart';
-import 'package:flip_focus/l10n/generated/app_localizations_ru.dart';
+import 'package:stillpoint/data/repositories/app_preferences_repository.dart';
+import 'package:stillpoint/data/models/completion_sound.dart';
+import 'package:stillpoint/features/themes/controllers/theme_controller.dart';
+import 'package:stillpoint/l10n/generated/app_localizations_en.dart';
+import 'package:stillpoint/l10n/generated/app_localizations_ru.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 

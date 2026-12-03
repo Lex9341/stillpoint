@@ -1,4 +1,4 @@
-package com.flipfocus.app
+package com.akiro.stillpoint
 
 import io.flutter.embedding.android.FlutterActivity
 

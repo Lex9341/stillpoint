@@ -14,7 +14,7 @@ plugins {
 }
 
 android {
-    namespace = "com.flipfocus.app"
+    namespace = "com.akiro.stillpoint"
     compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
@@ -26,7 +26,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.FlipFocus.Akiro"
+        applicationId = "com.akiro.stillpoint"
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode

@@ -119,7 +119,7 @@ abstract class AppLocalizations {
   /// No description provided for @appTitle.
   ///
   /// In en, this message translates to:
-  /// **'Flip Focus'**
+  /// **'Stillpoint'**
   String get appTitle;
 
   /// No description provided for @home.
@@ -479,7 +479,7 @@ abstract class AppLocalizations {
   /// No description provided for @flipFocusUser.
   ///
   /// In en, this message translates to:
-  /// **'Flip Focus user'**
+  /// **'Stillpoint user'**
   String get flipFocusUser;
 
   /// No description provided for @personalize.
@@ -515,7 +515,7 @@ abstract class AppLocalizations {
   /// No description provided for @vipThemeCollection.
   ///
   /// In en, this message translates to:
-  /// **'Flip Focus VIP'**
+  /// **'Stillpoint VIP'**
   String get vipThemeCollection;
 
   /// No description provided for @upgradeToVip.
@@ -563,13 +563,13 @@ abstract class AppLocalizations {
   /// No description provided for @privacyIntro.
   ///
   /// In en, this message translates to:
-  /// **'This policy describes how Flip Focus handles data in the current beta.'**
+  /// **'This policy describes how Stillpoint handles data in the current beta.'**
   String get privacyIntro;
 
   /// No description provided for @privacyAccountsOptional.
   ///
   /// In en, this message translates to:
-  /// **'Creating an account is optional. Flip Focus works fully offline without one.'**
+  /// **'Creating an account is optional. Stillpoint works fully offline without one.'**
   String get privacyAccountsOptional;
 
   /// No description provided for @privacyLocalStorage.
@@ -599,7 +599,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacyVipPurchase.
   ///
   /// In en, this message translates to:
-  /// **'Flip Focus offers one optional one-time purchase (VIP lifetime unlock) through Google Play. Google Play handles your payment directly - Flip Focus never sees your card details. The purchase is verified with Google Play\'s servers before VIP is unlocked. No subscriptions are offered.'**
+  /// **'Stillpoint offers one optional one-time purchase (VIP lifetime unlock) through Google Play. Google Play handles your payment directly - Stillpoint never sees your card details. The purchase is verified with Google Play\'s servers before VIP is unlocked. No subscriptions are offered.'**
   String get privacyVipPurchase;
 
   /// No description provided for @privacyNoAnalytics.
@@ -845,7 +845,7 @@ abstract class AppLocalizations {
   /// No description provided for @resumeSessionMessage.
   ///
   /// In en, this message translates to:
-  /// **'Flip Focus found an unfinished session that didn\'t get saved last time.'**
+  /// **'Stillpoint found an unfinished session that didn\'t get saved last time.'**
   String get resumeSessionMessage;
 
   /// No description provided for @resumeAction.
@@ -959,7 +959,7 @@ abstract class AppLocalizations {
   /// No description provided for @notifRunningBody.
   ///
   /// In en, this message translates to:
-  /// **'Tap to return to Flip Focus'**
+  /// **'Tap to return to Stillpoint'**
   String get notifRunningBody;
 
   /// No description provided for @notifBreakStartedTitle.
@@ -1061,7 +1061,7 @@ abstract class AppLocalizations {
   /// No description provided for @exactAlarmDialogBody.
   ///
   /// In en, this message translates to:
-  /// **'To save battery, Android may delay the end-of-session alert by several minutes. Allow “Alarms & reminders” for Flip Focus so it rings on time.'**
+  /// **'To save battery, Android may delay the end-of-session alert by several minutes. Allow “Alarms & reminders” for Stillpoint so it rings on time.'**
   String get exactAlarmDialogBody;
 
   /// No description provided for @allowAction.
@@ -1481,13 +1481,13 @@ abstract class AppLocalizations {
   /// No description provided for @shareCardFooter.
   ///
   /// In en, this message translates to:
-  /// **'Flip Focus · Pomodoro & focus timer'**
+  /// **'Stillpoint · Pomodoro & focus timer'**
   String get shareCardFooter;
 
   /// No description provided for @shareText.
   ///
   /// In en, this message translates to:
-  /// **'My focus week in Flip Focus: {hours}. Try it:'**
+  /// **'My focus week in Stillpoint: {hours}. Try it:'**
   String shareText(String hours);
 
   /// No description provided for @shareFailed.
@@ -3551,7 +3551,7 @@ abstract class AppLocalizations {
   /// No description provided for @importInvalidFile.
   ///
   /// In en, this message translates to:
-  /// **'This file isn\'t a Flip Focus timer export or is damaged.'**
+  /// **'This file isn\'t a Stillpoint timer export or is damaged.'**
   String get importInvalidFile;
 
   /// No description provided for @importAction.

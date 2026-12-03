@@ -10,7 +10,7 @@ class AppLocalizationsZh extends AppLocalizations {
   AppLocalizationsZh([String locale = 'zh']) : super(locale);
 
   @override
-  String get appTitle => 'Flip Focus';
+  String get appTitle => 'Stillpoint';
 
   @override
   String get home => '首页';
@@ -194,7 +194,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get noSessionsYet => '还没有会话。';
 
   @override
-  String get flipFocusUser => 'Flip Focus 用户';
+  String get flipFocusUser => 'Stillpoint 用户';
 
   @override
   String get personalize => '个性化';
@@ -212,7 +212,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get amberGold => '琥珀金';
 
   @override
-  String get vipThemeCollection => 'Flip Focus VIP';
+  String get vipThemeCollection => 'Stillpoint VIP';
 
   @override
   String get upgradeToVip => '解锁 VIP';
@@ -237,10 +237,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get localDataOnly => '仅本地数据';
 
   @override
-  String get privacyIntro => '本政策说明 Flip Focus 当前版本如何处理数据。';
+  String get privacyIntro => '本政策说明 Stillpoint 当前版本如何处理数据。';
 
   @override
-  String get privacyAccountsOptional => '创建账户是可选的。没有账户，Flip Focus 也能完全离线使用。';
+  String get privacyAccountsOptional => '创建账户是可选的。没有账户，Stillpoint 也能完全离线使用。';
 
   @override
   String get privacyLocalStorage => '无论是否有账户，计时器会话、专注会话、统计、主题、语言和设置始终首先保存在设备上。';
@@ -258,7 +258,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get privacyVipPurchase =>
-      'Flip Focus 通过 Google Play 提供一项可选的一次性购买（终身 VIP）。付款由 Google Play 直接处理，Flip Focus 永远看不到你的卡片信息。解锁 VIP 前会通过 Google Play 服务器验证购买。不提供订阅。';
+      'Stillpoint 通过 Google Play 提供一项可选的一次性购买（终身 VIP）。付款由 Google Play 直接处理，Stillpoint 永远看不到你的卡片信息。解锁 VIP 前会通过 Google Play 服务器验证购买。不提供订阅。';
 
   @override
   String get privacyNoAnalytics => '应用不包含数据分析或崩溃报告。';
@@ -416,7 +416,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get resumeSessionTitle => '继续你的会话？';
 
   @override
-  String get resumeSessionMessage => 'Flip Focus 发现一个上次未保存的未完成会话。';
+  String get resumeSessionMessage => 'Stillpoint 发现一个上次未保存的未完成会话。';
 
   @override
   String get resumeAction => '继续';
@@ -476,7 +476,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get notifBreakRunningTitle => '休息中';
 
   @override
-  String get notifRunningBody => '点按返回 Flip Focus';
+  String get notifRunningBody => '点按返回 Stillpoint';
 
   @override
   String notifBreakStartedTitle(int cycle, int total) {
@@ -541,7 +541,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get exactAlarmDialogBody =>
-      '为了省电，Android 可能会把会话结束提醒推迟几分钟。请允许 Flip Focus 使用“闹钟和提醒”，让它准时响起。';
+      '为了省电，Android 可能会把会话结束提醒推迟几分钟。请允许 Stillpoint 使用“闹钟和提醒”，让它准时响起。';
 
   @override
   String get allowAction => '允许';
@@ -773,11 +773,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get shareCardTitle => '我的专注一周';
 
   @override
-  String get shareCardFooter => 'Flip Focus · 番茄钟专注计时器';
+  String get shareCardFooter => 'Stillpoint · 番茄钟专注计时器';
 
   @override
   String shareText(String hours) {
-    return '我在 Flip Focus 的专注一周：$hours。来试试：';
+    return '我在 Stillpoint 的专注一周：$hours。来试试：';
   }
 
   @override
@@ -1924,7 +1924,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get importInvalidFile => '此文件不是 Flip Focus 计时器导出文件，或已损坏。';
+  String get importInvalidFile => '此文件不是 Stillpoint 计时器导出文件，或已损坏。';
 
   @override
   String get importAction => '导入';

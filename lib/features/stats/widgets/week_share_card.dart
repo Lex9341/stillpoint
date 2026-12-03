@@ -11,7 +11,7 @@ import '../../../core/utils/time_formatters.dart';
 import '../../../data/models/session_summary.dart';
 
 const playStoreUrl =
-    'https://play.google.com/store/apps/details?id=com.FlipFocus.Akiro';
+    'https://play.google.com/store/apps/details?id=com.akiro.stillpoint';
 
 /// Shows a preview of the weekly card and shares it as an image, with a
 /// store link in the text so every share is also an invite.
@@ -73,10 +73,10 @@ Future<bool> _shareBoundary(GlobalKey key, String text) async {
           XFile.fromData(
             bytes.buffer.asUint8List(),
             mimeType: 'image/png',
-            name: 'flip_focus_week.png',
+            name: 'stillpoint_week.png',
           ),
         ],
-        fileNameOverrides: const ['flip_focus_week.png'],
+        fileNameOverrides: const ['stillpoint_week.png'],
       ),
     );
     return true;

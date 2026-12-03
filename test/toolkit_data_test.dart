@@ -1,14 +1,14 @@
 import 'dart:convert';
 
-import 'package:flip_focus/core/time/runs.dart';
-import 'package:flip_focus/core/time/timer_program.dart';
-import 'package:flip_focus/data/models/activity_record.dart';
-import 'package:flip_focus/data/models/activity_stats.dart';
-import 'package:flip_focus/data/repositories/activity_repository.dart';
-import 'package:flip_focus/data/repositories/program_library_repository.dart';
-import 'package:flip_focus/data/repositories/toolkit_settings_repository.dart';
-import 'package:flip_focus/features/timers/services/toolkit_transfer.dart';
-import 'package:flip_focus/l10n/generated/app_localizations.dart';
+import 'package:stillpoint/core/time/runs.dart';
+import 'package:stillpoint/core/time/timer_program.dart';
+import 'package:stillpoint/data/models/activity_record.dart';
+import 'package:stillpoint/data/models/activity_stats.dart';
+import 'package:stillpoint/data/repositories/activity_repository.dart';
+import 'package:stillpoint/data/repositories/program_library_repository.dart';
+import 'package:stillpoint/data/repositories/toolkit_settings_repository.dart';
+import 'package:stillpoint/features/timers/services/toolkit_transfer.dart';
+import 'package:stillpoint/l10n/generated/app_localizations.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -192,6 +192,13 @@ void main() {
       );
       expect(preview.programs.single.id, 'ok');
       expect(preview.invalid, 2);
+    });
+
+    test('still opens files exported before the rename to Stillpoint', () {
+      final preview = ToolkitTransfer.parse(
+        bytes({'format': 'flipfocus.toolkit', 'version': 1, 'programs': []}),
+      );
+      expect(preview.programs, isEmpty);
     });
 
     test('CSV quotes fields and neutralizes formulas', () {

@@ -54,7 +54,7 @@ class SessionExportService {
       final json = await buildExportJson(repository: repository);
       final bytes = Uint8List.fromList(utf8.encode(json));
       final fileName =
-          'flip_focus_export_${DateTime.now().millisecondsSinceEpoch}.json';
+          'stillpoint_export_${DateTime.now().millisecondsSinceEpoch}.json';
       final path = await (saveFileOverride ?? _defaultSaveFile)(
         suggestedName: fileName,
         bytes: bytes,

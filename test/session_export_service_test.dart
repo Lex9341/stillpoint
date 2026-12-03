@@ -1,10 +1,10 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
-import 'package:flip_focus/data/models/focus_session.dart';
-import 'package:flip_focus/data/models/timer_session.dart';
-import 'package:flip_focus/data/repositories/session_repository.dart';
-import 'package:flip_focus/data/services/session_export_service.dart';
+import 'package:stillpoint/data/models/focus_session.dart';
+import 'package:stillpoint/data/models/timer_session.dart';
+import 'package:stillpoint/data/repositories/session_repository.dart';
+import 'package:stillpoint/data/services/session_export_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 

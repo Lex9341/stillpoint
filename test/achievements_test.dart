@@ -1,6 +1,6 @@
-import 'package:flip_focus/data/models/achievement.dart';
-import 'package:flip_focus/data/models/session_summary.dart';
-import 'package:flip_focus/data/models/timer_session.dart';
+import 'package:stillpoint/data/models/achievement.dart';
+import 'package:stillpoint/data/models/session_summary.dart';
+import 'package:stillpoint/data/models/timer_session.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 SessionSummary _session(DateTime date, int seconds, {bool finished = true}) =>

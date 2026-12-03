@@ -10,7 +10,7 @@ class AppLocalizationsId extends AppLocalizations {
   AppLocalizationsId([String locale = 'id']) : super(locale);
 
   @override
-  String get appTitle => 'Flip Focus';
+  String get appTitle => 'Stillpoint';
 
   @override
   String get home => 'Beranda';
@@ -196,7 +196,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get noSessionsYet => 'Belum ada sesi.';
 
   @override
-  String get flipFocusUser => 'Pengguna Flip Focus';
+  String get flipFocusUser => 'Pengguna Stillpoint';
 
   @override
   String get personalize => 'Personalisasi';
@@ -214,7 +214,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get amberGold => 'Emas kuning';
 
   @override
-  String get vipThemeCollection => 'Flip Focus VIP';
+  String get vipThemeCollection => 'Stillpoint VIP';
 
   @override
   String get upgradeToVip => 'Buka VIP';
@@ -241,11 +241,11 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get privacyIntro =>
-      'Kebijakan ini menjelaskan cara Flip Focus menangani data pada versi saat ini.';
+      'Kebijakan ini menjelaskan cara Stillpoint menangani data pada versi saat ini.';
 
   @override
   String get privacyAccountsOptional =>
-      'Membuat akun bersifat opsional. Flip Focus berfungsi penuh secara offline tanpa akun.';
+      'Membuat akun bersifat opsional. Stillpoint berfungsi penuh secara offline tanpa akun.';
 
   @override
   String get privacyLocalStorage =>
@@ -265,7 +265,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get privacyVipPurchase =>
-      'Flip Focus menawarkan satu pembelian opsional sekali bayar (VIP seumur hidup) melalui Google Play. Google Play memproses pembayaran secara langsung; Flip Focus tidak pernah melihat data kartumu. Pembelian diverifikasi dengan server Google Play sebelum VIP dibuka. Tidak ada langganan.';
+      'Stillpoint menawarkan satu pembelian opsional sekali bayar (VIP seumur hidup) melalui Google Play. Google Play memproses pembayaran secara langsung; Stillpoint tidak pernah melihat data kartumu. Pembelian diverifikasi dengan server Google Play sebelum VIP dibuka. Tidak ada langganan.';
 
   @override
   String get privacyNoAnalytics =>
@@ -431,7 +431,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get resumeSessionMessage =>
-      'Flip Focus menemukan sesi yang belum selesai dan tidak tersimpan terakhir kali.';
+      'Stillpoint menemukan sesi yang belum selesai dan tidak tersimpan terakhir kali.';
 
   @override
   String get resumeAction => 'Lanjutkan';
@@ -492,7 +492,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get notifBreakRunningTitle => 'Sedang istirahat';
 
   @override
-  String get notifRunningBody => 'Ketuk untuk kembali ke Flip Focus';
+  String get notifRunningBody => 'Ketuk untuk kembali ke Stillpoint';
 
   @override
   String notifBreakStartedTitle(int cycle, int total) {
@@ -560,7 +560,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get exactAlarmDialogBody =>
-      'Untuk menghemat baterai, Android bisa menunda peringatan akhir sesi beberapa menit. Izinkan \"Alarm & pengingat\" untuk Flip Focus agar berbunyi tepat waktu.';
+      'Untuk menghemat baterai, Android bisa menunda peringatan akhir sesi beberapa menit. Izinkan \"Alarm & pengingat\" untuk Stillpoint agar berbunyi tepat waktu.';
 
   @override
   String get allowAction => 'Izinkan';
@@ -794,11 +794,11 @@ class AppLocalizationsId extends AppLocalizations {
   String get shareCardTitle => 'Minggu fokusku';
 
   @override
-  String get shareCardFooter => 'Flip Focus · timer Pomodoro & fokus';
+  String get shareCardFooter => 'Stillpoint · timer Pomodoro & fokus';
 
   @override
   String shareText(String hours) {
-    return 'Minggu fokusku di Flip Focus: $hours. Coba juga:';
+    return 'Minggu fokusku di Stillpoint: $hours. Coba juga:';
   }
 
   @override
@@ -1966,7 +1966,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get importInvalidFile =>
-      'File ini bukan ekspor timer Flip Focus atau rusak.';
+      'File ini bukan ekspor timer Stillpoint atau rusak.';
 
   @override
   String get importAction => 'Impor';

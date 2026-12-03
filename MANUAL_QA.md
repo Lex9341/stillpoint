@@ -1,4 +1,4 @@
-# Flip Focus Manual QA
+# Stillpoint Manual QA
 
 Use this checklist before sharing a private beta build.
 

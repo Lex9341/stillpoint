@@ -89,13 +89,13 @@ BEGIN
     BEGIN
         BLOCK "040904e4"
         BEGIN
-            VALUE "CompanyName", "com.flipfocus" "\0"
-            VALUE "FileDescription", "Flip Focus" "\0"
+            VALUE "CompanyName", "com.akiro" "\0"
+            VALUE "FileDescription", "Stillpoint" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
-            VALUE "InternalName", "flip_focus" "\0"
-            VALUE "LegalCopyright", "Copyright (C) 2026 com.flipfocus. All rights reserved." "\0"
-            VALUE "OriginalFilename", "flip_focus.exe" "\0"
-            VALUE "ProductName", "Flip Focus" "\0"
+            VALUE "InternalName", "stillpoint" "\0"
+            VALUE "LegalCopyright", "Copyright (C) 2026 com.akiro. All rights reserved." "\0"
+            VALUE "OriginalFilename", "stillpoint.exe" "\0"
+            VALUE "ProductName", "Stillpoint" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END

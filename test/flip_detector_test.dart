@@ -1,4 +1,4 @@
-import 'package:flip_focus/data/services/flip_detector.dart';
+import 'package:stillpoint/data/services/flip_detector.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

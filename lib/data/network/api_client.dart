@@ -13,7 +13,7 @@ const _defaultBaseUrl = 'http://localhost:3100';
 
 /// Every request must identify which tenant project it belongs to. Set via
 /// `--dart-define=PROJECT_API_KEY=<key>` using the key printed by
-/// `npm run create-project -- flip-focus "Flip Focus"` in platform-server.
+/// `npm run create-project -- flip-focus "Stillpoint"` in platform-server.
 /// This key routes to a tenant, it is not a secret that needs hiding from a
 /// distributed client binary (comparable to a Firebase/Supabase public
 /// client key) - the real security boundary is the user's password + JWT.
@@ -162,7 +162,7 @@ class ApiClient {
           'ApiClient._refresh: unexpected response shape '
           '(accessToken=${data?['accessToken'] != null}, '
           'refreshToken=${data?['refreshToken'] != null})',
-          name: 'flip_focus',
+          name: 'stillpoint',
         );
         return false;
       }
@@ -175,13 +175,13 @@ class ApiClient {
       log(
         'ApiClient._refresh failed: DioException '
         '${error.response?.statusCode}',
-        name: 'flip_focus',
+        name: 'stillpoint',
       );
       return false;
     } on Object catch (error) {
       log(
         'ApiClient._refresh failed: ${error.runtimeType}',
-        name: 'flip_focus',
+        name: 'stillpoint',
       );
       return false;
     }

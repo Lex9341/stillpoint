@@ -1,7 +1,7 @@
 import 'package:dio/dio.dart';
-import 'package:flip_focus/data/network/api_client.dart';
-import 'package:flip_focus/data/network/token_store.dart';
-import 'package:flip_focus/data/repositories/auth_repository.dart';
+import 'package:stillpoint/data/network/api_client.dart';
+import 'package:stillpoint/data/network/token_store.dart';
+import 'package:stillpoint/data/repositories/auth_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/fake_dio_adapter.dart';

@@ -1,4 +1,4 @@
-# Flip Focus Roadmap
+# Stillpoint Roadmap
 
 This roadmap documents planned work after the v0.1 private beta. It is not a promise that every feature is implemented today.
 
@@ -15,7 +15,7 @@ As of v0.6.0, real (not fake) optional accounts, backend sync, account deletion,
 
 ## v0.1 - Private Local Beta
 
-Goal: make Flip Focus safe and honest for close testers.
+Goal: make Stillpoint safe and honest for close testers.
 
 - Local normal timer.
 - Local focus/break cycles.
@@ -87,7 +87,7 @@ Goal: real, optional account system with sync and a real VIP purchase, without m
 Implemented:
 
 - Email/password account system, with JWT access tokens and rotating, reuse-detected refresh tokens.
-- Backend API: shared, multi-tenant `~/Projects/platform-server` (Node/Express/PostgreSQL/Prisma) - Flip Focus is one project/tenant on it, not a bespoke per-app backend. See `platform-server/README.md`.
+- Backend API: shared, multi-tenant `~/Projects/platform-server` (Node/Express/PostgreSQL/Prisma) - Stillpoint is one project/tenant on it, not a bespoke per-app backend. See `platform-server/README.md`.
 - Session history sync: local save/delete is always the source of truth; signed-in devices mirror to the server best-effort and merge on sign-in.
 - Account deletion flow: `DELETE /v1/account` (password re-entry required) cascades to all of that account's server-side data.
 - Google Play Billing VIP purchase (`vip_lifetime`), server-verified against Google's Android Publisher API before any entitlement is granted - never trusted from the client alone.

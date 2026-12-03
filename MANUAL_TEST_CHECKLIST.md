@@ -1,4 +1,4 @@
-# Flip Focus 1.0 — manual test checklist
+# Stillpoint 1.0 — manual test checklist
 
 - [ ] Launch succeeds and Home, Focus, Stats, Account tabs all open.
 - [ ] Home presets 5/10/15/30/60 select correctly; Custom accepts 1–1440 minutes.

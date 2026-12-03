@@ -1,4 +1,4 @@
-# Flip Focus Backlog
+# Stillpoint Backlog
 
 This backlog captures future work planned after v0.1. Items are grouped by priority and dependency level.
 

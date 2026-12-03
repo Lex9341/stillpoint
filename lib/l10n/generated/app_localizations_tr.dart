@@ -10,7 +10,7 @@ class AppLocalizationsTr extends AppLocalizations {
   AppLocalizationsTr([String locale = 'tr']) : super(locale);
 
   @override
-  String get appTitle => 'Flip Focus';
+  String get appTitle => 'Stillpoint';
 
   @override
   String get home => 'Ana sayfa';
@@ -196,7 +196,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get noSessionsYet => 'Henüz oturum yok.';
 
   @override
-  String get flipFocusUser => 'Flip Focus kullanıcısı';
+  String get flipFocusUser => 'Stillpoint kullanıcısı';
 
   @override
   String get personalize => 'Kişiselleştir';
@@ -214,7 +214,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get amberGold => 'Kehribar altın';
 
   @override
-  String get vipThemeCollection => 'Flip Focus VIP';
+  String get vipThemeCollection => 'Stillpoint VIP';
 
   @override
   String get upgradeToVip => 'VIP\'in kilidini aç';
@@ -241,11 +241,11 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get privacyIntro =>
-      'Bu politika, Flip Focus\'un mevcut sürümde verileri nasıl işlediğini açıklar.';
+      'Bu politika, Stillpoint\'un mevcut sürümde verileri nasıl işlediğini açıklar.';
 
   @override
   String get privacyAccountsOptional =>
-      'Hesap oluşturmak isteğe bağlıdır. Flip Focus hesap olmadan da tamamen çevrimdışı çalışır.';
+      'Hesap oluşturmak isteğe bağlıdır. Stillpoint hesap olmadan da tamamen çevrimdışı çalışır.';
 
   @override
   String get privacyLocalStorage =>
@@ -265,7 +265,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get privacyVipPurchase =>
-      'Flip Focus, Google Play üzerinden isteğe bağlı tek bir satın alma (ömür boyu VIP) sunar. Ödemeyi doğrudan Google Play işler; Flip Focus kart bilgilerini asla görmez. VIP açılmadan önce satın alma Google Play sunucularıyla doğrulanır. Abonelik yoktur.';
+      'Stillpoint, Google Play üzerinden isteğe bağlı tek bir satın alma (ömür boyu VIP) sunar. Ödemeyi doğrudan Google Play işler; Stillpoint kart bilgilerini asla görmez. VIP açılmadan önce satın alma Google Play sunucularıyla doğrulanır. Abonelik yoktur.';
 
   @override
   String get privacyNoAnalytics =>
@@ -436,7 +436,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get resumeSessionMessage =>
-      'Flip Focus geçen sefer kaydedilmemiş, yarım kalmış bir oturum buldu.';
+      'Stillpoint geçen sefer kaydedilmemiş, yarım kalmış bir oturum buldu.';
 
   @override
   String get resumeAction => 'Devam et';
@@ -497,7 +497,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get notifBreakRunningTitle => 'Mola sürüyor';
 
   @override
-  String get notifRunningBody => 'Flip Focus\'a dönmek için dokun';
+  String get notifRunningBody => 'Stillpoint\'a dönmek için dokun';
 
   @override
   String notifBreakStartedTitle(int cycle, int total) {
@@ -567,7 +567,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get exactAlarmDialogBody =>
-      'Android pil tasarrufu için oturum sonu uyarısını birkaç dakika geciktirebilir. Zamanında çalması için Flip Focus\'a \"Alarmlar ve hatırlatıcılar\" izni ver.';
+      'Android pil tasarrufu için oturum sonu uyarısını birkaç dakika geciktirebilir. Zamanında çalması için Stillpoint\'a \"Alarmlar ve hatırlatıcılar\" izni ver.';
 
   @override
   String get allowAction => 'İzin ver';
@@ -803,11 +803,11 @@ class AppLocalizationsTr extends AppLocalizations {
   String get shareCardTitle => 'Odak haftam';
 
   @override
-  String get shareCardFooter => 'Flip Focus · Pomodoro ve odak zamanlayıcısı';
+  String get shareCardFooter => 'Stillpoint · Pomodoro ve odak zamanlayıcısı';
 
   @override
   String shareText(String hours) {
-    return 'Flip Focus\'ta odak haftam: $hours. Sen de dene:';
+    return 'Stillpoint\'ta odak haftam: $hours. Sen de dene:';
   }
 
   @override
@@ -1980,7 +1980,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get importInvalidFile =>
-      'Bu dosya bir Flip Focus zamanlayıcı dışa aktarımı değil ya da hasarlı.';
+      'Bu dosya bir Stillpoint zamanlayıcı dışa aktarımı değil ya da hasarlı.';
 
   @override
   String get importAction => 'İçe aktar';

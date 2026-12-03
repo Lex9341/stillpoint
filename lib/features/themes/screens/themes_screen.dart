@@ -150,7 +150,7 @@ class _VipUpgradeCard extends StatelessWidget {
           ],
           const SizedBox(height: Space.lg),
           // A Google Play purchase belongs to the Google account on the phone:
-          // no Flip Focus sign-in is needed to buy or to keep it.
+          // no Stillpoint sign-in is needed to buy or to keep it.
           PrimaryButton(
             label: billing.isPurchasing
                 ? l10n.purchasePending

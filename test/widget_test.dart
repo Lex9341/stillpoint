@@ -1,6 +1,6 @@
-import 'package:flip_focus/app.dart';
-import 'package:flip_focus/data/repositories/app_preferences_repository.dart';
-import 'package:flip_focus/l10n/generated/app_localizations.dart';
+import 'package:stillpoint/app.dart';
+import 'package:stillpoint/data/repositories/app_preferences_repository.dart';
+import 'package:stillpoint/l10n/generated/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -18,16 +18,16 @@ void main() {
   testWidgets('app launches with four English destinations', (tester) async {
     usePhoneSurface(tester);
     await AppPreferencesRepository.instance.setLanguage('en');
-    await tester.pumpWidget(const FlipFocusApp());
+    await tester.pumpWidget(const StillpointApp());
     await tester.pumpAndSettle();
 
-    expect(find.text('Flip Focus'), findsOneWidget);
+    expect(find.text('Stillpoint'), findsOneWidget);
     expect(find.text('Home'), findsOneWidget);
     expect(find.text('Timers'), findsWidgets);
     expect(find.text('Stats'), findsOneWidget);
     expect(find.text('Account'), findsOneWidget);
     expect(
-      AppLocalizations.of(tester.element(find.text('Flip Focus'))).clear,
+      AppLocalizations.of(tester.element(find.text('Stillpoint'))).clear,
       'Stop and save',
     );
 
@@ -52,7 +52,7 @@ void main() {
   ) async {
     usePhoneSurface(tester);
     await AppPreferencesRepository.instance.setLanguage('ru');
-    await tester.pumpWidget(const FlipFocusApp());
+    await tester.pumpWidget(const StillpointApp());
     await tester.pumpAndSettle();
 
     expect(find.text('Главная'), findsOneWidget);
@@ -86,13 +86,13 @@ void main() {
     await tester.pumpAndSettle();
     expect(
       find.text(
-        'Создание аккаунта необязательно. Flip Focus полностью работает и без него, в офлайн-режиме.',
+        'Создание аккаунта необязательно. Stillpoint полностью работает и без него, в офлайн-режиме.',
       ),
       findsOneWidget,
     );
     expect(
       find.text(
-        'Flip Focus предлагает одну опциональную разовую покупку (пожизненный VIP) через Google Play. Google Play обрабатывает платёж напрямую — Flip Focus никогда не видит данные вашей карты. Покупка проверяется на серверах Google Play перед разблокировкой VIP. Подписок нет.',
+        'Stillpoint предлагает одну опциональную разовую покупку (пожизненный VIP) через Google Play. Google Play обрабатывает платёж напрямую — Stillpoint никогда не видит данные вашей карты. Покупка проверяется на серверах Google Play перед разблокировкой VIP. Подписок нет.',
       ),
       findsOneWidget,
     );
@@ -107,7 +107,7 @@ void main() {
   ) async {
     usePhoneSurface(tester);
     await AppPreferencesRepository.instance.setLanguage('en');
-    await tester.pumpWidget(const FlipFocusApp());
+    await tester.pumpWidget(const StillpointApp());
     await tester.pumpAndSettle();
 
     await _tapDestination(tester, 3);

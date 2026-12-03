@@ -1,5 +1,5 @@
-import 'package:flip_focus/core/constants/app_constants.dart';
-import 'package:flip_focus/data/repositories/quick_presets_repository.dart';
+import 'package:stillpoint/core/constants/app_constants.dart';
+import 'package:stillpoint/data/repositories/quick_presets_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 

@@ -1,4 +1,4 @@
-import 'package:flip_focus/data/repositories/tags_repository.dart';
+import 'package:stillpoint/data/repositories/tags_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 

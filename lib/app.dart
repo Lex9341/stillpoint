@@ -1,4 +1,4 @@
-import 'package:flip_focus/core/l10n/l10n.dart';
+import 'package:stillpoint/core/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'core/routing/app_shell.dart';
@@ -7,8 +7,8 @@ import 'data/repositories/billing_repository.dart';
 import 'features/themes/controllers/theme_controller.dart';
 import 'l10n/generated/app_localizations.dart';
 
-class FlipFocusApp extends StatelessWidget {
-  const FlipFocusApp({super.key});
+class StillpointApp extends StatelessWidget {
+  const StillpointApp({super.key});
 
   @override
   Widget build(BuildContext context) {

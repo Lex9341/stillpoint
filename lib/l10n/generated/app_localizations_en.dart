@@ -10,7 +10,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appTitle => 'Flip Focus';
+  String get appTitle => 'Stillpoint';
 
   @override
   String get home => 'Home';
@@ -197,7 +197,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noSessionsYet => 'No sessions yet.';
 
   @override
-  String get flipFocusUser => 'Flip Focus user';
+  String get flipFocusUser => 'Stillpoint user';
 
   @override
   String get personalize => 'Personalize';
@@ -215,7 +215,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get amberGold => 'Amber Gold';
 
   @override
-  String get vipThemeCollection => 'Flip Focus VIP';
+  String get vipThemeCollection => 'Stillpoint VIP';
 
   @override
   String get upgradeToVip => 'Unlock VIP';
@@ -243,11 +243,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyIntro =>
-      'This policy describes how Flip Focus handles data in the current beta.';
+      'This policy describes how Stillpoint handles data in the current beta.';
 
   @override
   String get privacyAccountsOptional =>
-      'Creating an account is optional. Flip Focus works fully offline without one.';
+      'Creating an account is optional. Stillpoint works fully offline without one.';
 
   @override
   String get privacyLocalStorage =>
@@ -267,7 +267,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyVipPurchase =>
-      'Flip Focus offers one optional one-time purchase (VIP lifetime unlock) through Google Play. Google Play handles your payment directly - Flip Focus never sees your card details. The purchase is verified with Google Play\'s servers before VIP is unlocked. No subscriptions are offered.';
+      'Stillpoint offers one optional one-time purchase (VIP lifetime unlock) through Google Play. Google Play handles your payment directly - Stillpoint never sees your card details. The purchase is verified with Google Play\'s servers before VIP is unlocked. No subscriptions are offered.';
 
   @override
   String get privacyNoAnalytics =>
@@ -438,7 +438,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get resumeSessionMessage =>
-      'Flip Focus found an unfinished session that didn\'t get saved last time.';
+      'Stillpoint found an unfinished session that didn\'t get saved last time.';
 
   @override
   String get resumeAction => 'Continue';
@@ -499,7 +499,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notifBreakRunningTitle => 'Break in progress';
 
   @override
-  String get notifRunningBody => 'Tap to return to Flip Focus';
+  String get notifRunningBody => 'Tap to return to Stillpoint';
 
   @override
   String notifBreakStartedTitle(int cycle, int total) {
@@ -569,7 +569,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get exactAlarmDialogBody =>
-      'To save battery, Android may delay the end-of-session alert by several minutes. Allow “Alarms & reminders” for Flip Focus so it rings on time.';
+      'To save battery, Android may delay the end-of-session alert by several minutes. Allow “Alarms & reminders” for Stillpoint so it rings on time.';
 
   @override
   String get allowAction => 'Allow';
@@ -805,11 +805,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shareCardTitle => 'My focus week';
 
   @override
-  String get shareCardFooter => 'Flip Focus · Pomodoro & focus timer';
+  String get shareCardFooter => 'Stillpoint · Pomodoro & focus timer';
 
   @override
   String shareText(String hours) {
-    return 'My focus week in Flip Focus: $hours. Try it:';
+    return 'My focus week in Stillpoint: $hours. Try it:';
   }
 
   @override
@@ -1982,7 +1982,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get importInvalidFile =>
-      'This file isn\'t a Flip Focus timer export or is damaged.';
+      'This file isn\'t a Stillpoint timer export or is damaged.';
 
   @override
   String get importAction => 'Import';

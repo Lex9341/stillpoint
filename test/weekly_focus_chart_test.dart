@@ -1,5 +1,5 @@
-import 'package:flip_focus/features/stats/widgets/daily_focus_chart.dart';
-import 'package:flip_focus/features/stats/widgets/weekly_focus_chart.dart';
+import 'package:stillpoint/features/stats/widgets/daily_focus_chart.dart';
+import 'package:stillpoint/features/stats/widgets/weekly_focus_chart.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 

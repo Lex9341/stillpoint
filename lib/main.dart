@@ -40,7 +40,7 @@ Future<void> main() async {
     unawaited(SyncRepository.instance.syncAfterSignIn());
   }
   unawaited(BillingRepository.instance.initialize());
-  runApp(const FlipFocusApp());
+  runApp(const StillpointApp());
 }
 
 /// Keeps the daily reminder and the home-screen widget in step with the data:

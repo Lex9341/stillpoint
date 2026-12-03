@@ -1,12 +1,12 @@
-# Flip Focus Privacy Policy
+# Stillpoint Privacy Policy
 
 ## Overview
 
-Flip Focus is local-first. It works fully offline without an account. Creating an account is optional and only adds cross-device sync of your session history.
+Stillpoint is local-first. It works fully offline without an account. Creating an account is optional and only adds cross-device sync of your session history.
 
 ## What Data Is Stored Locally
 
-Flip Focus always stores data on the user's device first, using local app storage, whether or not an account exists. Stored data may include:
+Stillpoint always stores data on the user's device first, using local app storage, whether or not an account exists. Stored data may include:
 
 - Timer sessions.
 - Focus sessions.
@@ -21,7 +21,7 @@ Flip Focus always stores data on the user's device first, using local app storag
 - How many times the phone was picked up during a flip-mode session.
 - Which achievements you have already been shown.
 
-Flip Focus stores this data conceptually in the app's local device storage through Flutter's `SharedPreferences` APIs.
+Stillpoint stores this data conceptually in the app's local device storage through Flutter's `SharedPreferences` APIs.
 
 ## What Data Is Stored on the Server (Only If You Create an Account)
 
@@ -43,11 +43,11 @@ Deleting an account does not delete local session history stored on the device; 
 
 ## Payments and VIP Status
 
-Flip Focus offers a single optional one-time purchase ("VIP lifetime unlock") through Google Play. If you buy it:
+Stillpoint offers a single optional one-time purchase ("VIP lifetime unlock") through Google Play. If you buy it:
 
-- Google Play processes the payment; Flip Focus never sees or stores your payment details (card number, etc.).
+- Google Play processes the payment; Stillpoint never sees or stores your payment details (card number, etc.).
 - The app asks Google Play, on your device, whether your Google account owns VIP, and remembers the answer locally so VIP also works offline. A refund made through Google Play removes VIP on the next start.
-- If you are signed in to a Flip Focus account, the app also sends the purchase token to our server, which checks it with Google Play's API and links VIP to your account (so it follows you to other devices). The server stores the purchase token, product id and entitlement status. Without an account nothing about the purchase leaves your device except to Google Play.
+- If you are signed in to a Stillpoint account, the app also sends the purchase token to our server, which checks it with Google Play's API and links VIP to your account (so it follows you to other devices). The server stores the purchase token, product id and entitlement status. Without an account nothing about the purchase leaves your device except to Google Play.
 
 No subscriptions are offered - it is a single non-consumable purchase.
 
@@ -66,7 +66,7 @@ Sound, vibration, and keep-screen-awake behavior use local device APIs where sup
 
 ## Data Deletion
 
-Users can delete local Flip Focus data by clearing the app data through the operating system or uninstalling the app. Platform backups may behave differently depending on device settings. This is separate from deleting an account on the server (see above).
+Users can delete local Stillpoint data by clearing the app data through the operating system or uninstalling the app. Platform backups may behave differently depending on device settings. This is separate from deleting an account on the server (see above).
 
 ## Future Changes
 

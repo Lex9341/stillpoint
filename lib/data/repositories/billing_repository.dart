@@ -30,7 +30,7 @@ typedef OwnedProductsQuery = Future<Set<String>?> Function();
 /// Play is the source of truth: on start the app asks Play which purchases
 /// the user currently owns (a refunded purchase is no longer listed, so VIP
 /// is withdrawn on the next start). The last answer is cached so VIP keeps
-/// working offline. When a Flip Focus server is reachable the purchase is
+/// working offline. When a Stillpoint server is reachable the purchase is
 /// also reported to it (account-wide entitlement, other platforms), but VIP
 /// never depends on that server being up.
 class BillingRepository extends ChangeNotifier {
@@ -163,7 +163,7 @@ class BillingRepository extends ChangeNotifier {
     }
   }
 
-  /// Account-wide entitlement from the Flip Focus server, when one is
+  /// Account-wide entitlement from the Stillpoint server, when one is
   /// configured and reachable. Purely additive: it can grant, never revoke
   /// what Google Play says this device owns.
   Future<void> refreshEntitlement() async {

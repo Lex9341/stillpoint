@@ -1,4 +1,4 @@
-package com.flipfocus.app
+package com.akiro.stillpoint
 
 import android.appwidget.AppWidgetManager
 import android.content.Context
@@ -38,7 +38,7 @@ class FocusWidgetProvider : HomeWidgetProvider() {
 
         for (appWidgetId in appWidgetIds) {
             val views = RemoteViews(context.packageName, R.layout.focus_widget).apply {
-                setTextViewText(R.id.widget_title, widgetData.getString("ff_title", null) ?: "Flip Focus")
+                setTextViewText(R.id.widget_title, widgetData.getString("ff_title", null) ?: "Stillpoint")
                 setTextViewText(R.id.widget_progress_text, progressText)
                 setProgressBar(R.id.widget_progress, 100, progress, false)
                 setTextViewText(R.id.widget_streak, streakText)
@@ -56,7 +56,7 @@ class FocusWidgetProvider : HomeWidgetProvider() {
                     HomeWidgetLaunchIntent.getActivity(
                         context,
                         MainActivity::class.java,
-                        Uri.parse("flipfocus://start?minutes=$minutes"),
+                        Uri.parse("stillpoint://start?minutes=$minutes"),
                     ),
                 )
             }

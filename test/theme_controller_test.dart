@@ -1,7 +1,7 @@
-import 'package:flip_focus/core/theme/app_theme.dart';
-import 'package:flip_focus/data/repositories/app_preferences_repository.dart';
-import 'package:flip_focus/data/repositories/billing_repository.dart';
-import 'package:flip_focus/features/themes/controllers/theme_controller.dart';
+import 'package:stillpoint/core/theme/app_theme.dart';
+import 'package:stillpoint/data/repositories/app_preferences_repository.dart';
+import 'package:stillpoint/data/repositories/billing_repository.dart';
+import 'package:stillpoint/features/themes/controllers/theme_controller.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';

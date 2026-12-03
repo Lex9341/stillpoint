@@ -10,7 +10,7 @@ class AppLocalizationsUz extends AppLocalizations {
   AppLocalizationsUz([String locale = 'uz']) : super(locale);
 
   @override
-  String get appTitle => 'Flip Focus';
+  String get appTitle => 'Stillpoint';
 
   @override
   String get home => 'Bosh sahifa';
@@ -197,7 +197,7 @@ class AppLocalizationsUz extends AppLocalizations {
   String get noSessionsYet => 'Hali sessiyalar yo‘q.';
 
   @override
-  String get flipFocusUser => 'Flip Focus foydalanuvchisi';
+  String get flipFocusUser => 'Stillpoint foydalanuvchisi';
 
   @override
   String get personalize => 'Shaxsiylashtirish';
@@ -215,7 +215,7 @@ class AppLocalizationsUz extends AppLocalizations {
   String get amberGold => 'Qahrabo oltin';
 
   @override
-  String get vipThemeCollection => 'Flip Focus VIP';
+  String get vipThemeCollection => 'Stillpoint VIP';
 
   @override
   String get upgradeToVip => 'VIP’ni ochish';
@@ -243,11 +243,11 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get privacyIntro =>
-      'Ushbu siyosat Flip Focus joriy beta versiyada ma’lumotlarni qanday ishlashini tavsiflaydi.';
+      'Ushbu siyosat Stillpoint joriy beta versiyada ma’lumotlarni qanday ishlashini tavsiflaydi.';
 
   @override
   String get privacyAccountsOptional =>
-      'Hisob yaratish ixtiyoriy. Flip Focus hisobsiz ham to‘liq oflayn ishlaydi.';
+      'Hisob yaratish ixtiyoriy. Stillpoint hisobsiz ham to‘liq oflayn ishlaydi.';
 
   @override
   String get privacyLocalStorage =>
@@ -267,7 +267,7 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get privacyVipPurchase =>
-      'Flip Focus Google Play orqali bitta ixtiyoriy bir martalik xaridni (VIP umrbod) taklif qiladi. To‘lovni bevosita Google Play amalga oshiradi — Flip Focus karta ma’lumotlaringizni hech qachon ko‘rmaydi. VIP ochilishidan oldin xarid Google Play serverlarida tekshiriladi. Obunalar taklif qilinmaydi.';
+      'Stillpoint Google Play orqali bitta ixtiyoriy bir martalik xaridni (VIP umrbod) taklif qiladi. To‘lovni bevosita Google Play amalga oshiradi — Stillpoint karta ma’lumotlaringizni hech qachon ko‘rmaydi. VIP ochilishidan oldin xarid Google Play serverlarida tekshiriladi. Obunalar taklif qilinmaydi.';
 
   @override
   String get privacyNoAnalytics =>
@@ -432,7 +432,7 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get resumeSessionMessage =>
-      'Flip Focus o‘tgan safar saqlanmay qolgan tugallanmagan sessiyani topdi.';
+      'Stillpoint o‘tgan safar saqlanmay qolgan tugallanmagan sessiyani topdi.';
 
   @override
   String get resumeAction => 'Davom ettirish';
@@ -493,7 +493,7 @@ class AppLocalizationsUz extends AppLocalizations {
   String get notifBreakRunningTitle => 'Tanaffus davom etmoqda';
 
   @override
-  String get notifRunningBody => 'Flip Focus’ga qaytish uchun bosing';
+  String get notifRunningBody => 'Stillpoint’ga qaytish uchun bosing';
 
   @override
   String notifBreakStartedTitle(int cycle, int total) {
@@ -563,7 +563,7 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get exactAlarmDialogBody =>
-      'Batareyani tejash uchun Android sessiya tugashi haqidagi ogohlantirishni bir necha daqiqaga kechiktirishi mumkin. Flip Focus vaqtida jiringlashi uchun “Signallar va eslatmalar”ga ruxsat bering.';
+      'Batareyani tejash uchun Android sessiya tugashi haqidagi ogohlantirishni bir necha daqiqaga kechiktirishi mumkin. Stillpoint vaqtida jiringlashi uchun “Signallar va eslatmalar”ga ruxsat bering.';
 
   @override
   String get allowAction => 'Ruxsat berish';
@@ -798,11 +798,11 @@ class AppLocalizationsUz extends AppLocalizations {
   String get shareCardTitle => 'Mening fokus haftam';
 
   @override
-  String get shareCardFooter => 'Flip Focus · Pomodoro va fokus taymeri';
+  String get shareCardFooter => 'Stillpoint · Pomodoro va fokus taymeri';
 
   @override
   String shareText(String hours) {
-    return 'Flip Focus’dagi fokus haftam: $hours. Sinab ko‘ring:';
+    return 'Stillpoint’dagi fokus haftam: $hours. Sinab ko‘ring:';
   }
 
   @override
@@ -1973,7 +1973,7 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get importInvalidFile =>
-      'Bu fayl Flip Focus taymerlari eksporti emas yoki shikastlangan.';
+      'Bu fayl Stillpoint taymerlari eksporti emas yoki shikastlangan.';
 
   @override
   String get importAction => 'Import';

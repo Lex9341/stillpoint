@@ -1,11 +1,11 @@
-import 'package:flip_focus/data/services/home_widget_service.dart';
+import 'package:stillpoint/data/services/home_widget_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   test('parses the widget start link', () {
     expect(
       HomeWidgetService.startMinutesFrom(
-        Uri.parse('flipfocus://start?minutes=25'),
+        Uri.parse('stillpoint://start?minutes=25'),
       ),
       25,
     );
@@ -14,12 +14,12 @@ void main() {
   test('ignores other links and out-of-range minutes', () {
     for (final link in [
       null,
-      'flipfocus://open',
+      'stillpoint://open',
       'https://start?minutes=25',
-      'flipfocus://start',
-      'flipfocus://start?minutes=0',
-      'flipfocus://start?minutes=5000',
-      'flipfocus://start?minutes=abc',
+      'stillpoint://start',
+      'stillpoint://start?minutes=0',
+      'stillpoint://start?minutes=5000',
+      'stillpoint://start?minutes=abc',
     ]) {
       expect(
         HomeWidgetService.startMinutesFrom(

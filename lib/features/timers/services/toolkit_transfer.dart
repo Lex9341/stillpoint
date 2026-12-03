@@ -58,7 +58,10 @@ class ImportPreview {
 /// ignored), so a file can describe durations and labels but never make the
 /// app do anything else.
 abstract final class ToolkitTransfer {
-  static const format = 'flipfocus.toolkit';
+  static const format = 'stillpoint.toolkit';
+
+  /// Files exported before the rename to Stillpoint.
+  static const legacyFormat = 'flipfocus.toolkit';
   static const version = 1;
   static const maxFileBytes = 5 * 1024 * 1024;
 
@@ -110,7 +113,8 @@ abstract final class ToolkitTransfer {
     } on Object {
       throw const FormatException('json');
     }
-    if (decoded is! Map<String, dynamic> || decoded['format'] != format) {
+    if (decoded is! Map<String, dynamic> ||
+        (decoded['format'] != format && decoded['format'] != legacyFormat)) {
       throw const FormatException('format');
     }
     final fileVersion = decoded['version'];
@@ -144,9 +148,9 @@ abstract final class ToolkitTransfer {
     List<QuickPreset>? presets;
     final rawPresets = decoded['quickPresets'];
     if (rawPresets is List) {
-      presets = [
-        for (final p in rawPresets) ?QuickPreset.fromJson(p),
-      ].take(ToolkitSettings.maxPresets).toList();
+      presets = [for (final p in rawPresets) ?QuickPreset.fromJson(p)]
+          .take(ToolkitSettings.maxPresets)
+          .toList();
       invalid += rawPresets.length - presets.length;
       if (presets.isEmpty) presets = null;
     }

@@ -10,7 +10,7 @@ class AppLocalizationsHi extends AppLocalizations {
   AppLocalizationsHi([String locale = 'hi']) : super(locale);
 
   @override
-  String get appTitle => 'Flip Focus';
+  String get appTitle => 'Stillpoint';
 
   @override
   String get home => 'होम';
@@ -194,7 +194,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get noSessionsYet => 'अभी कोई सत्र नहीं।';
 
   @override
-  String get flipFocusUser => 'Flip Focus उपयोगकर्ता';
+  String get flipFocusUser => 'Stillpoint उपयोगकर्ता';
 
   @override
   String get personalize => 'निजीकरण';
@@ -212,7 +212,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get amberGold => 'एम्बर गोल्ड';
 
   @override
-  String get vipThemeCollection => 'Flip Focus VIP';
+  String get vipThemeCollection => 'Stillpoint VIP';
 
   @override
   String get upgradeToVip => 'VIP अनलॉक करें';
@@ -240,11 +240,11 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get privacyIntro =>
-      'यह नीति बताती है कि Flip Focus मौजूदा संस्करण में डेटा कैसे संभालता है।';
+      'यह नीति बताती है कि Stillpoint मौजूदा संस्करण में डेटा कैसे संभालता है।';
 
   @override
   String get privacyAccountsOptional =>
-      'खाता बनाना वैकल्पिक है। Flip Focus बिना खाते के पूरी तरह ऑफ़लाइन काम करता है।';
+      'खाता बनाना वैकल्पिक है। Stillpoint बिना खाते के पूरी तरह ऑफ़लाइन काम करता है।';
 
   @override
   String get privacyLocalStorage =>
@@ -264,7 +264,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get privacyVipPurchase =>
-      'Flip Focus Google Play के ज़रिए एक वैकल्पिक, एक बार की ख़रीद (आजीवन VIP) देता है। भुगतान सीधे Google Play संभालता है — Flip Focus आपके कार्ड का विवरण कभी नहीं देखता। VIP अनलॉक होने से पहले ख़रीद को Google Play के सर्वर से सत्यापित किया जाता है। कोई सदस्यता नहीं है।';
+      'Stillpoint Google Play के ज़रिए एक वैकल्पिक, एक बार की ख़रीद (आजीवन VIP) देता है। भुगतान सीधे Google Play संभालता है — Stillpoint आपके कार्ड का विवरण कभी नहीं देखता। VIP अनलॉक होने से पहले ख़रीद को Google Play के सर्वर से सत्यापित किया जाता है। कोई सदस्यता नहीं है।';
 
   @override
   String get privacyNoAnalytics =>
@@ -435,7 +435,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get resumeSessionMessage =>
-      'Flip Focus को एक अधूरा सत्र मिला जो पिछली बार सेव नहीं हुआ था।';
+      'Stillpoint को एक अधूरा सत्र मिला जो पिछली बार सेव नहीं हुआ था।';
 
   @override
   String get resumeAction => 'जारी रखें';
@@ -496,7 +496,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get notifBreakRunningTitle => 'ब्रेक जारी है';
 
   @override
-  String get notifRunningBody => 'Flip Focus पर लौटने के लिए टैप करें';
+  String get notifRunningBody => 'Stillpoint पर लौटने के लिए टैप करें';
 
   @override
   String notifBreakStartedTitle(int cycle, int total) {
@@ -565,7 +565,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get exactAlarmDialogBody =>
-      'बैटरी बचाने के लिए Android सत्र ख़त्म होने के अलर्ट में कुछ मिनट की देरी कर सकता है। समय पर बजने के लिए Flip Focus को \"अलार्म और रिमाइंडर\" की अनुमति दें।';
+      'बैटरी बचाने के लिए Android सत्र ख़त्म होने के अलर्ट में कुछ मिनट की देरी कर सकता है। समय पर बजने के लिए Stillpoint को \"अलार्म और रिमाइंडर\" की अनुमति दें।';
 
   @override
   String get allowAction => 'अनुमति दें';
@@ -801,11 +801,11 @@ class AppLocalizationsHi extends AppLocalizations {
   String get shareCardTitle => 'मेरा फ़ोकस हफ़्ता';
 
   @override
-  String get shareCardFooter => 'Flip Focus · पोमोडोरो और फ़ोकस टाइमर';
+  String get shareCardFooter => 'Stillpoint · पोमोडोरो और फ़ोकस टाइमर';
 
   @override
   String shareText(String hours) {
-    return 'Flip Focus में मेरा फ़ोकस हफ़्ता: $hours। आप भी आज़माएँ:';
+    return 'Stillpoint में मेरा फ़ोकस हफ़्ता: $hours। आप भी आज़माएँ:';
   }
 
   @override
@@ -1977,7 +1977,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get importInvalidFile =>
-      'यह फ़ाइल Flip Focus टाइमर एक्सपोर्ट नहीं है या खराब है।';
+      'यह फ़ाइल Stillpoint टाइमर एक्सपोर्ट नहीं है या खराब है।';
 
   @override
   String get importAction => 'इंपोर्ट करें';

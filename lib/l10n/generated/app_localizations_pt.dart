@@ -10,7 +10,7 @@ class AppLocalizationsPt extends AppLocalizations {
   AppLocalizationsPt([String locale = 'pt']) : super(locale);
 
   @override
-  String get appTitle => 'Flip Focus';
+  String get appTitle => 'Stillpoint';
 
   @override
   String get home => 'Início';
@@ -196,7 +196,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get noSessionsYet => 'Nenhuma sessão ainda.';
 
   @override
-  String get flipFocusUser => 'Usuário do Flip Focus';
+  String get flipFocusUser => 'Usuário do Stillpoint';
 
   @override
   String get personalize => 'Personalizar';
@@ -214,7 +214,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get amberGold => 'Ouro âmbar';
 
   @override
-  String get vipThemeCollection => 'Flip Focus VIP';
+  String get vipThemeCollection => 'Stillpoint VIP';
 
   @override
   String get upgradeToVip => 'Desbloquear VIP';
@@ -242,11 +242,11 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get privacyIntro =>
-      'Esta política descreve como o Flip Focus trata os dados na versão atual.';
+      'Esta política descreve como o Stillpoint trata os dados na versão atual.';
 
   @override
   String get privacyAccountsOptional =>
-      'Criar uma conta é opcional. O Flip Focus funciona totalmente offline sem ela.';
+      'Criar uma conta é opcional. O Stillpoint funciona totalmente offline sem ela.';
 
   @override
   String get privacyLocalStorage =>
@@ -266,7 +266,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get privacyVipPurchase =>
-      'O Flip Focus oferece uma única compra opcional (VIP vitalício) pelo Google Play. O Google Play processa o pagamento diretamente: o Flip Focus nunca vê os dados do seu cartão. A compra é verificada nos servidores do Google Play antes de liberar o VIP. Não há assinaturas.';
+      'O Stillpoint oferece uma única compra opcional (VIP vitalício) pelo Google Play. O Google Play processa o pagamento diretamente: o Stillpoint nunca vê os dados do seu cartão. A compra é verificada nos servidores do Google Play antes de liberar o VIP. Não há assinaturas.';
 
   @override
   String get privacyNoAnalytics =>
@@ -438,7 +438,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get resumeSessionMessage =>
-      'O Flip Focus encontrou uma sessão inacabada que não foi salva da última vez.';
+      'O Stillpoint encontrou uma sessão inacabada que não foi salva da última vez.';
 
   @override
   String get resumeAction => 'Continuar';
@@ -499,7 +499,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get notifBreakRunningTitle => 'Pausa em andamento';
 
   @override
-  String get notifRunningBody => 'Toque para voltar ao Flip Focus';
+  String get notifRunningBody => 'Toque para voltar ao Stillpoint';
 
   @override
   String notifBreakStartedTitle(int cycle, int total) {
@@ -569,7 +569,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get exactAlarmDialogBody =>
-      'Para economizar bateria, o Android pode atrasar em vários minutos o alerta de fim da sessão. Permita «Alarmes e lembretes» para o Flip Focus tocar na hora.';
+      'Para economizar bateria, o Android pode atrasar em vários minutos o alerta de fim da sessão. Permita «Alarmes e lembretes» para o Stillpoint tocar na hora.';
 
   @override
   String get allowAction => 'Permitir';
@@ -805,11 +805,11 @@ class AppLocalizationsPt extends AppLocalizations {
   String get shareCardTitle => 'Minha semana de foco';
 
   @override
-  String get shareCardFooter => 'Flip Focus · timer Pomodoro e de foco';
+  String get shareCardFooter => 'Stillpoint · timer Pomodoro e de foco';
 
   @override
   String shareText(String hours) {
-    return 'Minha semana de foco no Flip Focus: $hours. Experimente:';
+    return 'Minha semana de foco no Stillpoint: $hours. Experimente:';
   }
 
   @override
@@ -1984,7 +1984,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get importInvalidFile =>
-      'Este arquivo não é uma exportação de timers do Flip Focus ou está danificado.';
+      'Este arquivo não é uma exportação de timers do Stillpoint ou está danificado.';
 
   @override
   String get importAction => 'Importar';

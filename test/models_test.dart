@@ -1,5 +1,5 @@
-import 'package:flip_focus/data/models/focus_session.dart';
-import 'package:flip_focus/data/models/timer_session.dart';
+import 'package:stillpoint/data/models/focus_session.dart';
+import 'package:stillpoint/data/models/timer_session.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

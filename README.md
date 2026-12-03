@@ -1,10 +1,10 @@
-# Flip Focus
+# Stillpoint
 
-Flip Focus is a local-first Flutter focus timer for private beta testing. It helps testers run simple timers, use focus/break cycles, save completed or partial sessions, and review local statistics without an account or backend.
+Stillpoint is a local-first Flutter focus timer for private beta testing. It helps testers run simple timers, use focus/break cycles, save completed or partial sessions, and review local statistics without an account or backend.
 
 ## Current Status
 
-Flip Focus is being prepared as a v0.1 local beta build. It is not a public store release yet.
+Stillpoint is being prepared as a v0.1 local beta build. It is not a public store release yet.
 
 ## What Works Now
 
@@ -79,7 +79,7 @@ Never commit signing keys or `key.properties`. Local signing files such as `andr
 
 ## Local Data
 
-Flip Focus stores data locally with `SharedPreferences`.
+Stillpoint stores data locally with `SharedPreferences`.
 
 Stored data includes:
 
@@ -95,7 +95,7 @@ The app does not send this data to a server in the current beta.
 
 ## Privacy Summary
 
-Flip Focus is local-only in the current version. There is no account, backend, cloud sync, payment flow, analytics, or crash reporting currently implemented. Sound, vibration, and wakelock use local device APIs. See [PRIVACY.md](PRIVACY.md) for the beta privacy policy.
+Stillpoint is local-only in the current version. There is no account, backend, cloud sync, payment flow, analytics, or crash reporting currently implemented. Sound, vibration, and wakelock use local device APIs. See [PRIVACY.md](PRIVACY.md) for the beta privacy policy.
 
 ## Known Limitations
 

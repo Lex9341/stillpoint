@@ -10,7 +10,7 @@ class AppLocalizationsRu extends AppLocalizations {
   AppLocalizationsRu([String locale = 'ru']) : super(locale);
 
   @override
-  String get appTitle => 'Flip Focus';
+  String get appTitle => 'Stillpoint';
 
   @override
   String get home => 'Главная';
@@ -196,7 +196,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get noSessionsYet => 'Сессий пока нет.';
 
   @override
-  String get flipFocusUser => 'Пользователь Flip Focus';
+  String get flipFocusUser => 'Пользователь Stillpoint';
 
   @override
   String get personalize => 'Персонализация';
@@ -214,7 +214,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get amberGold => 'Янтарно-золотая';
 
   @override
-  String get vipThemeCollection => 'Flip Focus VIP';
+  String get vipThemeCollection => 'Stillpoint VIP';
 
   @override
   String get upgradeToVip => 'Открыть VIP';
@@ -241,11 +241,11 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get privacyIntro =>
-      'Эта политика описывает работу Flip Focus с данными в текущей бете.';
+      'Эта политика описывает работу Stillpoint с данными в текущей бете.';
 
   @override
   String get privacyAccountsOptional =>
-      'Создание аккаунта необязательно. Flip Focus полностью работает и без него, в офлайн-режиме.';
+      'Создание аккаунта необязательно. Stillpoint полностью работает и без него, в офлайн-режиме.';
 
   @override
   String get privacyLocalStorage =>
@@ -265,7 +265,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get privacyVipPurchase =>
-      'Flip Focus предлагает одну опциональную разовую покупку (пожизненный VIP) через Google Play. Google Play обрабатывает платёж напрямую — Flip Focus никогда не видит данные вашей карты. Покупка проверяется на серверах Google Play перед разблокировкой VIP. Подписок нет.';
+      'Stillpoint предлагает одну опциональную разовую покупку (пожизненный VIP) через Google Play. Google Play обрабатывает платёж напрямую — Stillpoint никогда не видит данные вашей карты. Покупка проверяется на серверах Google Play перед разблокировкой VIP. Подписок нет.';
 
   @override
   String get privacyNoAnalytics =>
@@ -441,7 +441,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get resumeSessionMessage =>
-      'Flip Focus нашёл незавершённую сессию, которая не была сохранена в прошлый раз.';
+      'Stillpoint нашёл незавершённую сессию, которая не была сохранена в прошлый раз.';
 
   @override
   String get resumeAction => 'Продолжить';
@@ -502,7 +502,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get notifBreakRunningTitle => 'Идёт перерыв';
 
   @override
-  String get notifRunningBody => 'Нажмите, чтобы вернуться во Flip Focus';
+  String get notifRunningBody => 'Нажмите, чтобы вернуться во Stillpoint';
 
   @override
   String notifBreakStartedTitle(int cycle, int total) {
@@ -574,7 +574,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get exactAlarmDialogBody =>
-      'Ради экономии батареи Android может задержать сигнал об окончании сессии на несколько минут. Разрешите Flip Focus «Будильники и напоминания», чтобы сигнал звучал вовремя.';
+      'Ради экономии батареи Android может задержать сигнал об окончании сессии на несколько минут. Разрешите Stillpoint «Будильники и напоминания», чтобы сигнал звучал вовремя.';
 
   @override
   String get allowAction => 'Разрешить';
@@ -812,11 +812,11 @@ class AppLocalizationsRu extends AppLocalizations {
   String get shareCardTitle => 'Моя неделя фокуса';
 
   @override
-  String get shareCardFooter => 'Flip Focus · таймер Помодоро и фокуса';
+  String get shareCardFooter => 'Stillpoint · таймер Помодоро и фокуса';
 
   @override
   String shareText(String hours) {
-    return 'Моя неделя фокуса во Flip Focus: $hours. Попробуйте:';
+    return 'Моя неделя фокуса во Stillpoint: $hours. Попробуйте:';
   }
 
   @override
@@ -2009,7 +2009,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get importInvalidFile =>
-      'Этот файл не является экспортом таймеров Flip Focus или повреждён.';
+      'Этот файл не является экспортом таймеров Stillpoint или повреждён.';
 
   @override
   String get importAction => 'Импорт';

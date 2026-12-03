@@ -54,9 +54,9 @@ class HomeWidgetService {
     }
   }
 
-  /// `flipfocus://start?minutes=25` from the widget's start button.
+  /// `stillpoint://start?minutes=25` from the widget's start button.
   static int? startMinutesFrom(Uri? uri) {
-    if (uri == null || uri.scheme != 'flipfocus' || uri.host != 'start') {
+    if (uri == null || uri.scheme != 'stillpoint' || uri.host != 'start') {
       return null;
     }
     final minutes = int.tryParse(uri.queryParameters['minutes'] ?? '');

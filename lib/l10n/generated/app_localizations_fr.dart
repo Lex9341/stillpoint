@@ -10,7 +10,7 @@ class AppLocalizationsFr extends AppLocalizations {
   AppLocalizationsFr([String locale = 'fr']) : super(locale);
 
   @override
-  String get appTitle => 'Flip Focus';
+  String get appTitle => 'Stillpoint';
 
   @override
   String get home => 'Accueil';
@@ -197,7 +197,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get noSessionsYet => 'Aucune session pour l\'instant.';
 
   @override
-  String get flipFocusUser => 'Utilisateur Flip Focus';
+  String get flipFocusUser => 'Utilisateur Stillpoint';
 
   @override
   String get personalize => 'Personnaliser';
@@ -215,7 +215,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get amberGold => 'Or ambré';
 
   @override
-  String get vipThemeCollection => 'Flip Focus VIP';
+  String get vipThemeCollection => 'Stillpoint VIP';
 
   @override
   String get upgradeToVip => 'Débloquer VIP';
@@ -243,11 +243,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get privacyIntro =>
-      'Cette politique décrit comment Flip Focus traite les données dans la version actuelle.';
+      'Cette politique décrit comment Stillpoint traite les données dans la version actuelle.';
 
   @override
   String get privacyAccountsOptional =>
-      'La création d\'un compte est facultative. Flip Focus fonctionne entièrement hors ligne sans compte.';
+      'La création d\'un compte est facultative. Stillpoint fonctionne entièrement hors ligne sans compte.';
 
   @override
   String get privacyLocalStorage =>
@@ -267,7 +267,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get privacyVipPurchase =>
-      'Flip Focus propose un seul achat facultatif et unique (VIP à vie) via Google Play. Google Play traite le paiement directement : Flip Focus ne voit jamais les données de votre carte. L\'achat est vérifié auprès des serveurs de Google Play avant le déblocage de VIP. Aucun abonnement n\'est proposé.';
+      'Stillpoint propose un seul achat facultatif et unique (VIP à vie) via Google Play. Google Play traite le paiement directement : Stillpoint ne voit jamais les données de votre carte. L\'achat est vérifié auprès des serveurs de Google Play avant le déblocage de VIP. Aucun abonnement n\'est proposé.';
 
   @override
   String get privacyNoAnalytics =>
@@ -440,7 +440,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get resumeSessionMessage =>
-      'Flip Focus a trouvé une session inachevée qui n\'a pas été enregistrée la dernière fois.';
+      'Stillpoint a trouvé une session inachevée qui n\'a pas été enregistrée la dernière fois.';
 
   @override
   String get resumeAction => 'Reprendre';
@@ -501,7 +501,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get notifBreakRunningTitle => 'Pause en cours';
 
   @override
-  String get notifRunningBody => 'Touchez pour revenir à Flip Focus';
+  String get notifRunningBody => 'Touchez pour revenir à Stillpoint';
 
   @override
   String notifBreakStartedTitle(int cycle, int total) {
@@ -573,7 +573,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get exactAlarmDialogBody =>
-      'Pour économiser la batterie, Android peut retarder de plusieurs minutes l\'alerte de fin de session. Autorisez « Alarmes et rappels » pour Flip Focus afin qu\'elle sonne à l\'heure.';
+      'Pour économiser la batterie, Android peut retarder de plusieurs minutes l\'alerte de fin de session. Autorisez « Alarmes et rappels » pour Stillpoint afin qu\'elle sonne à l\'heure.';
 
   @override
   String get allowAction => 'Autoriser';
@@ -810,11 +810,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get shareCardTitle => 'Ma semaine de focus';
 
   @override
-  String get shareCardFooter => 'Flip Focus · minuteur Pomodoro et focus';
+  String get shareCardFooter => 'Stillpoint · minuteur Pomodoro et focus';
 
   @override
   String shareText(String hours) {
-    return 'Ma semaine de focus dans Flip Focus : $hours. Essayez :';
+    return 'Ma semaine de focus dans Stillpoint : $hours. Essayez :';
   }
 
   @override
@@ -1999,7 +1999,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get importInvalidFile =>
-      'Ce fichier n\'est pas un export de minuteurs Flip Focus ou il est endommagé.';
+      'Ce fichier n\'est pas un export de minuteurs Stillpoint ou il est endommagé.';
 
   @override
   String get importAction => 'Importer';

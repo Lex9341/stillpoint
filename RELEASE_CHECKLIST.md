@@ -1,12 +1,12 @@
-# Flip Focus Beta Release Checklist
+# Stillpoint Beta Release Checklist
 
 Last verified: 2026-07-05, by an automated pass (real commands run, not
 self-reported) - see notes on each item. Items marked ⛔ need a resource
 this machine doesn't have (a Google Play Console account, a real production
 host/domain, or a physical phone) and must be finished by a human.
 
-- [x] App name is correct — "Flip Focus" (`pubspec.yaml`, Android manifest `android:label`)
-- [x] Package ID is final — `com.FlipFocus.Akiro` (applicationId; Kotlin namespace stays `com.flipfocus.app`)
+- [x] App name is correct — "Stillpoint" (`pubspec.yaml`, Android manifest `android:label`)
+- [x] Package ID is final — `com.akiro.stillpoint` (applicationId; Kotlin namespace stays `com.akiro.stillpoint`)
 - [x] Version is configured — `1.0.0+2`
 - [x] App icon exists — custom 1024×1024 source art, real per-density `ic_launcher.png` mipmaps generated (not the default Flutter logo)
 - [x] README complete

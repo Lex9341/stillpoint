@@ -1,9 +1,9 @@
 import 'dart:convert';
 
-import 'package:flip_focus/app.dart';
-import 'package:flip_focus/data/local/session_local_storage.dart';
-import 'package:flip_focus/data/models/running_checkpoint.dart';
-import 'package:flip_focus/data/repositories/app_preferences_repository.dart';
+import 'package:stillpoint/app.dart';
+import 'package:stillpoint/data/local/session_local_storage.dart';
+import 'package:stillpoint/data/models/running_checkpoint.dart';
+import 'package:stillpoint/data/repositories/app_preferences_repository.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -20,7 +20,7 @@ void main() {
     });
     await AppPreferencesRepository.instance.initialize();
     await AppPreferencesRepository.instance.setLanguage('en');
-    await tester.pumpWidget(const FlipFocusApp());
+    await tester.pumpWidget(const StillpointApp());
     await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(FilledButton, 'Continue'));
     await tester.pumpAndSettle();

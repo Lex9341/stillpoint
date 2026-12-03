@@ -1,4 +1,4 @@
-import 'package:flip_focus/data/network/token_store.dart';
+import 'package:stillpoint/data/network/token_store.dart';
 
 class InMemorySecureStore implements SecureKeyValueStore {
   final Map<String, String> _values = {};

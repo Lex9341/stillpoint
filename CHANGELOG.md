@@ -45,7 +45,7 @@
 - Housekeeping: bumped `package_info_plus`/`intl` patch versions, which removes half of the Kotlin-Gradle-Plugin deprecation warning at build time; the remainder (`wakelock_plus`) is blocked on that package's own upstream migration, not something fixable here (see BACKLOG.md).
 - Housekeeping: completed the two outstanding pre-release security reviews from BACKLOG.md (auth/billing implementation, and the refresh-token rotation/reuse-detection design) - both reviewed sound, see BACKLOG.md for details.
 
-- Moved onto `~/Projects/platform-server`, a shared multi-tenant backend (Node/Express/PostgreSQL/Prisma) instead of a Flip-Focus-specific server: email/password accounts, rotating refresh tokens, generic session history sync, account deletion, and Google Play Billing purchase verification. See `platform-server/README.md`. Accounts remain fully optional; the app works offline without one.
+- Moved onto `~/Projects/platform-server`, a shared multi-tenant backend (Node/Express/PostgreSQL/Prisma) instead of a Stillpoint-specific server: email/password accounts, rotating refresh tokens, generic session history sync, account deletion, and Google Play Billing purchase verification. See `platform-server/README.md`. Accounts remain fully optional; the app works offline without one.
 - Added real sign-in/create-account UI, session sync to the backend when signed in, and a "Delete account" flow (Account screen).
 - Added a real Google Play Billing VIP purchase (`vip_lifetime`) unlocking a new "Amber Gold" theme, server-verified before any entitlement is granted.
 - Updated `PRIVACY.md` and the in-app privacy policy to describe what account/sync/billing data is sent to the server, and how to delete it.

@@ -1,9 +1,9 @@
 import 'package:dio/dio.dart';
-import 'package:flip_focus/data/models/timer_session.dart';
-import 'package:flip_focus/data/network/api_client.dart';
-import 'package:flip_focus/data/network/token_store.dart';
-import 'package:flip_focus/data/repositories/session_repository.dart';
-import 'package:flip_focus/data/repositories/sync_repository.dart';
+import 'package:stillpoint/data/models/timer_session.dart';
+import 'package:stillpoint/data/network/api_client.dart';
+import 'package:stillpoint/data/network/token_store.dart';
+import 'package:stillpoint/data/repositories/session_repository.dart';
+import 'package:stillpoint/data/repositories/sync_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
