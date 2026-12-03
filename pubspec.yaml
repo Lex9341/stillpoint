@@ -111,6 +111,7 @@ flutter:
     - assets/audio/beep_finish.wav
     - assets/audio/chirp_up.wav
     - assets/audio/chirp_down.wav
+    - assets/audio/ambient/
     - assets/images/app_icon.png
 
   # An image asset can refer to one or more resolution-specific "variants", see

@@ -225,11 +225,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get vipDescriptionReal =>
-      'Einmalkauf. Schaltet Premium-Designs, zusätzliche Töne und unbegrenzte Labels frei.';
+      'Einmalkauf. Schaltet detaillierte Statistik, Fokus-Klänge, Serienschutz, Premium-Designs, zusätzliche Töne und unbegrenzte Labels frei.';
 
   @override
   String get vipUnlockedDescription =>
-      'Premium-Designs findest du unter Personalisieren → Designs, zusätzliche Töne unter Einstellungen → Ton, und Labels sind unbegrenzt.';
+      'Jahres-Heatmap und Bericht findest du in der Statistik, Fokus-Klänge unter Einstellungen → Ton, Designs unter Personalisieren → Designs. Der Serienschutz arbeitet automatisch.';
 
   @override
   String get signInToUpgrade =>
@@ -2107,4 +2107,61 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get reasonFailed => 'Gescheitert (strenger Modus)';
+
+  @override
+  String get ambientSoundLabel => 'Fokus-Klang';
+
+  @override
+  String get ambientSoundHint =>
+      'Läuft während des Fokus, pausiert in Pausen. Mischt sich mit deiner Musik.';
+
+  @override
+  String get ambientOff => 'Aus';
+
+  @override
+  String get ambientRain => 'Regen';
+
+  @override
+  String get ambientWaves => 'Wellen';
+
+  @override
+  String get ambientFireplace => 'Kaminfeuer';
+
+  @override
+  String get ambientBrownNoise => 'Braunes Rauschen';
+
+  @override
+  String get ambientPinkNoise => 'Rosa Rauschen';
+
+  @override
+  String get yearHeatmapTitle => 'Dein Jahr';
+
+  @override
+  String get yearHeatmapHint =>
+      'Jedes Feld ist ein Tag; je dunkler, desto mehr Fokus. Blaue Tage hat der Serienschutz gerettet.';
+
+  @override
+  String get yearHeatmapLocked =>
+      'VIP: ein Jahr Fokus auf einen Blick, Monatsbericht und Serienschutz.';
+
+  @override
+  String get exportReport => 'Monatsbericht (CSV)';
+
+  @override
+  String get reportFailed => 'Bericht konnte nicht erstellt werden.';
+
+  @override
+  String get streakProtected =>
+      'Der Serienschutz hat einen verpassten Tag gerettet';
+
+  @override
+  String get vipBenefitStats => 'Jahres-Heatmap und Monatsbericht';
+
+  @override
+  String get vipBenefitAmbient =>
+      'Fokus-Klänge: Regen, Wellen, Kamin, Rauschen';
+
+  @override
+  String get vipBenefitFreeze =>
+      'Serienschutz: ein verpasster Tag pro Woche wird verziehen';
 }

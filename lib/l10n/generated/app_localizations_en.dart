@@ -225,11 +225,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get vipDescriptionReal =>
-      'One-time purchase. Unlocks premium themes, extra sounds and unlimited labels.';
+      'One-time purchase. Unlocks detailed stats, focus sounds, streak freeze, premium themes, extra sounds and unlimited labels.';
 
   @override
   String get vipUnlockedDescription =>
-      'Premium themes are in Personalize → Themes, extra sounds in Settings → Sound, and labels are unlimited.';
+      'Year heatmap and report are in Stats, focus sounds in Settings → Sound, themes in Personalize → Themes. Streak freeze works automatically.';
 
   @override
   String get signInToUpgrade =>
@@ -2098,4 +2098,59 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reasonFailed => 'Failed (strict mode)';
+
+  @override
+  String get ambientSoundLabel => 'Focus sound';
+
+  @override
+  String get ambientSoundHint =>
+      'Plays during focus, pauses on breaks. Mixes with your own music.';
+
+  @override
+  String get ambientOff => 'Off';
+
+  @override
+  String get ambientRain => 'Rain';
+
+  @override
+  String get ambientWaves => 'Waves';
+
+  @override
+  String get ambientFireplace => 'Fireplace';
+
+  @override
+  String get ambientBrownNoise => 'Brown noise';
+
+  @override
+  String get ambientPinkNoise => 'Pink noise';
+
+  @override
+  String get yearHeatmapTitle => 'Your year';
+
+  @override
+  String get yearHeatmapHint =>
+      'Each square is a day; darker means more focus. Blue days were saved by the streak freeze.';
+
+  @override
+  String get yearHeatmapLocked =>
+      'VIP: a year of focus at a glance, a monthly report and streak freeze.';
+
+  @override
+  String get exportReport => 'Monthly report (CSV)';
+
+  @override
+  String get reportFailed => 'Couldn\'t create the report.';
+
+  @override
+  String get streakProtected => 'Streak freeze saved a missed day';
+
+  @override
+  String get vipBenefitStats => 'Year heatmap and monthly report';
+
+  @override
+  String get vipBenefitAmbient => 'Focus sounds: rain, waves, fireplace, noise';
+
+  @override
+  String get vipBenefitFreeze =>
+      'Streak freeze: one missed day a week is forgiven';
 }

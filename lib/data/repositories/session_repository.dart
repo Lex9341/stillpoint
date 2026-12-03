@@ -22,6 +22,10 @@ class SessionRepository extends ChangeNotifier {
   void Function(FocusSession session)? onFocusSessionSaved;
   void Function(String id, SessionType type)? onSessionDeleted;
 
+  /// VIP streak freeze: one missed day per 7 days doesn't break a streak.
+  /// Set by main.dart; off in tests unless a test turns it on.
+  bool Function() streakFreezes = () => false;
+
   Future<void> saveTimerSession(
     TimerSession session, {
     bool mirrorToServer = true,
@@ -259,6 +263,8 @@ class SessionRepository extends ChangeNotifier {
       for (final entry in byDay.entries)
         if (entry.value > 0) entry.key,
     };
+    final freezes = streakFreezes();
+    final protectedDays = <DateTime>{};
     return SessionStatistics(
       todaySeconds: sum(
         sessions.where((session) => !session.date.isBefore(today)),
@@ -275,42 +281,90 @@ class SessionRepository extends ChangeNotifier {
       averagePerDaySeconds: byDay.isEmpty ? 0 : total ~/ byDay.length,
       sessionCount: sessions.length,
       partialCount: sessions.where((session) => !session.isFinished).length,
-      currentStreakDays: _currentStreakDays(activeDays, today),
-      bestStreakDays: _bestStreakDays(activeDays),
+      currentStreakDays: _currentStreakDays(
+        activeDays,
+        today,
+        freezes: freezes,
+        protected: protectedDays,
+      ),
+      bestStreakDays: _bestStreakDays(activeDays, freezes: freezes),
       byDay: byDay,
+      protectedDays: protectedDays,
     );
   }
+
+  static DateTime _dayBefore(DateTime day) =>
+      DateTime(day.year, day.month, day.day - 1);
 
   /// Counts back from [today] (or, if today has no session yet, from
   /// yesterday - a missed *today* doesn't zero the streak until tomorrow,
   /// same convention as most habit-streak counters) while each day in the
   /// run is present in [activeDays].
-  static int _currentStreakDays(Set<DateTime> activeDays, DateTime today) {
-    var cursor = activeDays.contains(today)
-        ? today
-        : today.subtract(const Duration(days: 1));
+  ///
+  /// With [freezes], a single missed day between two active days is
+  /// bridged at most once per 7 days; bridged days go into [protected] but
+  /// don't add to the count.
+  static int _currentStreakDays(
+    Set<DateTime> activeDays,
+    DateTime today, {
+    bool freezes = false,
+    Set<DateTime>? protected,
+  }) {
+    var cursor = activeDays.contains(today) ? today : _dayBefore(today);
     if (!activeDays.contains(cursor)) {
       return 0;
     }
     var streak = 0;
-    while (activeDays.contains(cursor)) {
-      streak++;
-      cursor = cursor.subtract(const Duration(days: 1));
+    DateTime? lastFreeze;
+    while (true) {
+      if (activeDays.contains(cursor)) {
+        streak++;
+        cursor = _dayBefore(cursor);
+        continue;
+      }
+      final before = _dayBefore(cursor);
+      final freezeReady =
+          lastFreeze == null || lastFreeze.difference(cursor).inDays >= 7;
+      if (freezes && freezeReady && activeDays.contains(before)) {
+        lastFreeze = cursor;
+        protected?.add(cursor);
+        cursor = before;
+        continue;
+      }
+      return streak;
     }
-    return streak;
   }
 
-  static int _bestStreakDays(Set<DateTime> activeDays) {
+  static int _bestStreakDays(Set<DateTime> activeDays, {bool freezes = false}) {
     if (activeDays.isEmpty) {
       return 0;
     }
     final sorted = activeDays.toList()..sort();
     var best = 1;
     var current = 1;
+    DateTime? lastFreeze;
     for (var i = 1; i < sorted.length; i++) {
-      current = sorted[i].difference(sorted[i - 1]).inDays == 1
-          ? current + 1
-          : 1;
+      final gap = DateTime.utc(sorted[i].year, sorted[i].month, sorted[i].day)
+          .difference(
+            DateTime.utc(
+              sorted[i - 1].year,
+              sorted[i - 1].month,
+              sorted[i - 1].day,
+            ),
+          )
+          .inDays;
+      final missed = _dayBefore(sorted[i]);
+      final freezeReady =
+          lastFreeze == null || missed.difference(lastFreeze).inDays >= 7;
+      if (gap == 1) {
+        current++;
+      } else if (gap == 2 && freezes && freezeReady) {
+        lastFreeze = missed;
+        current++;
+      } else {
+        current = 1;
+        lastFreeze = null;
+      }
       if (current > best) {
         best = current;
       }

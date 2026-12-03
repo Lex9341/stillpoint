@@ -224,11 +224,11 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get vipDescriptionReal =>
-      'Compra única. Desbloqueia temas premium, sons extras e etiquetas ilimitadas.';
+      'Compra única. Desbloqueia estatísticas detalhadas, sons de foco, proteção de sequência, temas premium, sons extras e etiquetas ilimitadas.';
 
   @override
   String get vipUnlockedDescription =>
-      'Os temas premium estão em Personalizar → Temas, os sons extras em Configurações → Som, e as etiquetas são ilimitadas.';
+      'O mapa do ano e o relatório estão em Estatísticas, os sons de foco em Configurações → Som e os temas em Personalizar → Temas. A proteção de sequência funciona sozinha.';
 
   @override
   String get signInToUpgrade =>
@@ -2100,4 +2100,59 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get reasonFailed => 'Falhou (modo rigoroso)';
+
+  @override
+  String get ambientSoundLabel => 'Som de foco';
+
+  @override
+  String get ambientSoundHint =>
+      'Toca durante o foco e pausa nos intervalos. Mistura com a sua música.';
+
+  @override
+  String get ambientOff => 'Desligado';
+
+  @override
+  String get ambientRain => 'Chuva';
+
+  @override
+  String get ambientWaves => 'Ondas';
+
+  @override
+  String get ambientFireplace => 'Lareira';
+
+  @override
+  String get ambientBrownNoise => 'Ruído marrom';
+
+  @override
+  String get ambientPinkNoise => 'Ruído rosa';
+
+  @override
+  String get yearHeatmapTitle => 'Seu ano';
+
+  @override
+  String get yearHeatmapHint =>
+      'Cada quadrado é um dia; mais escuro significa mais foco. Os dias azuis foram salvos pela proteção de sequência.';
+
+  @override
+  String get yearHeatmapLocked =>
+      'VIP: um ano de foco num relance, relatório mensal e proteção de sequência.';
+
+  @override
+  String get exportReport => 'Relatório mensal (CSV)';
+
+  @override
+  String get reportFailed => 'Não foi possível criar o relatório.';
+
+  @override
+  String get streakProtected => 'A proteção de sequência salvou um dia perdido';
+
+  @override
+  String get vipBenefitStats => 'Mapa do ano e relatório mensal';
+
+  @override
+  String get vipBenefitAmbient => 'Sons de foco: chuva, ondas, lareira, ruído';
+
+  @override
+  String get vipBenefitFreeze =>
+      'Proteção de sequência: um dia perdido por semana é perdoado';
 }

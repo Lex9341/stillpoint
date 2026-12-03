@@ -221,11 +221,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get vipUnlocked => '已解锁 VIP';
 
   @override
-  String get vipDescriptionReal => '一次性购买。解锁高级主题、额外提示音和无限标签。';
+  String get vipDescriptionReal => '一次性购买。解锁详细统计、专注背景音、连续天数保护、高级主题、额外提示音和无限标签。';
 
   @override
   String get vipUnlockedDescription =>
-      '高级主题在 个性化 → 主题 中，额外提示音在 设置 → 声音 中，标签数量不再受限。';
+      '年度热力图和报告在“统计”中，专注背景音在“设置 → 声音”中，主题在“个性化 → 主题”中。连续天数保护自动生效。';
 
   @override
   String get signInToUpgrade => '请先登录账户再购买 VIP。';
@@ -2036,4 +2036,55 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get reasonFailed => '失败（严格模式）';
+
+  @override
+  String get ambientSoundLabel => '专注背景音';
+
+  @override
+  String get ambientSoundHint => '专注时播放，休息时暂停。可与你自己的音乐同时播放。';
+
+  @override
+  String get ambientOff => '关闭';
+
+  @override
+  String get ambientRain => '雨声';
+
+  @override
+  String get ambientWaves => '海浪';
+
+  @override
+  String get ambientFireplace => '壁炉';
+
+  @override
+  String get ambientBrownNoise => '棕噪音';
+
+  @override
+  String get ambientPinkNoise => '粉噪音';
+
+  @override
+  String get yearHeatmapTitle => '你的一年';
+
+  @override
+  String get yearHeatmapHint => '每个方块代表一天，颜色越深专注越多。蓝色的日子由连续天数保护挽回。';
+
+  @override
+  String get yearHeatmapLocked => 'VIP：一眼看清全年专注、月度报告和连续天数保护。';
+
+  @override
+  String get exportReport => '月度报告（CSV）';
+
+  @override
+  String get reportFailed => '无法生成报告。';
+
+  @override
+  String get streakProtected => '连续天数保护挽回了错过的一天';
+
+  @override
+  String get vipBenefitStats => '年度热力图和月度报告';
+
+  @override
+  String get vipBenefitAmbient => '专注背景音：雨声、海浪、壁炉、噪音';
+
+  @override
+  String get vipBenefitFreeze => '连续天数保护：每周可原谅一天未专注';
 }

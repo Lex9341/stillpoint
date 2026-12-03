@@ -225,11 +225,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get vipDescriptionReal =>
-      'Achat unique. Débloque les thèmes premium, des sons supplémentaires et des étiquettes illimitées.';
+      'Achat unique. Débloque les statistiques détaillées, les sons de concentration, la protection de série, les thèmes premium, des sons supplémentaires et les étiquettes illimitées.';
 
   @override
   String get vipUnlockedDescription =>
-      'Les thèmes premium sont dans Personnaliser → Thèmes, les sons supplémentaires dans Réglages → Son, et les étiquettes sont illimitées.';
+      'La carte de l\'année et le rapport sont dans Statistiques, les sons de concentration dans Réglages → Son, les thèmes dans Personnaliser → Thèmes. La protection de série fonctionne automatiquement.';
 
   @override
   String get signInToUpgrade =>
@@ -2115,4 +2115,60 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get reasonFailed => 'Échouée (mode strict)';
+
+  @override
+  String get ambientSoundLabel => 'Son de concentration';
+
+  @override
+  String get ambientSoundHint =>
+      'Joue pendant la concentration, se coupe pendant les pauses. Se mélange à votre musique.';
+
+  @override
+  String get ambientOff => 'Désactivé';
+
+  @override
+  String get ambientRain => 'Pluie';
+
+  @override
+  String get ambientWaves => 'Vagues';
+
+  @override
+  String get ambientFireplace => 'Feu de cheminée';
+
+  @override
+  String get ambientBrownNoise => 'Bruit brun';
+
+  @override
+  String get ambientPinkNoise => 'Bruit rose';
+
+  @override
+  String get yearHeatmapTitle => 'Votre année';
+
+  @override
+  String get yearHeatmapHint =>
+      'Chaque case est un jour ; plus c\'est foncé, plus il y a de concentration. Les jours bleus ont été sauvés par la protection de série.';
+
+  @override
+  String get yearHeatmapLocked =>
+      'VIP : une année de concentration d\'un coup d\'œil, un rapport mensuel et la protection de série.';
+
+  @override
+  String get exportReport => 'Rapport mensuel (CSV)';
+
+  @override
+  String get reportFailed => 'Impossible de créer le rapport.';
+
+  @override
+  String get streakProtected => 'La protection de série a sauvé un jour manqué';
+
+  @override
+  String get vipBenefitStats => 'Carte de l\'année et rapport mensuel';
+
+  @override
+  String get vipBenefitAmbient =>
+      'Sons de concentration : pluie, vagues, cheminée, bruit';
+
+  @override
+  String get vipBenefitFreeze =>
+      'Protection de série : un jour manqué par semaine est pardonné';
 }

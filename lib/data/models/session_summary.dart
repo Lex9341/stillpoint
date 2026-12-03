@@ -36,6 +36,7 @@ class SessionStatistics {
     required this.currentStreakDays,
     required this.bestStreakDays,
     required this.byDay,
+    this.protectedDays = const {},
   });
 
   final int todaySeconds;
@@ -49,6 +50,9 @@ class SessionStatistics {
   final int partialCount;
   final int currentStreakDays;
   final int bestStreakDays;
+
+  /// Missed days the VIP streak freeze bridged in the current streak.
+  final Set<DateTime> protectedDays;
 
   /// Completed seconds per calendar day (y/m/d-truncated keys), every day
   /// that has at least one session - not bounded to any lookback window.

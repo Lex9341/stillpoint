@@ -13,6 +13,7 @@ import 'data/repositories/session_repository.dart';
 import 'data/repositories/sync_repository.dart';
 import 'data/repositories/tags_repository.dart';
 import 'data/repositories/toolkit_settings_repository.dart';
+import 'data/services/ambient_sound_service.dart';
 import 'data/services/home_widget_service.dart';
 import 'data/services/notification_service.dart';
 import 'data/services/reminder_service.dart';
@@ -24,6 +25,8 @@ Future<void> main() async {
   await QuickPresetsRepository.instance.initialize();
   await TagsRepository.instance.initialize();
   TagsRepository.instance.isVip = () => BillingRepository.instance.hasVip;
+  SessionRepository.instance.streakFreezes = () =>
+      BillingRepository.instance.hasVip;
   await AuthRepository.instance.initialize();
   // Timer toolkit: settings and history before the hub, which may record
   // timers that finished while the app was closed.
@@ -31,6 +34,7 @@ Future<void> main() async {
   await ActivityRepository.instance.initialize();
   await ProgramLibraryRepository.instance.initialize();
   await wireTimerHub();
+  AmbientSoundService.instance.wire();
   _wireSessionSync();
   _wireEngagement();
   // Catch up anything that couldn't be pushed while the user was offline or

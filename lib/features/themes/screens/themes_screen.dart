@@ -112,6 +112,9 @@ class _VipUpgradeCard extends StatelessWidget {
                     Text(l10n.vipDescriptionReal),
                     const SizedBox(height: Space.md),
                     for (final benefit in [
+                      l10n.vipBenefitStats,
+                      l10n.vipBenefitAmbient,
+                      l10n.vipBenefitFreeze,
                       l10n.vipBenefitThemes,
                       l10n.vipBenefitSounds,
                       l10n.vipBenefitTags,

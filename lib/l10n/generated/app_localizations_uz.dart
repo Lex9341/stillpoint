@@ -225,11 +225,11 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get vipDescriptionReal =>
-      'Bir martalik xarid. Premium mavzular, qo‘shimcha ovozlar va cheksiz yorliqlarni ochadi.';
+      'Bir martalik xarid. Batafsil statistika, fokus ovozlari, ketma-ketlik himoyasi, premium mavzular, qo‘shimcha ovozlar va cheksiz yorliqlarni ochadi.';
 
   @override
   String get vipUnlockedDescription =>
-      'Premium mavzular Shaxsiylashtirish → Mavzular bo‘limida, qo‘shimcha ovozlar Sozlamalar → Ovoz bo‘limida, yorliqlar esa cheksiz.';
+      'Yil xaritasi va hisobot Statistikada, fokus ovozlari Sozlamalar → Ovozda, mavzular Shaxsiylashtirish → Mavzularda. Ketma-ketlik himoyasi o‘zi ishlaydi.';
 
   @override
   String get signInToUpgrade =>
@@ -2089,4 +2089,61 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get reasonFailed => 'Muvaffaqiyatsiz (qat’iy rejim)';
+
+  @override
+  String get ambientSoundLabel => 'Fokus ovozi';
+
+  @override
+  String get ambientSoundHint =>
+      'Fokus paytida yangraydi, tanaffusda to‘xtaydi. Musiqangiz bilan aralashadi.';
+
+  @override
+  String get ambientOff => 'O‘chiq';
+
+  @override
+  String get ambientRain => 'Yomg‘ir';
+
+  @override
+  String get ambientWaves => 'To‘lqinlar';
+
+  @override
+  String get ambientFireplace => 'Kamin';
+
+  @override
+  String get ambientBrownNoise => 'Jigarrang shovqin';
+
+  @override
+  String get ambientPinkNoise => 'Pushti shovqin';
+
+  @override
+  String get yearHeatmapTitle => 'Sizning yilingiz';
+
+  @override
+  String get yearHeatmapHint =>
+      'Har bir katak — bir kun; qanchalik to‘q bo‘lsa, shuncha ko‘p fokus. Ko‘k kunlarni ketma-ketlik himoyasi saqlab qolgan.';
+
+  @override
+  String get yearHeatmapLocked =>
+      'VIP: bir yillik fokus bir qarashda, oylik hisobot va ketma-ketlik himoyasi.';
+
+  @override
+  String get exportReport => 'Oylik hisobot (CSV)';
+
+  @override
+  String get reportFailed => 'Hisobotni yaratib bo‘lmadi.';
+
+  @override
+  String get streakProtected =>
+      'Ketma-ketlik himoyasi o‘tkazib yuborilgan kunni saqlab qoldi';
+
+  @override
+  String get vipBenefitStats => 'Yil xaritasi va oylik hisobot';
+
+  @override
+  String get vipBenefitAmbient =>
+      'Fokus ovozlari: yomg‘ir, to‘lqinlar, kamin, shovqin';
+
+  @override
+  String get vipBenefitFreeze =>
+      'Ketma-ketlik himoyasi: haftasiga bitta o‘tkazib yuborilgan kun kechiriladi';
 }

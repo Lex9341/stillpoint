@@ -224,11 +224,11 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get vipDescriptionReal =>
-      'Sekali beli. Membuka tema premium, suara tambahan, dan label tanpa batas.';
+      'Pembelian sekali. Membuka statistik terperinci, suara fokus, pelindung runtunan, tema premium, suara tambahan, dan label tanpa batas.';
 
   @override
   String get vipUnlockedDescription =>
-      'Tema premium ada di Personalisasi → Tema, suara tambahan di Pengaturan → Suara, dan label kini tanpa batas.';
+      'Peta tahunan dan laporan ada di Statistik, suara fokus di Pengaturan → Suara, tema di Personalisasi → Tema. Pelindung runtunan bekerja otomatis.';
 
   @override
   String get signInToUpgrade => 'Masuk ke akunmu dulu untuk membeli VIP.';
@@ -2082,4 +2082,60 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get reasonFailed => 'Gagal (mode ketat)';
+
+  @override
+  String get ambientSoundLabel => 'Suara fokus';
+
+  @override
+  String get ambientSoundHint =>
+      'Diputar saat fokus, berhenti saat istirahat. Bercampur dengan musikmu.';
+
+  @override
+  String get ambientOff => 'Mati';
+
+  @override
+  String get ambientRain => 'Hujan';
+
+  @override
+  String get ambientWaves => 'Ombak';
+
+  @override
+  String get ambientFireplace => 'Perapian';
+
+  @override
+  String get ambientBrownNoise => 'Derau cokelat';
+
+  @override
+  String get ambientPinkNoise => 'Derau merah muda';
+
+  @override
+  String get yearHeatmapTitle => 'Tahunmu';
+
+  @override
+  String get yearHeatmapHint =>
+      'Setiap kotak adalah satu hari; makin gelap makin banyak fokus. Hari biru diselamatkan oleh pelindung runtunan.';
+
+  @override
+  String get yearHeatmapLocked =>
+      'VIP: setahun fokus dalam sekali lihat, laporan bulanan, dan pelindung runtunan.';
+
+  @override
+  String get exportReport => 'Laporan bulanan (CSV)';
+
+  @override
+  String get reportFailed => 'Gagal membuat laporan.';
+
+  @override
+  String get streakProtected =>
+      'Pelindung runtunan menyelamatkan hari yang terlewat';
+
+  @override
+  String get vipBenefitStats => 'Peta tahunan dan laporan bulanan';
+
+  @override
+  String get vipBenefitAmbient => 'Suara fokus: hujan, ombak, perapian, derau';
+
+  @override
+  String get vipBenefitFreeze =>
+      'Pelindung runtunan: satu hari terlewat per minggu dimaafkan';
 }

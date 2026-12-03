@@ -224,11 +224,11 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get vipDescriptionReal =>
-      'Разовая покупка. Открывает премиум-темы, дополнительные звуки и неограниченные метки.';
+      'Разовая покупка. Открывает подробную статистику, звуки фокуса, защиту серии, премиум-темы, дополнительные звуки и неограниченные метки.';
 
   @override
   String get vipUnlockedDescription =>
-      'Премиум-темы — в разделе «Персонализация → Темы», дополнительные звуки — в «Настройки → Звук», а метки теперь без ограничений.';
+      'Карта года и отчёт — в Статистике, звуки фокуса — в Настройках → Звук, темы — в Персонализации → Темы. Защита серии работает сама.';
 
   @override
   String get signInToUpgrade => 'Сначала войдите в аккаунт, чтобы купить VIP.';
@@ -2125,4 +2125,59 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get reasonFailed => 'Провалено (строгий режим)';
+
+  @override
+  String get ambientSoundLabel => 'Звук фокуса';
+
+  @override
+  String get ambientSoundHint =>
+      'Играет во время фокуса, затихает на перерывах. Не мешает вашей музыке.';
+
+  @override
+  String get ambientOff => 'Выкл.';
+
+  @override
+  String get ambientRain => 'Дождь';
+
+  @override
+  String get ambientWaves => 'Волны';
+
+  @override
+  String get ambientFireplace => 'Камин';
+
+  @override
+  String get ambientBrownNoise => 'Коричневый шум';
+
+  @override
+  String get ambientPinkNoise => 'Розовый шум';
+
+  @override
+  String get yearHeatmapTitle => 'Ваш год';
+
+  @override
+  String get yearHeatmapHint =>
+      'Каждый квадрат — день; чем темнее, тем больше фокуса. Голубые дни спасла защита серии.';
+
+  @override
+  String get yearHeatmapLocked =>
+      'VIP: год фокуса одним взглядом, отчёт по месяцам и защита серии.';
+
+  @override
+  String get exportReport => 'Отчёт по месяцам (CSV)';
+
+  @override
+  String get reportFailed => 'Не удалось создать отчёт.';
+
+  @override
+  String get streakProtected => 'Защита серии спасла пропущенный день';
+
+  @override
+  String get vipBenefitStats => 'Карта года и отчёт по месяцам';
+
+  @override
+  String get vipBenefitAmbient => 'Звуки фокуса: дождь, волны, камин, шум';
+
+  @override
+  String get vipBenefitFreeze =>
+      'Защита серии: один пропуск в неделю прощается';
 }

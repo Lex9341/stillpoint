@@ -533,13 +533,13 @@ abstract class AppLocalizations {
   /// No description provided for @vipDescriptionReal.
   ///
   /// In en, this message translates to:
-  /// **'One-time purchase. Unlocks premium themes, extra sounds and unlimited labels.'**
+  /// **'One-time purchase. Unlocks detailed stats, focus sounds, streak freeze, premium themes, extra sounds and unlimited labels.'**
   String get vipDescriptionReal;
 
   /// No description provided for @vipUnlockedDescription.
   ///
   /// In en, this message translates to:
-  /// **'Premium themes are in Personalize → Themes, extra sounds in Settings → Sound, and labels are unlimited.'**
+  /// **'Year heatmap and report are in Stats, focus sounds in Settings → Sound, themes in Personalize → Themes. Streak freeze works automatically.'**
   String get vipUnlockedDescription;
 
   /// No description provided for @signInToUpgrade.
@@ -3763,6 +3763,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Failed (strict mode)'**
   String get reasonFailed;
+
+  /// No description provided for @ambientSoundLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus sound'**
+  String get ambientSoundLabel;
+
+  /// No description provided for @ambientSoundHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Plays during focus, pauses on breaks. Mixes with your own music.'**
+  String get ambientSoundHint;
+
+  /// No description provided for @ambientOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get ambientOff;
+
+  /// No description provided for @ambientRain.
+  ///
+  /// In en, this message translates to:
+  /// **'Rain'**
+  String get ambientRain;
+
+  /// No description provided for @ambientWaves.
+  ///
+  /// In en, this message translates to:
+  /// **'Waves'**
+  String get ambientWaves;
+
+  /// No description provided for @ambientFireplace.
+  ///
+  /// In en, this message translates to:
+  /// **'Fireplace'**
+  String get ambientFireplace;
+
+  /// No description provided for @ambientBrownNoise.
+  ///
+  /// In en, this message translates to:
+  /// **'Brown noise'**
+  String get ambientBrownNoise;
+
+  /// No description provided for @ambientPinkNoise.
+  ///
+  /// In en, this message translates to:
+  /// **'Pink noise'**
+  String get ambientPinkNoise;
+
+  /// No description provided for @yearHeatmapTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your year'**
+  String get yearHeatmapTitle;
+
+  /// No description provided for @yearHeatmapHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Each square is a day; darker means more focus. Blue days were saved by the streak freeze.'**
+  String get yearHeatmapHint;
+
+  /// No description provided for @yearHeatmapLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'VIP: a year of focus at a glance, a monthly report and streak freeze.'**
+  String get yearHeatmapLocked;
+
+  /// No description provided for @exportReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly report (CSV)'**
+  String get exportReport;
+
+  /// No description provided for @reportFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t create the report.'**
+  String get reportFailed;
+
+  /// No description provided for @streakProtected.
+  ///
+  /// In en, this message translates to:
+  /// **'Streak freeze saved a missed day'**
+  String get streakProtected;
+
+  /// No description provided for @vipBenefitStats.
+  ///
+  /// In en, this message translates to:
+  /// **'Year heatmap and monthly report'**
+  String get vipBenefitStats;
+
+  /// No description provided for @vipBenefitAmbient.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus sounds: rain, waves, fireplace, noise'**
+  String get vipBenefitAmbient;
+
+  /// No description provided for @vipBenefitFreeze.
+  ///
+  /// In en, this message translates to:
+  /// **'Streak freeze: one missed day a week is forgiven'**
+  String get vipBenefitFreeze;
 }
 
 class _AppLocalizationsDelegate

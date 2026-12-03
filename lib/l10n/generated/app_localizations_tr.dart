@@ -224,11 +224,11 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get vipDescriptionReal =>
-      'Tek seferlik satın alma. Premium temaları, ek sesleri ve sınırsız etiketleri açar.';
+      'Tek seferlik satın alma. Ayrıntılı istatistikleri, odak seslerini, seri korumasını, premium temaları, ek sesleri ve sınırsız etiketleri açar.';
 
   @override
   String get vipUnlockedDescription =>
-      'Premium temalar Kişiselleştir → Temalar\'da, ek sesler Ayarlar → Ses\'te; etiketler artık sınırsız.';
+      'Yıl haritası ve rapor İstatistikler\'de, odak sesleri Ayarlar → Ses\'te, temalar Kişiselleştir → Temalar\'da. Seri koruması kendiliğinden çalışır.';
 
   @override
   String get signInToUpgrade => 'VIP satın almak için önce hesabına giriş yap.';
@@ -2095,4 +2095,60 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get reasonFailed => 'Başarısız (katı mod)';
+
+  @override
+  String get ambientSoundLabel => 'Odak sesi';
+
+  @override
+  String get ambientSoundHint =>
+      'Odak sırasında çalar, molalarda durur. Kendi müziğinle karışır.';
+
+  @override
+  String get ambientOff => 'Kapalı';
+
+  @override
+  String get ambientRain => 'Yağmur';
+
+  @override
+  String get ambientWaves => 'Dalgalar';
+
+  @override
+  String get ambientFireplace => 'Şömine';
+
+  @override
+  String get ambientBrownNoise => 'Kahverengi gürültü';
+
+  @override
+  String get ambientPinkNoise => 'Pembe gürültü';
+
+  @override
+  String get yearHeatmapTitle => 'Senin yılın';
+
+  @override
+  String get yearHeatmapHint =>
+      'Her kare bir gün; koyu renk daha çok odak demek. Mavi günleri seri koruması kurtardı.';
+
+  @override
+  String get yearHeatmapLocked =>
+      'VIP: bir yıllık odak tek bakışta, aylık rapor ve seri koruması.';
+
+  @override
+  String get exportReport => 'Aylık rapor (CSV)';
+
+  @override
+  String get reportFailed => 'Rapor oluşturulamadı.';
+
+  @override
+  String get streakProtected => 'Seri koruması kaçırılan bir günü kurtardı';
+
+  @override
+  String get vipBenefitStats => 'Yıl ısı haritası ve aylık rapor';
+
+  @override
+  String get vipBenefitAmbient =>
+      'Odak sesleri: yağmur, dalgalar, şömine, gürültü';
+
+  @override
+  String get vipBenefitFreeze =>
+      'Seri koruması: haftada bir kaçırılan gün affedilir';
 }

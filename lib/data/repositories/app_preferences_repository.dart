@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../models/ambient_sound.dart';
 import '../models/completion_sound.dart';
 
 class AppPreferencesRepository extends ChangeNotifier {
@@ -17,6 +18,7 @@ class AppPreferencesRepository extends ChangeNotifier {
   static const _notificationsKey = 'session_notifications_enabled';
   static const _flipModeKey = 'flip_mode_enabled';
   static const _strictModeKey = 'strict_mode_enabled';
+  static const _ambientSoundKey = 'ambient_sound';
   static const _dailyGoalKey = 'daily_goal_minutes';
   static const _remindersKey = 'daily_reminder_enabled';
   static const _reminderTimeKey = 'daily_reminder_minute_of_day';
@@ -44,6 +46,10 @@ class AppPreferencesRepository extends ChangeNotifier {
   /// [strictGraceSeconds] fails the session and its time is lost.
   bool strictModeEnabled = false;
   static const strictGraceSeconds = 10;
+
+  /// Background sound during focus (VIP).
+  AmbientSound ambientSound = AmbientSound.off;
+  double get ambientVolume => 0.6;
 
   /// 0 disables the goal.
   int dailyGoalMinutes = 60;
@@ -90,6 +96,9 @@ class AppPreferencesRepository extends ChangeNotifier {
     flipModeEnabled = preferences.getBool(_flipModeKey) ?? flipModeEnabled;
     strictModeEnabled =
         preferences.getBool(_strictModeKey) ?? strictModeEnabled;
+    ambientSound = AmbientSound.fromStorageValue(
+      preferences.getString(_ambientSoundKey),
+    );
     dailyGoalMinutes = preferences.getInt(_dailyGoalKey) ?? dailyGoalMinutes;
     remindersEnabled = preferences.getBool(_remindersKey) ?? remindersEnabled;
     reminderMinuteOfDay =
@@ -159,6 +168,12 @@ class AppPreferencesRepository extends ChangeNotifier {
     strictModeEnabled = value;
     notifyListeners();
     await _requirePreferences().setBool(_strictModeKey, value);
+  }
+
+  Future<void> setAmbientSound(AmbientSound value) async {
+    ambientSound = value;
+    notifyListeners();
+    await _requirePreferences().setString(_ambientSoundKey, value.storageValue);
   }
 
   Future<void> setDailyGoalMinutes(int value) async {

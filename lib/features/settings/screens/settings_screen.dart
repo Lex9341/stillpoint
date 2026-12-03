@@ -8,7 +8,9 @@ import '../../../core/theme/tokens.dart';
 import '../../../core/widgets/settings_tile.dart';
 import '../../../core/widgets/responsive_scaffold.dart';
 import '../../../data/models/completion_sound.dart';
+import '../../../data/models/ambient_sound.dart';
 import '../../../data/repositories/app_preferences_repository.dart';
+import '../../../data/services/ambient_sound_service.dart';
 import '../../../data/repositories/billing_repository.dart';
 import '../../../data/repositories/toolkit_settings_repository.dart';
 import '../../../data/services/feedback_service.dart';
@@ -187,6 +189,57 @@ class _SettingsScreenState extends State<SettingsScreen>
         ),
       );
 
+  /// Background sound during focus (VIP; "Off" is free).
+  Future<void> _chooseAmbientSound(BuildContext context) =>
+      showModalBottomSheet<void>(
+        context: context,
+        showDragHandle: true,
+        builder: (context) => ListenableBuilder(
+          listenable: AppPreferencesRepository.instance,
+          builder: (context, _) {
+            final vip = BillingRepository.instance.hasVip;
+            return SafeArea(
+              child: SingleChildScrollView(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(
+                        Space.lg,
+                        0,
+                        Space.lg,
+                        Space.sm,
+                      ),
+                      child: Text(context.l10n.ambientSoundHint),
+                    ),
+                    for (final sound in AmbientSound.values)
+                      _choiceTile(
+                        context,
+                        icon: sound == AmbientSound.off
+                            ? Icons.volume_off_outlined
+                            : Icons.waves_rounded,
+                        label: sound.label(context.l10n),
+                        locked: sound != AmbientSound.off && !vip,
+                        selected: AmbientSoundService.chosen == sound,
+                        onTap: () {
+                          unawaited(
+                            AppPreferencesRepository.instance.setAmbientSound(
+                              sound,
+                            ),
+                          );
+                          unawaited(
+                            AmbientSoundService.instance.preview(sound),
+                          );
+                        },
+                      ),
+                  ],
+                ),
+              ),
+            );
+          },
+        ),
+      );
+
   /// Cues between start and finish (stage changes, last seconds).
   Future<void> _chooseStageSounds(BuildContext context) =>
       showModalBottomSheet<void>(
@@ -348,6 +401,12 @@ class _SettingsScreenState extends State<SettingsScreen>
                     title: l10n.finishSoundLabel,
                     subtitle: FeedbackService.effectiveSound().label(l10n),
                     onTap: () => _chooseCompletionSound(context),
+                  ),
+                  SettingsTile(
+                    icon: Icons.waves_rounded,
+                    title: l10n.ambientSoundLabel,
+                    subtitle: AmbientSoundService.chosen.label(l10n),
+                    onTap: () => _chooseAmbientSound(context),
                   ),
                   SettingsTile(
                     icon: Icons.graphic_eq_rounded,

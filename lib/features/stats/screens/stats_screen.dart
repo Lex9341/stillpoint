@@ -13,6 +13,7 @@ import '../../../data/repositories/session_repository.dart';
 import '../../history/screens/history_screen.dart';
 import '../widgets/achievements_section.dart';
 import '../widgets/daily_focus_chart.dart';
+import '../widgets/year_heatmap.dart';
 import '../widgets/tag_breakdown.dart';
 import '../widgets/week_share_card.dart';
 import '../widgets/weekly_focus_chart.dart';
@@ -208,6 +209,14 @@ class _StatsScreenState extends State<StatsScreen> {
               SectionTitle(context.l10n.dailyFocusTime),
               const SizedBox(height: Space.md),
               DailyFocusChart(byDay: data.stats.byDay),
+              const SizedBox(height: Space.xxl),
+              SectionTitle(context.l10n.yearHeatmapTitle),
+              const SizedBox(height: Space.md),
+              YearHeatmap(
+                byDay: data.stats.byDay,
+                sessions: data.allSessions,
+                protectedDays: data.stats.protectedDays,
+              ),
             ],
             if (data.allSessions.any((session) => session.tag != null)) ...[
               const SizedBox(height: Space.xxl),
@@ -369,6 +378,18 @@ class _TodayHero extends StatelessWidget {
                             color: theme.colorScheme.onPrimaryContainer,
                           ),
                         ),
+                        if (stats.protectedDays.isNotEmpty) ...[
+                          const SizedBox(width: Space.xs),
+                          Tooltip(
+                            message: l10n.streakProtected,
+                            child: Icon(
+                              Icons.ac_unit_rounded,
+                              size: 16,
+                              semanticLabel: l10n.streakProtected,
+                              color: theme.colorScheme.onPrimaryContainer,
+                            ),
+                          ),
+                        ],
                       ],
                     ),
                   ),

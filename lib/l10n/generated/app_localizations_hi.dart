@@ -222,11 +222,11 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get vipDescriptionReal =>
-      'एक बार की ख़रीद। प्रीमियम थीम, अतिरिक्त ध्वनियाँ और असीमित लेबल अनलॉक करती है।';
+      'एक बार की ख़रीद। विस्तृत आँकड़े, फ़ोकस ध्वनियाँ, स्ट्रीक सुरक्षा, प्रीमियम थीम, अतिरिक्त ध्वनियाँ और असीमित लेबल खोलती है।';
 
   @override
   String get vipUnlockedDescription =>
-      'प्रीमियम थीम निजीकरण → थीम में हैं, अतिरिक्त ध्वनियाँ सेटिंग्स → ध्वनि में, और लेबल अब असीमित हैं।';
+      'साल का हीटमैप और रिपोर्ट आँकड़ों में, फ़ोकस ध्वनियाँ सेटिंग्स → ध्वनि में, थीम पर्सनलाइज़ → थीम में हैं। स्ट्रीक सुरक्षा अपने आप काम करती है।';
 
   @override
   String get signInToUpgrade =>
@@ -2091,4 +2091,58 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get reasonFailed => 'विफल (सख़्त मोड)';
+
+  @override
+  String get ambientSoundLabel => 'फ़ोकस ध्वनि';
+
+  @override
+  String get ambientSoundHint =>
+      'फ़ोकस के दौरान बजती है, ब्रेक में रुक जाती है। आपके संगीत के साथ मिल जाती है।';
+
+  @override
+  String get ambientOff => 'बंद';
+
+  @override
+  String get ambientRain => 'बारिश';
+
+  @override
+  String get ambientWaves => 'लहरें';
+
+  @override
+  String get ambientFireplace => 'अलाव';
+
+  @override
+  String get ambientBrownNoise => 'ब्राउन नॉइज़';
+
+  @override
+  String get ambientPinkNoise => 'पिंक नॉइज़';
+
+  @override
+  String get yearHeatmapTitle => 'आपका साल';
+
+  @override
+  String get yearHeatmapHint =>
+      'हर खाना एक दिन है; जितना गहरा, उतना ज़्यादा फ़ोकस। नीले दिन स्ट्रीक सुरक्षा ने बचाए।';
+
+  @override
+  String get yearHeatmapLocked =>
+      'VIP: एक नज़र में साल भर का फ़ोकस, मासिक रिपोर्ट और स्ट्रीक सुरक्षा।';
+
+  @override
+  String get exportReport => 'मासिक रिपोर्ट (CSV)';
+
+  @override
+  String get reportFailed => 'रिपोर्ट नहीं बन सकी।';
+
+  @override
+  String get streakProtected => 'स्ट्रीक सुरक्षा ने छूटा हुआ दिन बचाया';
+
+  @override
+  String get vipBenefitStats => 'साल का हीटमैप और मासिक रिपोर्ट';
+
+  @override
+  String get vipBenefitAmbient => 'फ़ोकस ध्वनियाँ: बारिश, लहरें, अलाव, नॉइज़';
+
+  @override
+  String get vipBenefitFreeze => 'स्ट्रीक सुरक्षा: हफ़्ते में एक छूटा दिन माफ़';
 }

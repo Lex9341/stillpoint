@@ -224,11 +224,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get vipDescriptionReal =>
-      'Pago único. Desbloquea temas premium, sonidos extra y etiquetas ilimitadas.';
+      'Compra única. Desbloquea estadísticas detalladas, sonidos de enfoque, protección de racha, temas premium, sonidos extra y etiquetas ilimitadas.';
 
   @override
   String get vipUnlockedDescription =>
-      'Los temas premium están en Personalizar → Temas, los sonidos extra en Ajustes → Sonido, y las etiquetas son ilimitadas.';
+      'El mapa del año y el informe están en Estadísticas, los sonidos de enfoque en Ajustes → Sonido y los temas en Personalizar → Temas. La protección de racha funciona sola.';
 
   @override
   String get signInToUpgrade =>
@@ -2107,4 +2107,60 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get reasonFailed => 'Fallida (modo estricto)';
+
+  @override
+  String get ambientSoundLabel => 'Sonido de enfoque';
+
+  @override
+  String get ambientSoundHint =>
+      'Suena durante el enfoque y se pausa en los descansos. Se mezcla con tu música.';
+
+  @override
+  String get ambientOff => 'Apagado';
+
+  @override
+  String get ambientRain => 'Lluvia';
+
+  @override
+  String get ambientWaves => 'Olas';
+
+  @override
+  String get ambientFireplace => 'Chimenea';
+
+  @override
+  String get ambientBrownNoise => 'Ruido marrón';
+
+  @override
+  String get ambientPinkNoise => 'Ruido rosa';
+
+  @override
+  String get yearHeatmapTitle => 'Tu año';
+
+  @override
+  String get yearHeatmapHint =>
+      'Cada cuadro es un día; más oscuro significa más enfoque. Los días azules los salvó la protección de racha.';
+
+  @override
+  String get yearHeatmapLocked =>
+      'VIP: un año de enfoque de un vistazo, informe mensual y protección de racha.';
+
+  @override
+  String get exportReport => 'Informe mensual (CSV)';
+
+  @override
+  String get reportFailed => 'No se pudo crear el informe.';
+
+  @override
+  String get streakProtected => 'La protección de racha salvó un día perdido';
+
+  @override
+  String get vipBenefitStats => 'Mapa del año e informe mensual';
+
+  @override
+  String get vipBenefitAmbient =>
+      'Sonidos de enfoque: lluvia, olas, chimenea, ruido';
+
+  @override
+  String get vipBenefitFreeze =>
+      'Protección de racha: se perdona un día perdido por semana';
 }

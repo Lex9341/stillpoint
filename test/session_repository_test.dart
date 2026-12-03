@@ -556,5 +556,50 @@ void main() {
       expect(stats.currentStreakDays, 1);
       expect(stats.bestStreakDays, 5);
     });
+
+    group('VIP streak freeze', () {
+      DateTime day(int ago) {
+        final now = DateTime.now();
+        return DateTime(now.year, now.month, now.day - ago, 12);
+      }
+
+      Future<SessionRepository> seeded(List<int> daysAgo) async {
+        final repository = SessionRepository()..streakFreezes = () => true;
+        for (final ago in daysAgo) {
+          await seedTimer(repository, id: 'd$ago', endedAt: day(ago));
+        }
+        return repository;
+      }
+
+      test('one missed day is bridged and marked protected', () async {
+        final repository = await seeded([0, 1, 3, 4]);
+        final stats = await repository.getStatistics();
+        expect(stats.currentStreakDays, 4);
+        final missed = day(2);
+        expect(stats.protectedDays, {
+          DateTime(missed.year, missed.month, missed.day),
+        });
+        expect(stats.bestStreakDays, 4);
+      });
+
+      test('only one freeze per 7 days', () async {
+        // Gaps 3 days apart: the second can't be bridged.
+        final repository = await seeded([0, 1, 3, 5, 6]);
+        expect((await repository.getStatistics()).currentStreakDays, 3);
+      });
+
+      test('two missed days in a row are never bridged', () async {
+        final repository = await seeded([0, 3, 4]);
+        expect((await repository.getStatistics()).currentStreakDays, 1);
+      });
+
+      test('without VIP a gap breaks the streak', () async {
+        final repository = (await seeded([0, 1, 3, 4]))
+          ..streakFreezes = () => false;
+        final stats = await repository.getStatistics();
+        expect(stats.currentStreakDays, 2);
+        expect(stats.protectedDays, isEmpty);
+      });
+    });
   });
 }
