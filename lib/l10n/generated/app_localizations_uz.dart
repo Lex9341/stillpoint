@@ -2059,4 +2059,34 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get perEventSoundsLabel => 'Hodisalar boʻyicha ovozlar';
+
+  @override
+  String get strictModeSetting => 'Qat’iy rejim';
+
+  @override
+  String strictModeSettingSubtitle(int seconds) {
+    return 'Telefonni $seconds soniyadan ko‘proq qo‘lda tutsangiz, sessiya muvaffaqiyatsiz bo‘ladi va vaqti hisoblanmaydi';
+  }
+
+  @override
+  String strictGraceTitle(int seconds) {
+    return 'Qaytarib qo‘ying: $seconds s';
+  }
+
+  @override
+  String get strictGraceBody =>
+      'Telefonni yana ekrani pastga qaratib qo‘ying, aks holda sessiya muvaffaqiyatsiz bo‘ladi va fokus vaqti yo‘qoladi.';
+
+  @override
+  String get strictGiveUp => 'Taslim bo‘lish';
+
+  @override
+  String get strictFailedTitle => 'Sessiya muvaffaqiyatsiz';
+
+  @override
+  String get strictFailedBody =>
+      'Telefon qo‘lingizda juda uzoq qoldi. Bu vaqt statistika va ketma-ketlikka qo‘shilmaydi.';
+
+  @override
+  String get reasonFailed => 'Muvaffaqiyatsiz (qat’iy rejim)';
 }

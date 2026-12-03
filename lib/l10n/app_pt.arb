@@ -599,5 +599,13 @@
   "finishSoundLabel": "Som de término",
   "stageSoundsLabel": "Sons das etapas",
   "stageSoundsHint": "Início, próxima etapa, últimos segundos",
-  "perEventSoundsLabel": "Sons por evento"
+  "perEventSoundsLabel": "Sons por evento",
+  "strictModeSetting": "Modo rigoroso",
+  "strictModeSettingSubtitle": "Se pegar o celular por mais de {seconds} s, a sessão falha e o tempo não conta",
+  "strictGraceTitle": "Coloque de volta: {seconds} s",
+  "strictGraceBody": "Vire o celular para baixo de novo ou a sessão falha e o tempo de foco é perdido.",
+  "strictGiveUp": "Desistir",
+  "strictFailedTitle": "Sessão falhou",
+  "strictFailedBody": "O celular ficou tempo demais na sua mão. Esse tempo não conta nas estatísticas nem na sequência.",
+  "reasonFailed": "Falhou (modo rigoroso)"
 }

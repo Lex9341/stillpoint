@@ -45,9 +45,8 @@ class WeeklyFocusChart extends StatelessWidget {
                   return BarTooltipItem(
                     '${formatDate(days[group.x])}\n'
                     '${context.l10n.minutesValue(minutes)}',
-                    Theme.of(context).textTheme.labelMedium!.copyWith(
-                      color: colors.onInverseSurface,
-                    ),
+                    Theme.of(context).textTheme.labelMedium!
+                        .copyWith(color: colors.onInverseSurface),
                   );
                 },
               ),

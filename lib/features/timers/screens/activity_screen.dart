@@ -1,4 +1,5 @@
 import '../../../core/theme/tokens.dart';
+
 import 'dart:async';
 
 import 'package:fl_chart/fl_chart.dart';
@@ -390,9 +391,8 @@ class _Bars extends StatelessWidget {
               getTooltipItem: (group, _, rod, _) => BarTooltipItem(
                 '${label(series[group.x].$1)}\n'
                 '${formatDurationShort(series[group.x].$2, l10n)}',
-                Theme.of(context).textTheme.labelMedium!.copyWith(
-                  color: colors.onInverseSurface,
-                ),
+                Theme.of(context).textTheme.labelMedium!
+                    .copyWith(color: colors.onInverseSurface),
               ),
             ),
           ),
@@ -653,9 +653,8 @@ class _RecordSheetState extends State<_RecordSheet> {
       ),
     );
     if (!mounted) return;
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text(l10n.programSaved)));
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(l10n.programSaved)));
   }
 
   @override

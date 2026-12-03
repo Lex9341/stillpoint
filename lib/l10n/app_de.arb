@@ -599,5 +599,13 @@
   "finishSoundLabel": "Endsignal",
   "stageSoundsLabel": "Phasen-Sounds",
   "stageSoundsHint": "Start, nächste Phase, letzte Sekunden",
-  "perEventSoundsLabel": "Sounds pro Ereignis"
+  "perEventSoundsLabel": "Sounds pro Ereignis",
+  "strictModeSetting": "Strenger Modus",
+  "strictModeSettingSubtitle": "Hältst du das Handy länger als {seconds} s in der Hand, scheitert die Sitzung und ihre Zeit zählt nicht",
+  "strictGraceTitle": "Leg es zurück: {seconds} s",
+  "strictGraceBody": "Leg das Handy wieder mit dem Display nach unten, sonst scheitert die Sitzung und die Fokuszeit geht verloren.",
+  "strictGiveUp": "Aufgeben",
+  "strictFailedTitle": "Sitzung gescheitert",
+  "strictFailedBody": "Das Handy war zu lange in deiner Hand. Diese Zeit zählt nicht für Statistik und Serie.",
+  "reasonFailed": "Gescheitert (strenger Modus)"
 }

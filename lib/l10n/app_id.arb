@@ -599,5 +599,13 @@
   "finishSoundLabel": "Suara selesai",
   "stageSoundsLabel": "Suara tahap",
   "stageSoundsHint": "Mulai, tahap berikutnya, detik terakhir",
-  "perEventSoundsLabel": "Suara per peristiwa"
+  "perEventSoundsLabel": "Suara per peristiwa",
+  "strictModeSetting": "Mode ketat",
+  "strictModeSettingSubtitle": "Jika ponsel diangkat lebih dari {seconds} dtk, sesi gagal dan waktunya tidak dihitung",
+  "strictGraceTitle": "Letakkan kembali: {seconds} dtk",
+  "strictGraceBody": "Telungkupkan ponsel lagi, atau sesi ini gagal dan waktu fokusnya hilang.",
+  "strictGiveUp": "Menyerah",
+  "strictFailedTitle": "Sesi gagal",
+  "strictFailedBody": "Ponsel terlalu lama di tanganmu. Waktu ini tidak dihitung dalam statistik maupun runtunan.",
+  "reasonFailed": "Gagal (mode ketat)"
 }

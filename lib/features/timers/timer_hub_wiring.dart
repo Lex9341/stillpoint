@@ -128,7 +128,8 @@ class AppHubEffects implements HubEffects {
         )
         .seconds;
     final workPerCycle = stages.where((s) => s.kind == StageKind.work).length;
-    final completed = run.completedWorkStages(time);
+    final failed = record.reason == RunEndReason.failed;
+    final completed = failed ? 0 : run.completedWorkStages(time);
     try {
       await SessionRepository.instance.saveFocusSession(
         FocusSession(
@@ -141,7 +142,7 @@ class AppHubEffects implements HubEffects {
               ? completed
               : workPerCycle * run.program.repeat,
           cyclesCompleted: completed,
-          totalFocusCompletedSeconds: record.workSeconds,
+          totalFocusCompletedSeconds: failed ? 0 : record.workSeconds,
           isFinished: record.completed,
           tag: run.tag,
           interruptions: run.interruptions,
@@ -164,7 +165,9 @@ class AppHubEffects implements HubEffects {
           startedAt: record.startedAt,
           endedAt: record.endedAt,
           plannedSeconds: planned,
-          completedSeconds: record.completed
+          completedSeconds: record.reason == RunEndReason.failed
+              ? 0
+              : record.completed
               ? planned
               : record.activeSeconds.clamp(0, planned),
           isFinished: record.completed,

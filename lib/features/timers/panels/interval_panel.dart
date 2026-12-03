@@ -39,9 +39,9 @@ class _WorkoutList extends StatelessWidget {
         final mine = library.programs
             .where((p) => p.mode == TimerMode.interval)
             .toList();
-        final templates = builtInPrograms(
-          l10n,
-        ).where((p) => p.mode == TimerMode.interval).toList();
+        final templates = builtInPrograms(l10n)
+            .where((p) => p.mode == TimerMode.interval)
+            .toList();
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [

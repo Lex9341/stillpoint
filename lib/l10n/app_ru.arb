@@ -671,5 +671,13 @@
   "finishSoundLabel": "Сигнал окончания",
   "stageSoundsLabel": "Звуки этапов",
   "stageSoundsHint": "Старт, смена этапа, последние секунды",
-  "perEventSoundsLabel": "Звуки по событиям"
+  "perEventSoundsLabel": "Звуки по событиям",
+  "strictModeSetting": "Строгий режим",
+  "strictModeSettingSubtitle": "Если держать телефон в руках дольше {seconds} с, сессия провалится и её время не засчитается",
+  "strictGraceTitle": "Положите обратно: {seconds} с",
+  "strictGraceBody": "Переверните телефон экраном вниз, иначе сессия провалится и время фокуса пропадёт.",
+  "strictGiveUp": "Сдаться",
+  "strictFailedTitle": "Сессия провалена",
+  "strictFailedBody": "Телефон слишком долго был в руках. Это время не пойдёт в статистику и серию.",
+  "reasonFailed": "Провалено (строгий режим)"
 }

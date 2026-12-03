@@ -1,4 +1,5 @@
 import '../../../core/theme/tokens.dart';
+
 import 'dart:convert';
 import 'dart:typed_data';
 
@@ -90,9 +91,8 @@ Future<void> exportToolkit(BuildContext context) async {
     builder: (_) => const _ExportDialog(),
   );
   if (selection == null || !context.mounted) return;
-  final json = const JsonEncoder.withIndent(
-    '  ',
-  ).convert(ToolkitTransfer.buildExport(selection));
+  final json = const JsonEncoder.withIndent('  ')
+      .convert(ToolkitTransfer.buildExport(selection));
   await _guard(
     context,
     () => shareFile(
@@ -108,9 +108,8 @@ Future<void> _guard(BuildContext context, Future<void> Function() run) async {
     await run();
   } on Object {
     if (!context.mounted) return;
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text(context.l10n.exportFailed)));
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(context.l10n.exportFailed)));
   }
 }
 
@@ -154,9 +153,8 @@ Future<void> importToolkit(BuildContext context) async {
               padding: const EdgeInsets.only(top: Space.sm),
               child: Text(
                 l10n.importPreviewInvalid(preview.invalid),
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: Theme.of(context).colorScheme.error,
-                ),
+                style: Theme.of(context).textTheme.bodyMedium
+                    ?.copyWith(color: Theme.of(context).colorScheme.error),
               ),
             ),
         ],

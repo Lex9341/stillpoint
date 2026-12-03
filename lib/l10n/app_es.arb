@@ -599,5 +599,13 @@
   "finishSoundLabel": "Sonido final",
   "stageSoundsLabel": "Sonidos de etapas",
   "stageSoundsHint": "Inicio, siguiente etapa, últimos segundos",
-  "perEventSoundsLabel": "Sonidos por evento"
+  "perEventSoundsLabel": "Sonidos por evento",
+  "strictModeSetting": "Modo estricto",
+  "strictModeSettingSubtitle": "Si levantas el teléfono más de {seconds} s, la sesión falla y su tiempo no cuenta",
+  "strictGraceTitle": "Déjalo de nuevo: {seconds} s",
+  "strictGraceBody": "Vuelve a poner el teléfono boca abajo o la sesión fallará y perderás el tiempo de enfoque.",
+  "strictGiveUp": "Rendirse",
+  "strictFailedTitle": "Sesión fallida",
+  "strictFailedBody": "El teléfono estuvo demasiado tiempo en tu mano. Este tiempo no cuenta para tus estadísticas ni tu racha.",
+  "reasonFailed": "Fallida (modo estricto)"
 }

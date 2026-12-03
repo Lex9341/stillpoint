@@ -599,5 +599,13 @@
   "finishSoundLabel": "Son de fin",
   "stageSoundsLabel": "Sons des étapes",
   "stageSoundsHint": "Début, étape suivante, dernières secondes",
-  "perEventSoundsLabel": "Sons par événement"
+  "perEventSoundsLabel": "Sons par événement",
+  "strictModeSetting": "Mode strict",
+  "strictModeSettingSubtitle": "Si vous gardez le téléphone en main plus de {seconds} s, la séance échoue et son temps ne compte pas",
+  "strictGraceTitle": "Reposez-le : {seconds} s",
+  "strictGraceBody": "Retournez le téléphone écran vers le bas, sinon la séance échoue et le temps de concentration est perdu.",
+  "strictGiveUp": "Abandonner",
+  "strictFailedTitle": "Séance échouée",
+  "strictFailedBody": "Le téléphone est resté trop longtemps en main. Ce temps ne compte ni dans vos statistiques ni dans votre série.",
+  "reasonFailed": "Échouée (mode strict)"
 }

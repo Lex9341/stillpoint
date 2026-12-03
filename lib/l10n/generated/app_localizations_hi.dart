@@ -2061,4 +2061,34 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get perEventSoundsLabel => 'हर घटना की ध्वनि';
+
+  @override
+  String get strictModeSetting => 'सख़्त मोड';
+
+  @override
+  String strictModeSettingSubtitle(int seconds) {
+    return 'फ़ोन $seconds सेकंड से ज़्यादा हाथ में रहा तो सत्र विफल हो जाएगा और उसका समय नहीं गिना जाएगा';
+  }
+
+  @override
+  String strictGraceTitle(int seconds) {
+    return 'वापस रखें: $seconds सेकंड';
+  }
+
+  @override
+  String get strictGraceBody =>
+      'फ़ोन को फिर से उल्टा रखें, वरना यह सत्र विफल हो जाएगा और फ़ोकस का समय खो जाएगा।';
+
+  @override
+  String get strictGiveUp => 'हार मानें';
+
+  @override
+  String get strictFailedTitle => 'सत्र विफल';
+
+  @override
+  String get strictFailedBody =>
+      'फ़ोन बहुत देर तक आपके हाथ में रहा। यह समय आँकड़ों और लगातार दिनों में नहीं गिना जाएगा।';
+
+  @override
+  String get reasonFailed => 'विफल (सख़्त मोड)';
 }

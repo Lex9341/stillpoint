@@ -139,9 +139,8 @@ class _VipUpgradeCard extends StatelessWidget {
             const SizedBox(height: Space.md),
             Text(
               error,
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                color: Theme.of(context).colorScheme.error,
-              ),
+              style: Theme.of(context).textTheme.bodyMedium
+                  ?.copyWith(color: Theme.of(context).colorScheme.error),
             ),
           ],
           if (billing.isPending) ...[
@@ -239,9 +238,9 @@ class _ThemeTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) => ListTile(
     onTap: locked
-        ? () => ScaffoldMessenger.of(
-            context,
-          ).showSnackBar(SnackBar(content: Text(context.l10n.vipOnly)))
+        ? () =>
+              ScaffoldMessenger.of(context)
+                  .showSnackBar(SnackBar(content: Text(context.l10n.vipOnly)))
         : () => ThemeController.instance.select(choice),
     title: Text(label),
     subtitle: locked

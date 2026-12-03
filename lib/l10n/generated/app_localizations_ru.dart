@@ -2095,4 +2095,34 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get perEventSoundsLabel => 'Звуки по событиям';
+
+  @override
+  String get strictModeSetting => 'Строгий режим';
+
+  @override
+  String strictModeSettingSubtitle(int seconds) {
+    return 'Если держать телефон в руках дольше $seconds с, сессия провалится и её время не засчитается';
+  }
+
+  @override
+  String strictGraceTitle(int seconds) {
+    return 'Положите обратно: $seconds с';
+  }
+
+  @override
+  String get strictGraceBody =>
+      'Переверните телефон экраном вниз, иначе сессия провалится и время фокуса пропадёт.';
+
+  @override
+  String get strictGiveUp => 'Сдаться';
+
+  @override
+  String get strictFailedTitle => 'Сессия провалена';
+
+  @override
+  String get strictFailedBody =>
+      'Телефон слишком долго был в руках. Это время не пойдёт в статистику и серию.';
+
+  @override
+  String get reasonFailed => 'Провалено (строгий режим)';
 }

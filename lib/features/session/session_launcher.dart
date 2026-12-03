@@ -127,9 +127,8 @@ abstract final class SessionLauncher {
         autoStart: !flip,
       );
     } on StateError {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(context.l10n.tooManyTimers)));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(context.l10n.tooManyTimers)));
       return;
     }
     if (!flip) {

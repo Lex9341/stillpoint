@@ -250,9 +250,9 @@ class _SettingsScreenState extends State<SettingsScreen>
         : null,
     selected: selected,
     onTap: locked
-        ? () => ScaffoldMessenger.of(
-            context,
-          ).showSnackBar(SnackBar(content: Text(context.l10n.vipOnly)))
+        ? () =>
+              ScaffoldMessenger.of(context)
+                  .showSnackBar(SnackBar(content: Text(context.l10n.vipOnly)))
         : onTap,
   );
 
@@ -288,9 +288,9 @@ class _SettingsScreenState extends State<SettingsScreen>
               preferences.notificationsEnabled &&
               _exactAllowed != null;
           final theme = ThemeController.instance.effectiveChoice;
-          void push(Widget screen) => Navigator.of(
-            context,
-          ).push(MaterialPageRoute<void>(builder: (_) => screen));
+          void push(Widget screen) =>
+              Navigator.of(context)
+                  .push(MaterialPageRoute<void>(builder: (_) => screen));
           return ListView(
             children: [
               SettingsSection(
@@ -303,6 +303,17 @@ class _SettingsScreenState extends State<SettingsScreen>
                       subtitle: l10n.flipModeSettingSubtitle,
                       value: preferences.flipModeEnabled,
                       onChanged: preferences.setFlipModeEnabled,
+                    ),
+                  if (FlipDetector.instance.isSupported &&
+                      preferences.flipModeEnabled)
+                    SettingsTile(
+                      icon: Icons.local_fire_department_outlined,
+                      title: l10n.strictModeSetting,
+                      subtitle: l10n.strictModeSettingSubtitle(
+                        AppPreferencesRepository.strictGraceSeconds,
+                      ),
+                      value: preferences.strictModeEnabled,
+                      onChanged: preferences.setStrictModeEnabled,
                     ),
                   SettingsTile(
                     icon: Icons.flag_outlined,

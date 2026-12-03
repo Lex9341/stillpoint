@@ -1061,5 +1061,27 @@
   "finishSoundLabel": "Finish sound",
   "stageSoundsLabel": "Stage sounds",
   "stageSoundsHint": "Start, next stage, last seconds",
-  "perEventSoundsLabel": "Sounds per event"
+  "perEventSoundsLabel": "Sounds per event",
+  "strictModeSetting": "Strict mode",
+  "strictModeSettingSubtitle": "Pick the phone up for more than {seconds} s and the session fails — its time won't count",
+  "@strictModeSettingSubtitle": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "strictGraceTitle": "Put it back: {seconds} s",
+  "@strictGraceTitle": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "strictGraceBody": "Flip the phone face down again or this session fails and its focus time is lost.",
+  "strictGiveUp": "Give up",
+  "strictFailedTitle": "Session failed",
+  "strictFailedBody": "The phone stayed in your hand too long. This time doesn't count toward your stats or streak.",
+  "reasonFailed": "Failed (strict mode)"
 }

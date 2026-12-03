@@ -149,13 +149,17 @@ class SessionRepository extends ChangeNotifier {
     await clearCheckpoint();
   }
 
-  Future<List<TimerSession>> getTimerSessions() async => (await _storage.read(
-    SessionLocalStorage.timerKey,
-  )).map(tryParseTimerSession).nonNulls.toList();
+  Future<List<TimerSession>> getTimerSessions() async =>
+      (await _storage.read(SessionLocalStorage.timerKey))
+          .map(tryParseTimerSession)
+          .nonNulls
+          .toList();
 
-  Future<List<FocusSession>> getFocusSessions() async => (await _storage.read(
-    SessionLocalStorage.focusKey,
-  )).map(tryParseFocusSession).nonNulls.toList();
+  Future<List<FocusSession>> getFocusSessions() async =>
+      (await _storage.read(SessionLocalStorage.focusKey))
+          .map(tryParseFocusSession)
+          .nonNulls
+          .toList();
 
   Future<List<SessionSummary>> getAllSessions() async {
     final timers = await getTimerSessions();
@@ -249,7 +253,12 @@ class SessionRepository extends ChangeNotifier {
         bestDay = entry.key;
       }
     }
-    final activeDays = byDay.keys.toSet();
+    // A day only counts toward a streak if some focus time was kept (a
+    // session failed in strict mode keeps none).
+    final activeDays = {
+      for (final entry in byDay.entries)
+        if (entry.value > 0) entry.key,
+    };
     return SessionStatistics(
       todaySeconds: sum(
         sessions.where((session) => !session.date.isBefore(today)),

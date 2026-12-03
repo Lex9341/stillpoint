@@ -107,9 +107,8 @@ class _StopwatchLapsState extends State<StopwatchLaps> {
                           ClipboardData(text: lapsAsText(run.laps, l10n)),
                         );
                         if (!context.mounted) return;
-                        ScaffoldMessenger.of(
-                          context,
-                        ).showSnackBar(SnackBar(content: Text(l10n.copied)));
+                        ScaffoldMessenger.of(context)
+                            .showSnackBar(SnackBar(content: Text(l10n.copied)));
                       },
                     ),
                     IconButton(

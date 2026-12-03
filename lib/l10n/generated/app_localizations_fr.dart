@@ -2085,4 +2085,34 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get perEventSoundsLabel => 'Sons par événement';
+
+  @override
+  String get strictModeSetting => 'Mode strict';
+
+  @override
+  String strictModeSettingSubtitle(int seconds) {
+    return 'Si vous gardez le téléphone en main plus de $seconds s, la séance échoue et son temps ne compte pas';
+  }
+
+  @override
+  String strictGraceTitle(int seconds) {
+    return 'Reposez-le : $seconds s';
+  }
+
+  @override
+  String get strictGraceBody =>
+      'Retournez le téléphone écran vers le bas, sinon la séance échoue et le temps de concentration est perdu.';
+
+  @override
+  String get strictGiveUp => 'Abandonner';
+
+  @override
+  String get strictFailedTitle => 'Séance échouée';
+
+  @override
+  String get strictFailedBody =>
+      'Le téléphone est resté trop longtemps en main. Ce temps ne compte ni dans vos statistiques ni dans votre série.';
+
+  @override
+  String get reasonFailed => 'Échouée (mode strict)';
 }

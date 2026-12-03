@@ -45,9 +45,8 @@ Future<void> shareWeek(BuildContext context, SessionStatistics stats) async {
                 if (!dialogContext.mounted) return;
                 Navigator.pop(dialogContext);
                 if (!ok && context.mounted) {
-                  ScaffoldMessenger.of(
-                    context,
-                  ).showSnackBar(SnackBar(content: Text(l10n.shareFailed)));
+                  ScaffoldMessenger.of(context)
+                      .showSnackBar(SnackBar(content: Text(l10n.shareFailed)));
                 }
               },
             ),

@@ -599,5 +599,13 @@
   "finishSoundLabel": "समाप्ति ध्वनि",
   "stageSoundsLabel": "चरण ध्वनियाँ",
   "stageSoundsHint": "शुरुआत, अगला चरण, आखिरी सेकंड",
-  "perEventSoundsLabel": "हर घटना की ध्वनि"
+  "perEventSoundsLabel": "हर घटना की ध्वनि",
+  "strictModeSetting": "सख़्त मोड",
+  "strictModeSettingSubtitle": "फ़ोन {seconds} सेकंड से ज़्यादा हाथ में रहा तो सत्र विफल हो जाएगा और उसका समय नहीं गिना जाएगा",
+  "strictGraceTitle": "वापस रखें: {seconds} सेकंड",
+  "strictGraceBody": "फ़ोन को फिर से उल्टा रखें, वरना यह सत्र विफल हो जाएगा और फ़ोकस का समय खो जाएगा।",
+  "strictGiveUp": "हार मानें",
+  "strictFailedTitle": "सत्र विफल",
+  "strictFailedBody": "फ़ोन बहुत देर तक आपके हाथ में रहा। यह समय आँकड़ों और लगातार दिनों में नहीं गिना जाएगा।",
+  "reasonFailed": "विफल (सख़्त मोड)"
 }

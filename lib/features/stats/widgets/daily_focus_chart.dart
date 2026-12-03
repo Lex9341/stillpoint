@@ -49,9 +49,8 @@ class DailyFocusChart extends StatelessWidget {
                     LineTooltipItem(
                       '${_formatShort(days[spot.x.toInt()])}\n'
                       '${context.l10n.minutesValue(minutesByDay[spot.x.toInt()].round())}',
-                      Theme.of(context).textTheme.labelMedium!.copyWith(
-                        color: colors.onInverseSurface,
-                      ),
+                      Theme.of(context).textTheme.labelMedium!
+                          .copyWith(color: colors.onInverseSurface),
                     ),
                 ],
               ),

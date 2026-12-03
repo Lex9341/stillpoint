@@ -53,9 +53,9 @@ class _LibraryScreenState extends State<LibraryScreen> {
           final mine = library.programs
               .where((p) => _matches(p, favorites))
               .toList();
-          final templates = builtInPrograms(
-            l10n,
-          ).where((p) => _matches(p, favorites)).toList();
+          final templates = builtInPrograms(l10n)
+              .where((p) => _matches(p, favorites))
+              .toList();
           final filtering =
               _query.isNotEmpty || _category != null || _favoritesOnly;
           return ListView(

@@ -464,6 +464,28 @@ void main() {
       },
     );
 
+    test('a day with only zero-second (failed) sessions is a gap', () async {
+      final repository = SessionRepository();
+      final now = DateTime.now();
+      final today = DateTime(now.year, now.month, now.day, 12);
+
+      await seedTimer(repository, id: 'day-0', endedAt: today);
+      await seedTimer(
+        repository,
+        id: 'day-1-failed',
+        endedAt: today.subtract(const Duration(days: 1)),
+        completedSeconds: 0,
+      );
+      await seedTimer(
+        repository,
+        id: 'day-2',
+        endedAt: today.subtract(const Duration(days: 2)),
+      );
+
+      final stats = await repository.getStatistics();
+      expect(stats.currentStreakDays, 1);
+    });
+
     test('a gap the day before today breaks the streak at 1', () async {
       final repository = SessionRepository();
       final now = DateTime.now();

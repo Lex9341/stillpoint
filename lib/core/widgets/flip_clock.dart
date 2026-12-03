@@ -373,9 +373,8 @@ class TimerProgressBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final track = Theme.of(
-      context,
-    ).colorScheme.onSurface.withValues(alpha: 0.08);
+    final track = Theme.of(context).colorScheme.onSurface
+        .withValues(alpha: 0.08);
     final v = value.clamp(0.0, 1.0);
     return Semantics(
       label: semanticsLabel,

@@ -599,5 +599,13 @@
   "finishSoundLabel": "Bitiş sesi",
   "stageSoundsLabel": "Aşama sesleri",
   "stageSoundsHint": "Başlangıç, sonraki aşama, son saniyeler",
-  "perEventSoundsLabel": "Olay başına sesler"
+  "perEventSoundsLabel": "Olay başına sesler",
+  "strictModeSetting": "Katı mod",
+  "strictModeSettingSubtitle": "Telefonu {seconds} sn'den uzun elinde tutarsan oturum başarısız olur ve süresi sayılmaz",
+  "strictGraceTitle": "Geri bırak: {seconds} sn",
+  "strictGraceBody": "Telefonu yeniden ekranı aşağı bakacak şekilde bırak, yoksa oturum başarısız olur ve odak süresi kaybolur.",
+  "strictGiveUp": "Vazgeç",
+  "strictFailedTitle": "Oturum başarısız",
+  "strictFailedBody": "Telefon çok uzun süre elindeydi. Bu süre istatistiklere ve seriye sayılmaz.",
+  "reasonFailed": "Başarısız (katı mod)"
 }

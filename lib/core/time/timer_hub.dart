@@ -390,6 +390,15 @@ class TimerHub extends ChangeNotifier {
     _changed();
   }
 
+  /// Strict mode: ends the run as failed and records it.
+  Future<void> fail(String id) async {
+    final run = byId(id);
+    if (run == null || run.status == RunStatus.finished) return;
+    _endRun(run, RunEndReason.failed);
+    await _record(run);
+    _changed();
+  }
+
   /// Removes the run. An unfinished run with activity is recorded first.
   Future<void> dismiss(String id) async {
     final run = byId(id);

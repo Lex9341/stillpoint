@@ -2077,4 +2077,34 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get perEventSoundsLabel => 'Sounds pro Ereignis';
+
+  @override
+  String get strictModeSetting => 'Strenger Modus';
+
+  @override
+  String strictModeSettingSubtitle(int seconds) {
+    return 'Hältst du das Handy länger als $seconds s in der Hand, scheitert die Sitzung und ihre Zeit zählt nicht';
+  }
+
+  @override
+  String strictGraceTitle(int seconds) {
+    return 'Leg es zurück: $seconds s';
+  }
+
+  @override
+  String get strictGraceBody =>
+      'Leg das Handy wieder mit dem Display nach unten, sonst scheitert die Sitzung und die Fokuszeit geht verloren.';
+
+  @override
+  String get strictGiveUp => 'Aufgeben';
+
+  @override
+  String get strictFailedTitle => 'Sitzung gescheitert';
+
+  @override
+  String get strictFailedBody =>
+      'Das Handy war zu lange in deiner Hand. Diese Zeit zählt nicht für Statistik und Serie.';
+
+  @override
+  String get reasonFailed => 'Gescheitert (strenger Modus)';
 }

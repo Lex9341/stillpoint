@@ -599,5 +599,13 @@
   "finishSoundLabel": "Tugash signali",
   "stageSoundsLabel": "Bosqich ovozlari",
   "stageSoundsHint": "Boshlash, keyingi bosqich, oxirgi soniyalar",
-  "perEventSoundsLabel": "Hodisalar boʻyicha ovozlar"
+  "perEventSoundsLabel": "Hodisalar boʻyicha ovozlar",
+  "strictModeSetting": "Qat’iy rejim",
+  "strictModeSettingSubtitle": "Telefonni {seconds} soniyadan ko‘proq qo‘lda tutsangiz, sessiya muvaffaqiyatsiz bo‘ladi va vaqti hisoblanmaydi",
+  "strictGraceTitle": "Qaytarib qo‘ying: {seconds} s",
+  "strictGraceBody": "Telefonni yana ekrani pastga qaratib qo‘ying, aks holda sessiya muvaffaqiyatsiz bo‘ladi va fokus vaqti yo‘qoladi.",
+  "strictGiveUp": "Taslim bo‘lish",
+  "strictFailedTitle": "Sessiya muvaffaqiyatsiz",
+  "strictFailedBody": "Telefon qo‘lingizda juda uzoq qoldi. Bu vaqt statistika va ketma-ketlikka qo‘shilmaydi.",
+  "reasonFailed": "Muvaffaqiyatsiz (qat’iy rejim)"
 }

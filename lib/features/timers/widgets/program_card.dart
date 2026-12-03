@@ -1,4 +1,5 @@
 import '../../../core/theme/tokens.dart';
+
 import 'dart:async';
 import 'dart:convert';
 
@@ -42,9 +43,8 @@ class ProgramCard extends StatelessWidget {
       case _Action.duplicate:
         await library.duplicate(program, l10n.copyName(program.name));
         if (context.mounted) {
-          ScaffoldMessenger.of(
-            context,
-          ).showSnackBar(SnackBar(content: Text(l10n.programSaved)));
+          ScaffoldMessenger.of(context)
+              .showSnackBar(SnackBar(content: Text(l10n.programSaved)));
         }
       case _Action.favorite:
         await library.toggleFavorite(program.id);
@@ -74,9 +74,8 @@ class ProgramCard extends StatelessWidget {
       case _Action.share:
         await SharePlus.instance.share(
           ShareParams(
-            text: const JsonEncoder.withIndent(
-              '  ',
-            ).convert(ToolkitTransfer.programsDocument([program])),
+            text: const JsonEncoder.withIndent('  ')
+                .convert(ToolkitTransfer.programsDocument([program])),
             subject: program.name,
           ),
         );

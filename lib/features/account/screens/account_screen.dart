@@ -1,4 +1,5 @@
 import '../../../core/theme/tokens.dart';
+
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
@@ -49,9 +50,9 @@ class AccountScreen extends StatelessWidget {
                 children: [
                   CircleAvatar(
                     radius: 28,
-                    backgroundColor: Theme.of(
-                      context,
-                    ).colorScheme.primaryContainer,
+                    backgroundColor: Theme.of(context)
+                        .colorScheme
+                        .primaryContainer,
                     child: const Icon(Icons.person_outline),
                   ),
                   const SizedBox(width: Space.lg),
@@ -204,9 +205,8 @@ class _AccountAuthSectionState extends State<_AccountAuthSection> {
       builder: (context) => _DeleteAccountDialog(l10n: l10n),
     );
     if ((deleted ?? false) && mounted) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(l10n.accountDeleted)));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(l10n.accountDeleted)));
     }
   }
 
@@ -278,9 +278,8 @@ class _AccountAuthSectionState extends State<_AccountAuthSection> {
               const SizedBox(height: Space.sm),
               Text(
                 _errorText!,
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: Theme.of(context).colorScheme.error,
-                ),
+                style: Theme.of(context).textTheme.bodyMedium
+                    ?.copyWith(color: Theme.of(context).colorScheme.error),
               ),
             ],
             const SizedBox(height: Space.lg),
@@ -364,9 +363,8 @@ class _DeleteAccountDialogState extends State<_DeleteAccountDialog> {
           const SizedBox(height: Space.sm),
           Text(
             _errorText!,
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-              color: Theme.of(context).colorScheme.error,
-            ),
+            style: Theme.of(context).textTheme.bodyMedium
+                ?.copyWith(color: Theme.of(context).colorScheme.error),
           ),
         ],
       ],
@@ -421,9 +419,8 @@ class _PlanPill extends StatelessWidget {
               child: Text(
                 label,
                 overflow: TextOverflow.ellipsis,
-                style: Theme.of(
-                  context,
-                ).textTheme.labelMedium?.copyWith(color: foreground),
+                style: Theme.of(context).textTheme.labelMedium
+                    ?.copyWith(color: foreground),
               ),
             ),
           ],

@@ -219,4 +219,49 @@ void main() {
     expect(run.status, RunStatus.running);
     expect(run.interruptions, 0);
   });
+
+  sessionTest('strict mode: back within the grace period keeps the session', (
+    tester,
+  ) async {
+    AppPreferencesRepository.instance.strictModeEnabled = true;
+    final run = await pumpSession(tester);
+    await flip(tester, down: true);
+    await elapse(tester, const Duration(seconds: 5));
+
+    await flip(tester, down: false);
+    expect(find.text('Put it back: 10 s'), findsOneWidget);
+    expect(find.text('Resume').hitTestable(), findsNothing);
+    await elapse(tester, const Duration(seconds: 4));
+    expect(find.text('Put it back: 6 s'), findsOneWidget);
+
+    await flip(tester, down: true);
+    await elapse(tester, const Duration(seconds: 20));
+    expect(run.status, RunStatus.running);
+    expect(find.text('Session failed'), findsNothing);
+    AppPreferencesRepository.instance.strictModeEnabled = false;
+  });
+
+  sessionTest('strict mode: staying picked up fails and keeps no time', (
+    tester,
+  ) async {
+    AppPreferencesRepository.instance.strictModeEnabled = true;
+    final run = await pumpSession(tester);
+    await flip(tester, down: true);
+    await elapse(tester, const Duration(seconds: 30));
+
+    await flip(tester, down: false);
+    for (var i = 0; i < 10; i++) {
+      await elapse(tester, const Duration(seconds: 1));
+    }
+    await tester.pump();
+    expect(find.text('Session failed'), findsOneWidget);
+    expect(run.endReason, RunEndReason.failed);
+
+    final preferences = await SharedPreferences.getInstance();
+    final saved = preferences.getStringList(SessionLocalStorage.timerKey)!;
+    final session = jsonDecode(saved.single) as Map<String, dynamic>;
+    expect(session['completedSeconds'], 0);
+    expect(session['isFinished'], isFalse);
+    AppPreferencesRepository.instance.strictModeEnabled = false;
+  });
 }

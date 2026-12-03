@@ -200,9 +200,8 @@ abstract final class AppTheme {
     );
     // Components take their type from the text theme: one type scale.
     final text = _textTheme(scheme);
-    final baseTokens = AppTokens.fromScheme(
-      scheme,
-    ).copyWith(breakTint: _breakTint(scheme, surface, background));
+    final baseTokens = AppTokens.fromScheme(scheme)
+        .copyWith(breakTint: _breakTint(scheme, surface, background));
 
     return ThemeData(
       useMaterial3: true,

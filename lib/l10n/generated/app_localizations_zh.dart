@@ -2008,4 +2008,32 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get perEventSoundsLabel => '按事件设置声音';
+
+  @override
+  String get strictModeSetting => '严格模式';
+
+  @override
+  String strictModeSettingSubtitle(int seconds) {
+    return '拿起手机超过 $seconds 秒，本次专注即失败，时长不计入';
+  }
+
+  @override
+  String strictGraceTitle(int seconds) {
+    return '请放回：$seconds 秒';
+  }
+
+  @override
+  String get strictGraceBody => '请把手机重新扣放，否则本次专注失败，专注时长作废。';
+
+  @override
+  String get strictGiveUp => '放弃';
+
+  @override
+  String get strictFailedTitle => '专注失败';
+
+  @override
+  String get strictFailedBody => '手机在你手里停留太久。这段时间不计入统计和连续天数。';
+
+  @override
+  String get reasonFailed => '失败（严格模式）';
 }

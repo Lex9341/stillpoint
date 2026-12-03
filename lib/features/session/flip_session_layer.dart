@@ -48,7 +48,13 @@ class _FlipSessionLayerState extends State<FlipSessionLayer> {
   bool _faceDown = false;
   bool _pausedByPickup = false;
 
+  /// Strict mode: seconds left to put the phone back, while counting down.
+  int? _graceLeft;
+  Timer? _graceTimer;
+  bool _failed = false;
+
   ActiveRun? get _run => _hub.byId(widget.runId);
+  bool get _strict => AppPreferencesRepository.instance.strictModeEnabled;
 
   @override
   void initState() {
@@ -62,6 +68,7 @@ class _FlipSessionLayerState extends State<FlipSessionLayer> {
 
   @override
   void dispose() {
+    _graceTimer?.cancel();
     unawaited(_flips?.cancel());
     unawaited(ScreenAwakeService.instance.release(this));
     // Never started: nothing worth keeping (the old screens did the same).
@@ -78,6 +85,31 @@ class _FlipSessionLayerState extends State<FlipSessionLayer> {
     return kind == StageKind.work || kind == StageKind.timer;
   }
 
+  void _stopGrace() {
+    _graceTimer?.cancel();
+    _graceTimer = null;
+    _graceLeft = null;
+  }
+
+  void _startGrace(String runId) {
+    _stopGrace();
+    _graceLeft = AppPreferencesRepository.strictGraceSeconds;
+    _graceTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      if (!mounted) return timer.cancel();
+      final left = (_graceLeft ?? 0) - 1;
+      if (left > 0) {
+        setState(() => _graceLeft = left);
+        return;
+      }
+      setState(() {
+        _stopGrace();
+        _pausedByPickup = false;
+        _failed = true;
+      });
+      unawaited(_hub.fail(runId));
+    });
+  }
+
   void _onFlip(bool isDown) {
     final run = _run;
     if (!mounted || run == null || run.status == RunStatus.finished) return;
@@ -86,7 +118,10 @@ class _FlipSessionLayerState extends State<FlipSessionLayer> {
       if (run.status == RunStatus.ready) {
         _hub.start(run.id);
       } else if (_pausedByPickup && run.status == RunStatus.paused) {
-        _pausedByPickup = false;
+        setState(() {
+          _stopGrace();
+          _pausedByPickup = false;
+        });
         _hub.resume(run.id);
       }
       return;
@@ -94,8 +129,19 @@ class _FlipSessionLayerState extends State<FlipSessionLayer> {
     if (run.status == RunStatus.running && _inFocus(run)) {
       _hub.pause(run.id);
       _hub.addInterruption(run.id);
-      setState(() => _pausedByPickup = true);
+      setState(() {
+        _pausedByPickup = true;
+        if (_strict) _startGrace(run.id);
+      });
     }
+  }
+
+  Future<void> _close(BuildContext context) async {
+    final run = _run;
+    if (run != null && run.status != RunStatus.finished) {
+      await _hub.finish(run.id);
+    }
+    if (context.mounted) Navigator.of(context).maybePop();
   }
 
   @override
@@ -106,26 +152,40 @@ class _FlipSessionLayerState extends State<FlipSessionLayer> {
       builder: (context, _) {
         final run = _run;
         // The user resumed by hand: the pickup pause is over.
-        if (run != null && run.status != RunStatus.paused) {
+        if (run != null &&
+            run.status != RunStatus.paused &&
+            _graceLeft == null) {
           _pausedByPickup = false;
         }
         final waiting = run?.status == RunStatus.ready;
         final finished = run == null || run.status == RunStatus.finished;
         Widget? overlay;
-        if (!finished && _faceDown && run.status == RunStatus.running) {
+        if (_failed) {
+          overlay = _Prompt(
+            kind: _PromptKind.failed,
+            onStop: () => _close(context),
+          );
+        } else if (!finished && _faceDown && run.status == RunStatus.running) {
           overlay = const ColoredBox(color: Colors.black);
+        } else if (!finished && _graceLeft != null) {
+          overlay = _Prompt(
+            kind: _PromptKind.strictGrace,
+            secondsLeft: _graceLeft,
+            onStop: () async {
+              _stopGrace();
+              setState(() => _failed = true);
+              await _hub.fail(run.id);
+            },
+          );
         } else if (!finished && (waiting || _pausedByPickup)) {
           overlay = _Prompt(
-            waiting: waiting,
+            kind: waiting ? _PromptKind.waiting : _PromptKind.pickedUp,
             onStart: () => _hub.start(run.id),
             onResume: () {
               setState(() => _pausedByPickup = false);
               _hub.resume(run.id);
             },
-            onStop: () async {
-              await _hub.finish(run.id);
-              if (context.mounted) Navigator.of(context).maybePop();
-            },
+            onStop: () => _close(context),
           );
         }
         return Stack(fit: StackFit.expand, children: [widget.child, ?overlay]);
@@ -134,23 +194,83 @@ class _FlipSessionLayerState extends State<FlipSessionLayer> {
   }
 }
 
+enum _PromptKind { waiting, pickedUp, strictGrace, failed }
+
 class _Prompt extends StatelessWidget {
   const _Prompt({
-    required this.waiting,
-    required this.onStart,
-    required this.onResume,
+    required this.kind,
     required this.onStop,
+    this.onStart,
+    this.onResume,
+    this.secondsLeft,
   });
 
-  final bool waiting;
-  final VoidCallback onStart;
-  final VoidCallback onResume;
+  final _PromptKind kind;
+  final VoidCallback? onStart;
+  final VoidCallback? onResume;
   final VoidCallback onStop;
+  final int? secondsLeft;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
+    final danger =
+        kind == _PromptKind.strictGrace || kind == _PromptKind.failed;
+    final (icon, title, body) = switch (kind) {
+      _PromptKind.waiting => (
+        Icons.screen_rotation_alt_rounded,
+        l10n.flipToStartTitle,
+        l10n.flipToStartBody,
+      ),
+      _PromptKind.pickedUp => (
+        Icons.pan_tool_alt_outlined,
+        l10n.phonePickedUpTitle,
+        l10n.phonePickedUpBody,
+      ),
+      _PromptKind.strictGrace => (
+        Icons.timer_outlined,
+        l10n.strictGraceTitle(secondsLeft ?? 0),
+        l10n.strictGraceBody,
+      ),
+      _PromptKind.failed => (
+        Icons.heart_broken_outlined,
+        l10n.strictFailedTitle,
+        l10n.strictFailedBody,
+      ),
+    };
+    final Widget actions = switch (kind) {
+      _PromptKind.waiting => OutlinedButton(
+        onPressed: onStart,
+        child: Text(l10n.startWithoutFlip),
+      ),
+      _PromptKind.pickedUp => Wrap(
+        spacing: Space.md,
+        runSpacing: Space.md,
+        alignment: WrapAlignment.center,
+        children: [
+          FilledButton.tonalIcon(
+            onPressed: onResume,
+            icon: const Icon(Icons.play_arrow_rounded),
+            label: Text(l10n.resume),
+          ),
+          OutlinedButton.icon(
+            onPressed: onStop,
+            icon: const Icon(Icons.stop_rounded),
+            label: Text(l10n.clear),
+          ),
+        ],
+      ),
+      _PromptKind.strictGrace => OutlinedButton.icon(
+        onPressed: onStop,
+        icon: const Icon(Icons.flag_outlined),
+        label: Text(l10n.strictGiveUp),
+      ),
+      _PromptKind.failed => FilledButton(
+        onPressed: onStop,
+        child: Text(l10n.closeAction),
+      ),
+    };
     return ColoredBox(
       color: theme.scaffoldBackgroundColor,
       child: SafeArea(
@@ -161,51 +281,29 @@ class _Prompt extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Icon(
-                  waiting
-                      ? Icons.screen_rotation_alt_rounded
-                      : Icons.pan_tool_alt_outlined,
+                  icon,
                   size: 56,
-                  color: theme.colorScheme.primary,
+                  color: danger
+                      ? theme.colorScheme.error
+                      : theme.colorScheme.primary,
                 ),
                 const SizedBox(height: Space.xl),
                 Semantics(
                   liveRegion: true,
                   child: Text(
-                    waiting ? l10n.flipToStartTitle : l10n.phonePickedUpTitle,
+                    title,
                     style: theme.textTheme.headlineSmall,
                     textAlign: TextAlign.center,
                   ),
                 ),
                 const SizedBox(height: Space.md),
                 Text(
-                  waiting ? l10n.flipToStartBody : l10n.phonePickedUpBody,
+                  body,
                   style: theme.textTheme.bodyMedium,
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: Space.xxl),
-                if (waiting)
-                  OutlinedButton(
-                    onPressed: onStart,
-                    child: Text(l10n.startWithoutFlip),
-                  )
-                else
-                  Wrap(
-                    spacing: Space.md,
-                    runSpacing: Space.md,
-                    alignment: WrapAlignment.center,
-                    children: [
-                      FilledButton.tonalIcon(
-                        onPressed: onResume,
-                        icon: const Icon(Icons.play_arrow_rounded),
-                        label: Text(l10n.resume),
-                      ),
-                      OutlinedButton.icon(
-                        onPressed: onStop,
-                        icon: const Icon(Icons.stop_rounded),
-                        label: Text(l10n.clear),
-                      ),
-                    ],
-                  ),
+                actions,
               ],
             ),
           ),

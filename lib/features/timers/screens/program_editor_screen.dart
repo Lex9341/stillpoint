@@ -1,4 +1,5 @@
 import '../../../core/theme/tokens.dart';
+
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
@@ -128,26 +129,23 @@ class _ProgramEditorScreenState extends State<ProgramEditorScreen> {
   Future<bool> _save() async {
     final l10n = context.l10n;
     if (_name.text.trim().isEmpty) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(l10n.nameRequired)));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(l10n.nameRequired)));
       return false;
     }
     try {
       await _library.save(_build());
     } on StateError {
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(l10n.tooManyTimers)));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(l10n.tooManyTimers)));
       }
       return false;
     }
     _dirty = false;
     if (mounted) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(l10n.programSaved)));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(l10n.programSaved)));
     }
     return true;
   }

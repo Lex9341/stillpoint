@@ -14,7 +14,9 @@ enum RunStatus {
   finished,
 }
 
-enum RunEndReason { completed, stopped, discarded }
+/// [failed]: strict mode ended the run because the phone stayed picked up
+/// past the grace period; its time doesn't count toward stats or streaks.
+enum RunEndReason { completed, stopped, discarded, failed }
 
 /// Where a program run currently is. Pure data computed from elapsed time.
 class RunPosition {

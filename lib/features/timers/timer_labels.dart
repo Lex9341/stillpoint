@@ -125,6 +125,7 @@ String endReasonLabel(RunEndReason reason, AppLocalizations l10n) =>
       RunEndReason.completed => l10n.reasonCompleted,
       RunEndReason.stopped => l10n.reasonStopped,
       RunEndReason.discarded => l10n.reasonStopped,
+      RunEndReason.failed => l10n.reasonFailed,
     };
 
 String soundPackLabel(SoundPack pack, AppLocalizations l10n) => switch (pack) {

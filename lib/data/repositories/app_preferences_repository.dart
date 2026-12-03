@@ -16,6 +16,7 @@ class AppPreferencesRepository extends ChangeNotifier {
   static const _languageKey = 'language';
   static const _notificationsKey = 'session_notifications_enabled';
   static const _flipModeKey = 'flip_mode_enabled';
+  static const _strictModeKey = 'strict_mode_enabled';
   static const _dailyGoalKey = 'daily_goal_minutes';
   static const _remindersKey = 'daily_reminder_enabled';
   static const _reminderTimeKey = 'daily_reminder_minute_of_day';
@@ -38,6 +39,11 @@ class AppPreferencesRepository extends ChangeNotifier {
 
   /// Start on face-down, pause when the phone is picked up mid-focus.
   bool flipModeEnabled = true;
+
+  /// Flip mode with consequences: a pickup longer than
+  /// [strictGraceSeconds] fails the session and its time is lost.
+  bool strictModeEnabled = false;
+  static const strictGraceSeconds = 10;
 
   /// 0 disables the goal.
   int dailyGoalMinutes = 60;
@@ -82,6 +88,8 @@ class AppPreferencesRepository extends ChangeNotifier {
     notificationsEnabled =
         preferences.getBool(_notificationsKey) ?? notificationsEnabled;
     flipModeEnabled = preferences.getBool(_flipModeKey) ?? flipModeEnabled;
+    strictModeEnabled =
+        preferences.getBool(_strictModeKey) ?? strictModeEnabled;
     dailyGoalMinutes = preferences.getInt(_dailyGoalKey) ?? dailyGoalMinutes;
     remindersEnabled = preferences.getBool(_remindersKey) ?? remindersEnabled;
     reminderMinuteOfDay =
@@ -145,6 +153,12 @@ class AppPreferencesRepository extends ChangeNotifier {
     flipModeEnabled = value;
     notifyListeners();
     await _requirePreferences().setBool(_flipModeKey, value);
+  }
+
+  Future<void> setStrictModeEnabled(bool value) async {
+    strictModeEnabled = value;
+    notifyListeners();
+    await _requirePreferences().setBool(_strictModeKey, value);
   }
 
   Future<void> setDailyGoalMinutes(int value) async {

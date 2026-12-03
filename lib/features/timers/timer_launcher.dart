@@ -35,9 +35,8 @@ abstract final class TimerLauncher {
         color: color,
       );
     } on StateError {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(context.l10n.tooManyTimers)));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(context.l10n.tooManyTimers)));
       return null;
     }
     unawaited(ToolkitFeedbackService.instance.play(ToolkitEvent.start));

@@ -2065,4 +2065,34 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get perEventSoundsLabel => 'Olay başına sesler';
+
+  @override
+  String get strictModeSetting => 'Katı mod';
+
+  @override
+  String strictModeSettingSubtitle(int seconds) {
+    return 'Telefonu $seconds sn\'den uzun elinde tutarsan oturum başarısız olur ve süresi sayılmaz';
+  }
+
+  @override
+  String strictGraceTitle(int seconds) {
+    return 'Geri bırak: $seconds sn';
+  }
+
+  @override
+  String get strictGraceBody =>
+      'Telefonu yeniden ekranı aşağı bakacak şekilde bırak, yoksa oturum başarısız olur ve odak süresi kaybolur.';
+
+  @override
+  String get strictGiveUp => 'Vazgeç';
+
+  @override
+  String get strictFailedTitle => 'Oturum başarısız';
+
+  @override
+  String get strictFailedBody =>
+      'Telefon çok uzun süre elindeydi. Bu süre istatistiklere ve seriye sayılmaz.';
+
+  @override
+  String get reasonFailed => 'Başarısız (katı mod)';
 }

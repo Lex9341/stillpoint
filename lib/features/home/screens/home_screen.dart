@@ -76,9 +76,8 @@ class _HomeScreenState extends State<HomeScreen> {
     if (value == null || !mounted) return;
     final added = await QuickPresetsRepository.instance.addPreset(value);
     if (!added && mounted) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(l10n.presetAlreadyExists)));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(l10n.presetAlreadyExists)));
     }
   }
 

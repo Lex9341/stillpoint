@@ -179,9 +179,8 @@ class _Composition extends StatelessWidget {
       child: FittedBox(
         child: Text(
           formatClock(soonest),
-          style: Theme.of(context).textTheme.headlineLarge?.copyWith(
-            fontFeatures: const [FontFeature.tabularFigures()],
-          ),
+          style: Theme.of(context).textTheme.headlineLarge
+              ?.copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
         ),
       ),
     );

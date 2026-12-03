@@ -289,13 +289,12 @@ class _FullscreenRunScreenState extends State<FullscreenRunScreen> {
                                     icon: Icons.restart_alt_rounded,
                                     label: l10n.resetAction,
                                     onPressed: () {
-                                      ScaffoldMessenger.of(
-                                        context,
-                                      ).showSnackBar(
-                                        SnackBar(
-                                          content: Text(l10n.holdToReset),
-                                        ),
-                                      );
+                                      ScaffoldMessenger.of(context)
+                                          .showSnackBar(
+                                            SnackBar(
+                                              content: Text(l10n.holdToReset),
+                                            ),
+                                          );
                                     },
                                     onLongPress: () {
                                       HapticFeedback.mediumImpact();

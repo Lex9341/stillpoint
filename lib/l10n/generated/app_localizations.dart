@@ -3715,6 +3715,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sounds per event'**
   String get perEventSoundsLabel;
+
+  /// No description provided for @strictModeSetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Strict mode'**
+  String get strictModeSetting;
+
+  /// No description provided for @strictModeSettingSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the phone up for more than {seconds} s and the session fails — its time won\'t count'**
+  String strictModeSettingSubtitle(int seconds);
+
+  /// No description provided for @strictGraceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Put it back: {seconds} s'**
+  String strictGraceTitle(int seconds);
+
+  /// No description provided for @strictGraceBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Flip the phone face down again or this session fails and its focus time is lost.'**
+  String get strictGraceBody;
+
+  /// No description provided for @strictGiveUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Give up'**
+  String get strictGiveUp;
+
+  /// No description provided for @strictFailedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Session failed'**
+  String get strictFailedTitle;
+
+  /// No description provided for @strictFailedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The phone stayed in your hand too long. This time doesn\'t count toward your stats or streak.'**
+  String get strictFailedBody;
+
+  /// No description provided for @reasonFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed (strict mode)'**
+  String get reasonFailed;
 }
 
 class _AppLocalizationsDelegate

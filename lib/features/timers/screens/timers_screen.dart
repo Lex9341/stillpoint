@@ -74,9 +74,9 @@ class _Header extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
-    void push(Widget screen) => Navigator.of(
-      context,
-    ).push<void>(MaterialPageRoute(builder: (_) => screen));
+    void push(Widget screen) =>
+        Navigator.of(context)
+            .push<void>(MaterialPageRoute(builder: (_) => screen));
     return Padding(
       padding: const EdgeInsets.fromLTRB(
         Space.xl,

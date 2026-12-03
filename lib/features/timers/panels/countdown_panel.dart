@@ -157,9 +157,8 @@ class _CountdownSetupState extends State<_CountdownSetup> {
   Future<void> _start() async {
     final seconds = s.countdownSeconds;
     if (seconds <= 0) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(context.l10n.setDurationFirst)));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(context.l10n.setDurationFirst)));
       return;
     }
     final program = TimerProgram.countdown(
@@ -176,9 +175,8 @@ class _CountdownSetupState extends State<_CountdownSetup> {
   Future<void> _addPreset() async {
     final l10n = context.l10n;
     if (s.quickPresets.length >= ToolkitSettings.maxPresets) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(l10n.presetLimitReached)));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(l10n.presetLimitReached)));
       return;
     }
     final seconds = await showDurationKeypad(context);

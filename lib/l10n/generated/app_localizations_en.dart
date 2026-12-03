@@ -2068,4 +2068,34 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get perEventSoundsLabel => 'Sounds per event';
+
+  @override
+  String get strictModeSetting => 'Strict mode';
+
+  @override
+  String strictModeSettingSubtitle(int seconds) {
+    return 'Pick the phone up for more than $seconds s and the session fails — its time won\'t count';
+  }
+
+  @override
+  String strictGraceTitle(int seconds) {
+    return 'Put it back: $seconds s';
+  }
+
+  @override
+  String get strictGraceBody =>
+      'Flip the phone face down again or this session fails and its focus time is lost.';
+
+  @override
+  String get strictGiveUp => 'Give up';
+
+  @override
+  String get strictFailedTitle => 'Session failed';
+
+  @override
+  String get strictFailedBody =>
+      'The phone stayed in your hand too long. This time doesn\'t count toward your stats or streak.';
+
+  @override
+  String get reasonFailed => 'Failed (strict mode)';
 }

@@ -62,9 +62,8 @@ class _HistoryScreenState extends State<HistoryScreen> {
     if (!confirmed) return;
     await SessionRepository.instance.deleteSession(session.id, session.type);
     if (context.mounted) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(l10n.sessionDeleted)));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(l10n.sessionDeleted)));
     }
   }
 
@@ -78,9 +77,8 @@ class _HistoryScreenState extends State<HistoryScreen> {
     if (!confirmed) return;
     await SessionRepository.instance.deleteAllSessions();
     if (context.mounted) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(l10n.allSessionsDeleted)));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(l10n.allSessionsDeleted)));
     }
   }
 
@@ -104,9 +102,8 @@ class _HistoryScreenState extends State<HistoryScreen> {
     final result = await SessionExportService.instance.importSessions();
     if (!context.mounted) return;
     if (result == null) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(l10n.importCancelled)));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(l10n.importCancelled)));
       return;
     }
     ScaffoldMessenger.of(context).showSnackBar(

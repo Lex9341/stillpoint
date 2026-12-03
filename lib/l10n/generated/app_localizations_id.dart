@@ -2052,4 +2052,34 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get perEventSoundsLabel => 'Suara per peristiwa';
+
+  @override
+  String get strictModeSetting => 'Mode ketat';
+
+  @override
+  String strictModeSettingSubtitle(int seconds) {
+    return 'Jika ponsel diangkat lebih dari $seconds dtk, sesi gagal dan waktunya tidak dihitung';
+  }
+
+  @override
+  String strictGraceTitle(int seconds) {
+    return 'Letakkan kembali: $seconds dtk';
+  }
+
+  @override
+  String get strictGraceBody =>
+      'Telungkupkan ponsel lagi, atau sesi ini gagal dan waktu fokusnya hilang.';
+
+  @override
+  String get strictGiveUp => 'Menyerah';
+
+  @override
+  String get strictFailedTitle => 'Sesi gagal';
+
+  @override
+  String get strictFailedBody =>
+      'Ponsel terlalu lama di tanganmu. Waktu ini tidak dihitung dalam statistik maupun runtunan.';
+
+  @override
+  String get reasonFailed => 'Gagal (mode ketat)';
 }

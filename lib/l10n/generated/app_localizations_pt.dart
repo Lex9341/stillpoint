@@ -2070,4 +2070,34 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get perEventSoundsLabel => 'Sons por evento';
+
+  @override
+  String get strictModeSetting => 'Modo rigoroso';
+
+  @override
+  String strictModeSettingSubtitle(int seconds) {
+    return 'Se pegar o celular por mais de $seconds s, a sessão falha e o tempo não conta';
+  }
+
+  @override
+  String strictGraceTitle(int seconds) {
+    return 'Coloque de volta: $seconds s';
+  }
+
+  @override
+  String get strictGraceBody =>
+      'Vire o celular para baixo de novo ou a sessão falha e o tempo de foco é perdido.';
+
+  @override
+  String get strictGiveUp => 'Desistir';
+
+  @override
+  String get strictFailedTitle => 'Sessão falhou';
+
+  @override
+  String get strictFailedBody =>
+      'O celular ficou tempo demais na sua mão. Esse tempo não conta nas estatísticas nem na sequência.';
+
+  @override
+  String get reasonFailed => 'Falhou (modo rigoroso)';
 }
