@@ -9,7 +9,8 @@ import 'package:flip_focus/data/services/toolkit_feedback_service.dart';
 import 'package:flip_focus/features/timers/screens/timers_screen.dart';
 import 'package:flip_focus/features/timers/widgets/completion_watcher.dart';
 import 'package:flip_focus/l10n/generated/app_localizations.dart';
-import 'package:flutter/material.dart';
+import 'package:flip_focus/core/l10n/l10n.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -36,7 +37,7 @@ void main() {
   tearDown(() => TimerHub.instance.stopTicker());
 
   Widget app() => MaterialApp(
-    localizationsDelegates: AppLocalizations.localizationsDelegates,
+    localizationsDelegates: appLocalizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
     locale: const Locale('en'),
     home: const Scaffold(body: CompletionWatcher(child: TimersScreen())),

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A quick duration choice. Long press is the optional secondary action
 /// (remove / edit), so it is announced to screen readers as well.

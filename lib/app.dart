@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:flip_focus/core/l10n/l10n.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'core/routing/app_shell.dart';
 import 'data/repositories/app_preferences_repository.dart';
@@ -29,7 +30,7 @@ class FlipFocusApp extends StatelessWidget {
           themeMode: ThemeController.instance.themeMode,
           locale: language == 'system' ? null : Locale(language),
           supportedLocales: AppLocalizations.supportedLocales,
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          localizationsDelegates: appLocalizationsDelegates,
           home: const AppShell(),
         );
       },

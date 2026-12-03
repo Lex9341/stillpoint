@@ -10,7 +10,8 @@ import 'package:flip_focus/features/session/session_launcher.dart';
 import 'package:flip_focus/features/timers/screens/run_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flip_focus/l10n/generated/app_localizations.dart';
-import 'package:flutter/material.dart';
+import 'package:flip_focus/core/l10n/l10n.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 double _contrast(Color a, Color b) {
@@ -40,7 +41,7 @@ final _themes = <String, ThemeData>{
 Widget _host(Widget child, {ThemeData? theme, MediaQueryData? media}) =>
     MaterialApp(
       theme: theme ?? AppTheme.signalDark,
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      localizationsDelegates: appLocalizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       home: Builder(
         builder: (context) => MediaQuery(
@@ -216,7 +217,7 @@ void main() {
           MaterialApp(
             theme: AppTheme.signalDark,
             locale: const Locale('en'),
-            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            localizationsDelegates: appLocalizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             builder: (context, child) => MediaQuery(
               data: MediaQuery.of(

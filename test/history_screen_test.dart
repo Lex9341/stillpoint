@@ -4,7 +4,7 @@ import 'package:flip_focus/app.dart';
 import 'package:flip_focus/data/local/session_local_storage.dart';
 import 'package:flip_focus/data/models/timer_session.dart';
 import 'package:flip_focus/data/repositories/app_preferences_repository.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
