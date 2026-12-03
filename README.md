@@ -1,121 +1,98 @@
 # Stillpoint
 
-Stillpoint is a local-first Flutter focus timer for private beta testing. It helps testers run simple timers, use focus/break cycles, save completed or partial sessions, and review local statistics without an account or backend.
+Stillpoint (formerly Flip Focus) is a Flutter focus timer built around one
+habit: put the phone face down and leave it there. It works fully offline;
+an account is optional.
 
-## Current Status
+Android id: `com.akiro.stillpoint` · version 1.4.0 · not yet on Google Play.
 
-Stillpoint is being prepared as a v0.1 local beta build. It is not a public store release yet.
+## What it does
 
-## What Works Now
+- **Flip to focus.** A session starts when the phone lies face down and
+  pauses when it is picked up. On Android a foreground service reads the
+  accelerometer, so this works with the screen off (no need to keep the
+  screen lit). Detection uses the share of gravity on the screen axis, so a
+  slanted desk still counts as face down; readings while the phone moves are
+  ignored.
+- **Strict mode** (Settings). A pickup starts a 10-second countdown, shown
+  in the app and as a notification. If the phone isn't face down again in
+  time, the session fails: its time doesn't count toward stats or streaks.
+- **Timers:** countdown, Pomodoro, intervals, stopwatch with laps, several
+  timers at once, a program editor and a library of saved programs.
+- **Stats:** today, 7 days, month, all time, best day, streaks, 30-day chart,
+  labels, achievements, a shareable week card, history with delete and
+  JSON export/import.
+- **VIP** (one-time Google Play purchase): year heatmap and a monthly CSV
+  report, focus sounds (rain, waves, fireplace, brown and pink noise) that
+  play only during focus, streak freeze (one missed day per week is
+  forgiven), premium themes, extra sounds, unlimited labels.
+- 11 languages: en, ru, de, es, fr, pt, tr, id, hi, uz, zh.
+- Home-screen widget, daily reminder, daily goal.
 
-- Normal timer with preset durations.
-- Custom timer from 1 to 1440 minutes.
-- Start, pause, resume, and stop-and-save behavior.
-- Partial session saving when a timer is stopped early.
-- Focus/break cycles with useful focus time separated from break time.
-- Local session history.
-- Statistics for today, last 7 days, month, all time, best day, average active day, session count, and partial sessions.
-- Theme persistence.
-- Language persistence for English, Russian, and system default.
-- Sound, vibration, and keep-screen-awake preferences using local device APIs where supported.
-- In-app privacy page.
+Optional accounts and sync need the separate `platform-server` backend and
+are hidden in builds that don't set `API_BASE_URL` (see
+`lib/data/network/api_client.dart`).
 
-## What Does Not Work Yet
+## Develop
 
-- No account system.
-- No Google, Apple, Facebook, or Telegram sign-in.
-- No backend.
-- No cloud sync.
-- No payments.
-- No subscriptions.
-- No real VIP features.
-- No public store-ready legal/release package yet.
-
-## Run
+Requires the **stable** Flutter channel (3.50+, Dart 3.14+).
 
 ```sh
 flutter pub get
+flutter analyze
+flutter test
 flutter run
 ```
 
-## Test
-
-```sh
-flutter analyze
-flutter test
-```
-
-Manual testing should also cover:
-
-- Phone-sized layout.
-- Tablet/desktop layout.
-- Timer background and resume behavior.
-- Sound, vibration, and keep-screen-awake on real devices.
-- English and Russian language switching.
-- Partial session saving after stopping a timer early.
-
-## Build
-
-Linux:
-
-```sh
-flutter build linux
-```
-
-Linux sound playback uses GStreamer through `audioplayers`. On Arch Linux,
-install the common plugin packages before testing sounds:
+Linux sound playback uses GStreamer through `audioplayers`. On Arch Linux:
 
 ```sh
 sudo pacman -S --needed gstreamer gst-plugins-base gst-plugins-good gst-plugins-bad gst-plugins-ugly gst-libav
 ```
 
-Android APK:
+## Release build
 
 ```sh
-flutter build apk
+tool/build_release.sh
 ```
 
-Never commit signing keys or `key.properties`. Local signing files such as `android/key.properties`, `*.jks`, and `*.keystore` must stay private.
+It runs analyze and tests, then builds:
 
-## Local Data
+- `build/app/outputs/bundle/release/app-release.aab`, which you upload to
+  Google Play. Play delivers only the phone's own CPU code (about 25 MB for
+  arm64), not the 66 MB universal APK.
+- per-CPU APKs for testers (`app-arm64-v8a-release.apk` fits almost every
+  modern phone).
 
-Stillpoint stores data locally with `SharedPreferences`.
+Dart code is obfuscated. Keep `build/symbols/` for each released version to
+read crash stack traces (`flutter symbolize`).
 
-Stored data includes:
+Never commit signing keys: `android/key.properties`, `*.jks` and
+`*.keystore` must stay private.
 
-- Timer session history.
-- Focus session history.
-- Theme choice.
-- Language choice.
-- Sound preference.
-- Vibration preference.
-- Keep-screen-awake preference.
+## Known limitations
 
-The app does not send this data to a server in the current beta.
+- Focus sounds are OGG Vorbis (seamless loops on Android, Linux). iOS can't
+  play OGG; convert them before an iOS release.
+- On iOS flip mode still needs the screen on (no background sensor service).
+- The VIP purchase is checked with Google Play on the device. Server-side
+  verification exists in the sync code but needs the backend deployed.
+- Translations other than English and Russian have not been reviewed by
+  native speakers.
+- Some phone makers (Xiaomi, Huawei, some Samsung modes) stop background
+  services aggressively; if flip mode stops with the screen off, exempt the
+  app from battery optimization.
 
-## Privacy Summary
+## Docs
 
-Stillpoint is local-only in the current version. There is no account, backend, cloud sync, payment flow, analytics, or crash reporting currently implemented. Sound, vibration, and wakelock use local device APIs. See [PRIVACY.md](PRIVACY.md) for the beta privacy policy.
+- [CHANGELOG.md](CHANGELOG.md)
+- [PRIVACY.md](PRIVACY.md)
+- [ROADMAP.md](ROADMAP.md), [BACKLOG.md](BACKLOG.md)
+- [MANUAL_QA.md](MANUAL_QA.md), [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md)
+- Old audit reports from the Flip Focus beta: `docs/archive/`
 
-## Known Limitations
+## Reporting bugs
 
-- In-progress timers are not restored after process death.
-- Stats use a rolling "Last 7 days" value, not a calendar week.
-- Full session history management, delete/export, charts, categories, and streaks are not implemented.
-- Platform support for sound, vibration, and wakelock can vary.
-- Linux sound requires GStreamer plugins to be installed by the user.
-- This project directory may contain local signing files on a developer machine; they must not be shared or committed.
-
-## Roadmap
-
-Future work is documented in [ROADMAP.md](ROADMAP.md) and [BACKLOG.md](BACKLOG.md). Planned work includes local history management, export/import, better statistics, timer recovery, accessibility improvements, optional local personalization, and later research for accounts, cloud sync, payments, VIP, analytics, and crash reporting.
-
-Account, cloud, payment, VIP, analytics, and crash reporting work must remain unavailable until real implementations, privacy/legal updates, and tests exist.
-
-## Tester Notes
-
-Use [MANUAL_QA.md](MANUAL_QA.md) and [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md) before sharing a private build.
-
-## How To Report Bugs
-
-Report bugs with the platform, device model, app version, selected language, theme, exact timer/focus settings, steps to reproduce, expected result, actual result, and whether sound, vibration, or keep-screen-awake were enabled. Never attach signing files, `android/key.properties`, `.jks`, or `.keystore` files to bug reports.
+Include the device model, Android version, app version, language, the timer
+settings, whether flip/strict mode were on, steps, expected and actual
+result. Never attach signing files.

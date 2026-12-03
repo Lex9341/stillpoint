@@ -274,7 +274,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get privacyLocalDeviceApis =>
-      'Som, vibração, manter a tela ligada, notificações, o widget da tela inicial e o sensor de movimento (para o modo virar) usam APIs locais do dispositivo. Os dados de movimento só são lidos enquanto a tela de uma sessão está aberta, são processados no dispositivo e nunca são salvos nem enviados.';
+      'Som, vibração, manter a tela ligada, notificações, o widget da tela inicial e o sensor de movimento (para o modo virar) usam APIs locais do dispositivo. Os dados de movimento só são lidos durante uma sessão no modo virar (no Android também com a tela desligada, por um serviço em segundo plano que sempre mostra uma notificação), são processados no dispositivo e nunca são salvos nem enviados.';
 
   @override
   String get privacyFutureFeatures =>

@@ -82,7 +82,7 @@
   "privacyAccountDeletion": "Hesabını ve sunucudaki tüm verilerini istediğin zaman Hesap -> Hesabı sil bölümünden kalıcı olarak silebilirsin.",
   "privacyVipPurchase": "Stillpoint, Google Play üzerinden isteğe bağlı tek bir satın alma (ömür boyu VIP) sunar. Ödemeyi doğrudan Google Play işler; Stillpoint kart bilgilerini asla görmez. VIP açılmadan önce satın alma Google Play sunucularıyla doğrulanır. Abonelik yoktur.",
   "privacyNoAnalytics": "Uygulamada analiz veya çökme raporlama yoktur.",
-  "privacyLocalDeviceApis": "Ses, titreşim, ekranı açık tutma, bildirimler, ana ekran widget'ı ve hareket sensörü (çevirme modu için) yerel cihaz API'lerini kullanır. Hareket verileri yalnızca bir oturum ekranı açıkken okunur, cihazda işlenir ve asla saklanmaz ya da gönderilmez.",
+  "privacyLocalDeviceApis": "Ses, titreşim, ekranı açık tutma, bildirimler, ana ekran widget'ı ve hareket sensörü (çevirme modu için) yerel cihaz API'lerini kullanır. Hareket verileri yalnızca çevirme modundaki bir oturum sırasında okunur (Android'de ekran kapalıyken de, her zaman bildirim gösteren bir arka plan hizmetiyle), cihazda işlenir ve asla saklanmaz ya da gönderilmez.",
   "privacyFutureFeatures": "Bir gün analiz veya çökme raporlama eklenirse, bu politika önce güncellenir.",
   "privacyNoSale": "Uygulama kişisel verileri satmaz.",
   "privacyFutureUpdate": "Bu cihazdaki yerel verileri uygulama verilerini temizleyerek veya uygulamayı kaldırarak silebilirsin; bu, sunucudaki hesabını silmekten ayrıdır.",

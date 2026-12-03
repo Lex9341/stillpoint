@@ -275,7 +275,7 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get privacyLocalDeviceApis =>
-      'Ovoz, tebranish, ekranni yoniq saqlash, bildirishnomalar, bosh ekran vidjeti va harakat sensori (flip rejimi uchun) qurilmaning mahalliy API’laridan foydalanadi. Harakat ma’lumotlari faqat sessiya ekrani ochiq bo‘lganda o‘qiladi, qurilmada qayta ishlanadi va hech qachon saqlanmaydi yoki yuborilmaydi.';
+      'Ovoz, tebranish, ekranni yoniq saqlash, bildirishnomalar, bosh ekran vidjeti va harakat sensori (flip rejimi uchun) qurilmaning mahalliy API’laridan foydalanadi. Harakat ma’lumotlari faqat flip rejimidagi sessiya davomida o‘qiladi (Android’da ekran o‘chiq bo‘lganda ham, doim bildirishnoma ko‘rsatadigan fon xizmati orqali), qurilmada qayta ishlanadi va hech qachon saqlanmaydi yoki yuborilmaydi.';
 
   @override
   String get privacyFutureFeatures =>

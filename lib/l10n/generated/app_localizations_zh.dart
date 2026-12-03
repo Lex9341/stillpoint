@@ -265,7 +265,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get privacyLocalDeviceApis =>
-      '声音、振动、屏幕常亮、通知、桌面小部件和运动传感器（用于翻转模式）使用设备本地 API。运动数据只在会话界面打开时读取，在设备上处理，绝不会被保存或发送。';
+      '声音、振动、屏幕常亮、通知、桌面小部件和运动传感器（用于翻转模式）使用设备本地 API。运动数据只在翻转模式的专注期间读取（在 Android 上熄屏时也会读取，由始终显示通知的后台服务完成），在设备上处理，绝不会被保存或发送。';
 
   @override
   String get privacyFutureFeatures => '如果将来加入数据分析或崩溃报告，会先更新本政策。';

@@ -8,16 +8,16 @@ This backlog captures future work planned after v0.1. Items are grouped by prior
 - [ ] Add session details screen.
 - [x] Add delete single session.
 - [x] Add delete all local sessions with confirmation.
-- [ ] Add export local sessions to file.
-- [ ] Add import local sessions from file.
+- [x] Add export local sessions to file.
+- [x] Add import local sessions from file.
 - [x] Add tests for delete.
-- [ ] Add tests for export/import.
+- [x] Add tests for export/import.
 - [ ] Update privacy docs for delete/export/import behavior.
 
 ## Statistics
 
-- [ ] Add chart component for daily focus time.
-- [ ] Add chart component for last 7 days.
+- [x] Add chart component for daily focus time.
+- [x] Add chart component for last 7 days.
 - [ ] Add calendar week option or clearly keep rolling-week wording everywhere.
 - [ ] Add month detail view.
 - [x] Add streak calculation.
@@ -95,4 +95,18 @@ This backlog captures future work planned after v0.1. Items are grouped by prior
 - [ ] iOS: home-screen widget (WidgetKit extension) and flip mode testing on device.
 - [ ] Optional onboarding screen explaining flip mode on first launch.
 - [ ] Consider a flip-mode achievement ("10 sessions with zero pick-ups").
+
+## Done in 1.4.0
+
+- [x] Strict mode with failed sessions.
+- [x] Flip mode with the screen off (Android foreground service).
+- [x] VIP: year heatmap, monthly report, focus sounds, streak freeze.
+
+## Open after 1.4.0
+
+- [ ] Server-side VIP verification once the backend is deployed.
+- [ ] Study groups / leaderboards (needs the backend).
+- [ ] iOS: AAC focus sounds and a background flip solution.
+- [ ] Native-speaker review of de, es, fr, pt, tr, id, hi, uz, zh.
+- [ ] Merge the flip-mode notification with the session progress notification (two show during a flip session on Android).
 

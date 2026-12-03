@@ -59,7 +59,8 @@ No analytics or crash reporting is currently implemented in the app.
 
 Sound, vibration, and keep-screen-awake behavior use local device APIs where supported by the platform. These settings do not require an account or server.
 
-- **Motion sensor (flip mode).** While a session screen is open with flip mode on, the app reads the accelerometer to detect whether the phone lies face down. Readings are processed on the device only and are never stored or sent anywhere. Flip mode can be turned off in Settings.
+- **Motion sensor (flip mode).** During a flip-mode session the app reads the accelerometer to detect whether the phone lies face down. On Android this also works with the screen off: a foreground service (always shown as a "Focus in progress" notification) reads the sensor and keeps the processor awake until the session ends. Readings are processed on the device only and are never stored or sent anywhere. Flip mode can be turned off in Settings.
+- **Focus sounds (VIP).** Played from files inside the app; nothing is streamed.
 - **Notifications.** Session countdown/break/finish notifications and the optional daily reminder are scheduled locally on the device by the operating system. No push service or server is involved.
 - **Alarms & reminders (Android).** If you allow it, the app uses Android's exact-alarm permission only so session alerts fire on time.
 - **Home-screen widget (Android).** The widget shows today's focus progress, goal and streak from data already stored on the device.

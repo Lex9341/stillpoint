@@ -99,7 +99,7 @@
   "privacyAccountDeletion": "You can permanently delete your account and all of its server-side data at any time from Account -> Delete account.",
   "privacyVipPurchase": "Stillpoint offers one optional one-time purchase (VIP lifetime unlock) through Google Play. Google Play handles your payment directly - Stillpoint never sees your card details. The purchase is verified with Google Play's servers before VIP is unlocked. No subscriptions are offered.",
   "privacyNoAnalytics": "The app does not include analytics or crash reporting.",
-  "privacyLocalDeviceApis": "Sound, vibration, keep-screen-awake, notifications, the home-screen widget and the motion sensor (for flip mode) use local device APIs. Motion data is read only while a session screen is open, is processed on the device and is never stored or sent.",
+  "privacyLocalDeviceApis": "Sound, vibration, keep-screen-awake, notifications, the home-screen widget and the motion sensor (for flip mode) use local device APIs. Motion data is read only during a flip-mode session - on Android also with the screen off, through a background service that always shows a notification - is processed on the device and is never stored or sent.",
   "privacyFutureFeatures": "If analytics or crash reporting are ever added, this policy will be updated first.",
   "privacyNoSale": "The app does not sell personal data.",
   "privacyFutureUpdate": "You can delete local data on this device by clearing app data or uninstalling the app; this is separate from deleting your account on the server.",

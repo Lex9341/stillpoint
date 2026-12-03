@@ -275,7 +275,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get privacyLocalDeviceApis =>
-      'Ton, Vibration, Bildschirm-anlassen, Benachrichtigungen, das Startbildschirm-Widget und der Bewegungssensor (für den Umdrehen-Modus) nutzen lokale Geräteschnittstellen. Bewegungsdaten werden nur gelesen, solange ein Sitzungsbildschirm offen ist, auf dem Gerät verarbeitet und nie gespeichert oder gesendet.';
+      'Ton, Vibration, Bildschirm-anlassen, Benachrichtigungen, das Startbildschirm-Widget und der Bewegungssensor (für den Umdrehen-Modus) nutzen lokale Geräteschnittstellen. Bewegungsdaten werden nur während einer Sitzung im Umdrehen-Modus gelesen (unter Android auch bei ausgeschaltetem Bildschirm, über einen Hintergrunddienst, der immer eine Benachrichtigung zeigt), auf dem Gerät verarbeitet und nie gespeichert oder gesendet.';
 
   @override
   String get privacyFutureFeatures =>

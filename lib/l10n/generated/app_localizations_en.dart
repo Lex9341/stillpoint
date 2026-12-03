@@ -275,7 +275,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyLocalDeviceApis =>
-      'Sound, vibration, keep-screen-awake, notifications, the home-screen widget and the motion sensor (for flip mode) use local device APIs. Motion data is read only while a session screen is open, is processed on the device and is never stored or sent.';
+      'Sound, vibration, keep-screen-awake, notifications, the home-screen widget and the motion sensor (for flip mode) use local device APIs. Motion data is read only during a flip-mode session - on Android also with the screen off, through a background service that always shows a notification - is processed on the device and is never stored or sent.';
 
   @override
   String get privacyFutureFeatures =>

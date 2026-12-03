@@ -273,7 +273,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get privacyLocalDeviceApis =>
-      'Ses, titreşim, ekranı açık tutma, bildirimler, ana ekran widget\'ı ve hareket sensörü (çevirme modu için) yerel cihaz API\'lerini kullanır. Hareket verileri yalnızca bir oturum ekranı açıkken okunur, cihazda işlenir ve asla saklanmaz ya da gönderilmez.';
+      'Ses, titreşim, ekranı açık tutma, bildirimler, ana ekran widget\'ı ve hareket sensörü (çevirme modu için) yerel cihaz API\'lerini kullanır. Hareket verileri yalnızca çevirme modundaki bir oturum sırasında okunur (Android\'de ekran kapalıyken de, her zaman bildirim gösteren bir arka plan hizmetiyle), cihazda işlenir ve asla saklanmaz ya da gönderilmez.';
 
   @override
   String get privacyFutureFeatures =>

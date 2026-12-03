@@ -273,7 +273,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get privacyLocalDeviceApis =>
-      'Suara, getar, layar tetap menyala, notifikasi, widget layar utama, dan sensor gerak (untuk mode balik) menggunakan API lokal perangkat. Data gerak hanya dibaca selama layar sesi terbuka, diproses di perangkat, dan tidak pernah disimpan atau dikirim.';
+      'Suara, getar, layar tetap menyala, notifikasi, widget layar utama, dan sensor gerak (untuk mode balik) menggunakan API lokal perangkat. Data gerak hanya dibaca selama sesi mode balik (di Android juga saat layar mati, melalui layanan latar belakang yang selalu menampilkan notifikasi), diproses di perangkat, dan tidak pernah disimpan atau dikirim.';
 
   @override
   String get privacyFutureFeatures =>

@@ -82,7 +82,7 @@
   "privacyAccountDeletion": "Du kannst dein Konto und alle zugehörigen Serverdaten jederzeit unter Konto -> Konto löschen dauerhaft löschen.",
   "privacyVipPurchase": "Stillpoint bietet einen einzigen optionalen Einmalkauf (VIP auf Lebenszeit) über Google Play an. Google Play wickelt die Zahlung direkt ab – Stillpoint sieht deine Kartendaten nie. Der Kauf wird vor der Freischaltung von VIP mit den Servern von Google Play geprüft. Es gibt keine Abos.",
   "privacyNoAnalytics": "Die App enthält keine Analysen und keine Absturzberichte.",
-  "privacyLocalDeviceApis": "Ton, Vibration, Bildschirm-anlassen, Benachrichtigungen, das Startbildschirm-Widget und der Bewegungssensor (für den Umdrehen-Modus) nutzen lokale Geräteschnittstellen. Bewegungsdaten werden nur gelesen, solange ein Sitzungsbildschirm offen ist, auf dem Gerät verarbeitet und nie gespeichert oder gesendet.",
+  "privacyLocalDeviceApis": "Ton, Vibration, Bildschirm-anlassen, Benachrichtigungen, das Startbildschirm-Widget und der Bewegungssensor (für den Umdrehen-Modus) nutzen lokale Geräteschnittstellen. Bewegungsdaten werden nur während einer Sitzung im Umdrehen-Modus gelesen (unter Android auch bei ausgeschaltetem Bildschirm, über einen Hintergrunddienst, der immer eine Benachrichtigung zeigt), auf dem Gerät verarbeitet und nie gespeichert oder gesendet.",
   "privacyFutureFeatures": "Falls jemals Analysen oder Absturzberichte hinzukommen, wird diese Erklärung vorher aktualisiert.",
   "privacyNoSale": "Die App verkauft keine personenbezogenen Daten.",
   "privacyFutureUpdate": "Du kannst die lokalen Daten auf diesem Gerät löschen, indem du die App-Daten löschst oder die App deinstallierst; das ist unabhängig vom Löschen deines Kontos auf dem Server.",

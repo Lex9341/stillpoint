@@ -82,7 +82,7 @@
   "privacyAccountDeletion": "Hisobingizni va serverdagi barcha ma’lumotlarini istalgan vaqtda Hisob → Hisobni o‘chirish orqali butunlay o‘chirishingiz mumkin.",
   "privacyVipPurchase": "Stillpoint Google Play orqali bitta ixtiyoriy bir martalik xaridni (VIP umrbod) taklif qiladi. To‘lovni bevosita Google Play amalga oshiradi — Stillpoint karta ma’lumotlaringizni hech qachon ko‘rmaydi. VIP ochilishidan oldin xarid Google Play serverlarida tekshiriladi. Obunalar taklif qilinmaydi.",
   "privacyNoAnalytics": "Ilovada analitika yoki nosozlik hisobotlari yo‘q.",
-  "privacyLocalDeviceApis": "Ovoz, tebranish, ekranni yoniq saqlash, bildirishnomalar, bosh ekran vidjeti va harakat sensori (flip rejimi uchun) qurilmaning mahalliy API’laridan foydalanadi. Harakat ma’lumotlari faqat sessiya ekrani ochiq bo‘lganda o‘qiladi, qurilmada qayta ishlanadi va hech qachon saqlanmaydi yoki yuborilmaydi.",
+  "privacyLocalDeviceApis": "Ovoz, tebranish, ekranni yoniq saqlash, bildirishnomalar, bosh ekran vidjeti va harakat sensori (flip rejimi uchun) qurilmaning mahalliy API’laridan foydalanadi. Harakat ma’lumotlari faqat flip rejimidagi sessiya davomida o‘qiladi (Android’da ekran o‘chiq bo‘lganda ham, doim bildirishnoma ko‘rsatadigan fon xizmati orqali), qurilmada qayta ishlanadi va hech qachon saqlanmaydi yoki yuborilmaydi.",
   "privacyFutureFeatures": "Agar analitika yoki nosozlik hisobotlari qo‘shilsa, avval ushbu siyosat yangilanadi.",
   "privacyNoSale": "Ilova shaxsiy ma’lumotlarni sotmaydi.",
   "privacyFutureUpdate": "Ushbu qurilmadagi mahalliy ma’lumotlarni ilova ma’lumotlarini tozalash yoki ilovani o‘chirish orqali o‘chirishingiz mumkin; bu serverdagi hisobni o‘chirishdan alohida.",

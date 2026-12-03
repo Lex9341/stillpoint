@@ -275,7 +275,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get privacyLocalDeviceApis =>
-      'Le son, la vibration, l\'écran allumé, les notifications, le widget d\'écran d\'accueil et le capteur de mouvement (pour le mode retournement) utilisent des API locales de l\'appareil. Les données de mouvement ne sont lues que lorsqu\'un écran de session est ouvert, sont traitées sur l\'appareil et ne sont jamais enregistrées ni envoyées.';
+      'Le son, la vibration, l\'écran allumé, les notifications, le widget d\'écran d\'accueil et le capteur de mouvement (pour le mode retournement) utilisent des API locales de l\'appareil. Les données de mouvement ne sont lues que pendant une séance en mode retournement (sur Android aussi écran éteint, via un service en arrière-plan qui affiche toujours une notification), sont traitées sur l\'appareil et ne sont jamais enregistrées ni envoyées.';
 
   @override
   String get privacyFutureFeatures =>

@@ -1,6 +1,15 @@
 # Changelog
 
-## Unreleased
+## v1.4.0
+
+- **Renamed to Stillpoint** (`com.akiro.stillpoint`): "Flip Focus" was too close to an existing "Focus Flip" app. Timer files exported by Flip Focus still import.
+- **Flip mode works with the screen off** on Android: a foreground service reads the motion sensor, so the screen no longer has to stay lit and the battery lasts longer. Face-down detection now handles slanted surfaces and ignores readings while the phone moves.
+- **Strict mode** (Settings): a pickup gives 10 seconds to put the phone back (also as a notification); otherwise the session fails and its time doesn't count toward stats or streaks.
+- **VIP now includes** a year heatmap and a monthly CSV report, focus sounds (rain, waves, fireplace, brown and pink noise) that play only during focus, and streak freeze (one missed day a week is forgiven).
+- Built on stable Flutter 3.50 / Dart 3.14 instead of a dev SDK; release builds are an obfuscated AAB plus per-CPU APKs (`tool/build_release.sh`), about 25 MB per phone instead of 66 MB.
+- README, privacy policy and in-app privacy text updated for the background sensor service.
+
+## Earlier (unreleased in 1.3.x)
 
 - **Four tabs instead of five.** The Focus tab duplicated the Pomodoro mode in Timers; it is gone, and Pomodoro now does everything it did: session labels, flip to focus, the full-screen timer, and counting toward the daily goal and stats. Pomodoro moved next to Timer in the mode switcher so it is never cut off on narrow phones.
 - **Finished screen shows the result**: "Session complete", the time spent, the label/project, and the daily goal progress, instead of a bare 00:00.

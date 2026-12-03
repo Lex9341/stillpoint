@@ -82,7 +82,7 @@
   "privacyAccountDeletion": "Você pode excluir permanentemente sua conta e todos os dados dela no servidor a qualquer momento em Conta -> Excluir conta.",
   "privacyVipPurchase": "O Stillpoint oferece uma única compra opcional (VIP vitalício) pelo Google Play. O Google Play processa o pagamento diretamente: o Stillpoint nunca vê os dados do seu cartão. A compra é verificada nos servidores do Google Play antes de liberar o VIP. Não há assinaturas.",
   "privacyNoAnalytics": "O app não inclui análises nem relatórios de falhas.",
-  "privacyLocalDeviceApis": "Som, vibração, manter a tela ligada, notificações, o widget da tela inicial e o sensor de movimento (para o modo virar) usam APIs locais do dispositivo. Os dados de movimento só são lidos enquanto a tela de uma sessão está aberta, são processados no dispositivo e nunca são salvos nem enviados.",
+  "privacyLocalDeviceApis": "Som, vibração, manter a tela ligada, notificações, o widget da tela inicial e o sensor de movimento (para o modo virar) usam APIs locais do dispositivo. Os dados de movimento só são lidos durante uma sessão no modo virar (no Android também com a tela desligada, por um serviço em segundo plano que sempre mostra uma notificação), são processados no dispositivo e nunca são salvos nem enviados.",
   "privacyFutureFeatures": "Se análises ou relatórios de falhas forem adicionados algum dia, esta política será atualizada antes.",
   "privacyNoSale": "O app não vende dados pessoais.",
   "privacyFutureUpdate": "Você pode apagar os dados locais deste dispositivo limpando os dados do app ou desinstalando-o; isso é separado de excluir sua conta no servidor.",

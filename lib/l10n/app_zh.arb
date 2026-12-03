@@ -82,7 +82,7 @@
   "privacyAccountDeletion": "你可以随时在 账户 -> 删除账户 中永久删除账户及其在服务器上的全部数据。",
   "privacyVipPurchase": "Stillpoint 通过 Google Play 提供一项可选的一次性购买（终身 VIP）。付款由 Google Play 直接处理，Stillpoint 永远看不到你的卡片信息。解锁 VIP 前会通过 Google Play 服务器验证购买。不提供订阅。",
   "privacyNoAnalytics": "应用不包含数据分析或崩溃报告。",
-  "privacyLocalDeviceApis": "声音、振动、屏幕常亮、通知、桌面小部件和运动传感器（用于翻转模式）使用设备本地 API。运动数据只在会话界面打开时读取，在设备上处理，绝不会被保存或发送。",
+  "privacyLocalDeviceApis": "声音、振动、屏幕常亮、通知、桌面小部件和运动传感器（用于翻转模式）使用设备本地 API。运动数据只在翻转模式的专注期间读取（在 Android 上熄屏时也会读取，由始终显示通知的后台服务完成），在设备上处理，绝不会被保存或发送。",
   "privacyFutureFeatures": "如果将来加入数据分析或崩溃报告，会先更新本政策。",
   "privacyNoSale": "应用不出售个人数据。",
   "privacyFutureUpdate": "你可以通过清除应用数据或卸载应用来删除本设备上的本地数据；这与删除服务器上的账户是分开的。",

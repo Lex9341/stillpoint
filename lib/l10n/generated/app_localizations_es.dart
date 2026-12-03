@@ -274,7 +274,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get privacyLocalDeviceApis =>
-      'El sonido, la vibración, mantener la pantalla encendida, las notificaciones, el widget de la pantalla de inicio y el sensor de movimiento (para el modo volteo) usan APIs locales del dispositivo. Los datos de movimiento solo se leen mientras está abierta la pantalla de una sesión, se procesan en el dispositivo y nunca se guardan ni se envían.';
+      'El sonido, la vibración, mantener la pantalla encendida, las notificaciones, el widget de la pantalla de inicio y el sensor de movimiento (para el modo volteo) usan APIs locales del dispositivo. Los datos de movimiento solo se leen durante una sesión en modo volteo (en Android también con la pantalla apagada, mediante un servicio en segundo plano que siempre muestra una notificación), se procesan en el dispositivo y nunca se guardan ni se envían.';
 
   @override
   String get privacyFutureFeatures =>

@@ -82,7 +82,7 @@
   "privacyAccountDeletion": "Kamu dapat menghapus akun dan semua datanya di server secara permanen kapan saja melalui Akun -> Hapus akun.",
   "privacyVipPurchase": "Stillpoint menawarkan satu pembelian opsional sekali bayar (VIP seumur hidup) melalui Google Play. Google Play memproses pembayaran secara langsung; Stillpoint tidak pernah melihat data kartumu. Pembelian diverifikasi dengan server Google Play sebelum VIP dibuka. Tidak ada langganan.",
   "privacyNoAnalytics": "Aplikasi ini tidak menyertakan analitik atau pelaporan error.",
-  "privacyLocalDeviceApis": "Suara, getar, layar tetap menyala, notifikasi, widget layar utama, dan sensor gerak (untuk mode balik) menggunakan API lokal perangkat. Data gerak hanya dibaca selama layar sesi terbuka, diproses di perangkat, dan tidak pernah disimpan atau dikirim.",
+  "privacyLocalDeviceApis": "Suara, getar, layar tetap menyala, notifikasi, widget layar utama, dan sensor gerak (untuk mode balik) menggunakan API lokal perangkat. Data gerak hanya dibaca selama sesi mode balik (di Android juga saat layar mati, melalui layanan latar belakang yang selalu menampilkan notifikasi), diproses di perangkat, dan tidak pernah disimpan atau dikirim.",
   "privacyFutureFeatures": "Jika suatu saat analitik atau pelaporan error ditambahkan, kebijakan ini akan diperbarui lebih dulu.",
   "privacyNoSale": "Aplikasi ini tidak menjual data pribadi.",
   "privacyFutureUpdate": "Kamu dapat menghapus data lokal di perangkat ini dengan menghapus data aplikasi atau mencopot aplikasi; ini terpisah dari menghapus akunmu di server.",
