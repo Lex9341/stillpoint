@@ -536,28 +536,25 @@ void main() {
       expect(stats.currentStreakDays, 0);
     });
 
-    test(
-      'bestStreakDays keeps a past longer run even if the current run is shorter',
-      () async {
-        final repository = SessionRepository();
-        final now = DateTime.now();
-        final today = DateTime(now.year, now.month, now.day, 12);
+    test('bestStreakDays keeps a past longer run even if the current run is shorter', () async {
+      final repository = SessionRepository();
+      final now = DateTime.now();
+      final today = DateTime(now.year, now.month, now.day, 12);
 
-        // Current run: today only (streak of 1).
-        await seedTimer(repository, id: 'day-0', endedAt: today);
-        // A past 5-day run, well before today, separated by a gap.
-        for (var i = 10; i <= 14; i++) {
-          await seedTimer(
-            repository,
-            id: 'past-day-$i',
-            endedAt: today.subtract(Duration(days: i)),
-          );
-        }
+      // Current run: today only (streak of 1).
+      await seedTimer(repository, id: 'day-0', endedAt: today);
+      // A past 5-day run, well before today, separated by a gap.
+      for (var i = 10; i <= 14; i++) {
+        await seedTimer(
+          repository,
+          id: 'past-day-$i',
+          endedAt: today.subtract(Duration(days: i)),
+        );
+      }
 
-        final stats = await repository.getStatistics();
-        expect(stats.currentStreakDays, 1);
-        expect(stats.bestStreakDays, 5);
-      },
-    );
+      final stats = await repository.getStatistics();
+      expect(stats.currentStreakDays, 1);
+      expect(stats.bestStreakDays, 5);
+    });
   });
 }

@@ -264,4 +264,16 @@ void main() {
     expect(session['isFinished'], isFalse);
     AppPreferencesRepository.instance.strictModeEnabled = false;
   });
+
+  sessionTest('with a background sensor the screen may turn off', (
+    tester,
+  ) async {
+    FlipDetector.instance.debugWorksInBackground = true;
+    addTearDown(() => FlipDetector.instance.debugWorksInBackground = null);
+    await pumpSession(tester);
+    expect(wakelock, isNot(contains(true)));
+    await flip(tester, down: true);
+    await elapse(tester, const Duration(seconds: 2));
+    expect(findClock('09:58'), findsOneWidget);
+  });
 }

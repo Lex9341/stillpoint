@@ -20,8 +20,10 @@ import '../../data/services/screen_awake_service.dart';
 ///   counts an interruption on the run; putting it back down resumes - but
 ///   only a pause the pickup caused, never one the user made;
 /// * the screen is black while face down;
-/// * the screen is kept on while this layer is shown, because Android stops
-///   delivering accelerometer readings once the screen turns off.
+/// * in strict mode a pickup starts a countdown (also shown as a
+///   notification); not back face down in time fails the session;
+/// * on Android a native service reads the sensor, so the screen may turn
+///   off; elsewhere the screen is kept on while this layer is shown.
 ///
 /// Leaving before the session ever started discards it, like before.
 class FlipSessionLayer extends StatefulWidget {
@@ -52,6 +54,7 @@ class _FlipSessionLayerState extends State<FlipSessionLayer> {
   int? _graceLeft;
   Timer? _graceTimer;
   bool _failed = false;
+  bool _sensorDone = false;
 
   ActiveRun? get _run => _hub.byId(widget.runId);
   bool get _strict => AppPreferencesRepository.instance.strictModeEnabled;
@@ -61,13 +64,46 @@ class _FlipSessionLayerState extends State<FlipSessionLayer> {
     super.initState();
     _active = FlipSessionLayer.appliesTo(_run);
     if (_active) {
-      _flips = FlipDetector.instance.faceDownChanges().listen(_onFlip);
-      unawaited(ScreenAwakeService.instance.hold(this, force: true));
+      _hub.addListener(_onHub);
+      // didChangeDependencies subscribes: the notification text needs l10n.
+      // Without a background sensor (iOS) readings stop with the screen,
+      // so it has to stay on.
+      if (!FlipDetector.instance.worksInBackground) {
+        unawaited(ScreenAwakeService.instance.hold(this, force: true));
+      }
     }
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_active && _flips == null && !_sensorDone) {
+      final l10n = context.l10n;
+      _flips = FlipDetector.instance
+          .faceDownChanges(
+            title: l10n.notifFocusRunningTitle,
+            body: l10n.notifRunningBody,
+          )
+          .listen(_onFlip);
+    }
+  }
+
+  /// Nothing left to watch once the run ends: stop the sensor (and the
+  /// Android service with its ongoing notification) right away. A hub
+  /// listener, not build(): with the screen off no frames are built.
+  void _onHub() {
+    final run = _run;
+    if (_flips == null || (run != null && run.status != RunStatus.finished)) {
+      return;
+    }
+    unawaited(_flips!.cancel());
+    _flips = null;
+    _sensorDone = true;
+  }
+
+  @override
   void dispose() {
+    _hub.removeListener(_onHub);
     _graceTimer?.cancel();
     unawaited(_flips?.cancel());
     unawaited(ScreenAwakeService.instance.release(this));
@@ -86,19 +122,44 @@ class _FlipSessionLayerState extends State<FlipSessionLayer> {
   }
 
   void _stopGrace() {
+    if (_graceTimer != null) unawaited(FlipDetector.instance.showAlert(null));
     _graceTimer?.cancel();
     _graceTimer = null;
     _graceLeft = null;
   }
 
+  /// The countdown also goes to a notification: with the screen off the
+  /// phone shows the lock screen, not this page.
+  void _announceGrace() {
+    final l10n = context.l10n;
+    unawaited(
+      FlipDetector.instance.showAlert(
+        l10n.strictGraceTitle(_graceLeft ?? 0),
+        l10n.strictGraceBody,
+      ),
+    );
+  }
+
+  void _announceFailed() {
+    final l10n = context.l10n;
+    unawaited(
+      FlipDetector.instance.showAlert(
+        l10n.strictFailedTitle,
+        l10n.strictFailedBody,
+      ),
+    );
+  }
+
   void _startGrace(String runId) {
     _stopGrace();
     _graceLeft = AppPreferencesRepository.strictGraceSeconds;
+    _announceGrace();
     _graceTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
       if (!mounted) return timer.cancel();
       final left = (_graceLeft ?? 0) - 1;
       if (left > 0) {
         setState(() => _graceLeft = left);
+        _announceGrace();
         return;
       }
       setState(() {
@@ -106,6 +167,7 @@ class _FlipSessionLayerState extends State<FlipSessionLayer> {
         _pausedByPickup = false;
         _failed = true;
       });
+      _announceFailed();
       unawaited(_hub.fail(runId));
     });
   }
@@ -159,6 +221,7 @@ class _FlipSessionLayerState extends State<FlipSessionLayer> {
         }
         final waiting = run?.status == RunStatus.ready;
         final finished = run == null || run.status == RunStatus.finished;
+
         Widget? overlay;
         if (_failed) {
           overlay = _Prompt(

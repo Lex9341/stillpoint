@@ -12,6 +12,12 @@
     <!-- Restore a pending reminder/session alert after the phone reboots. -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
     <uses-permission android:name="android.permission.VIBRATE"/>
+    <!-- Flip mode with the screen off: FlipService reads the accelerometer
+         in a foreground service and keeps the CPU awake while a session
+         runs. Without these the sensor stops when the screen turns off. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"/>
+    <uses-permission android:name="android.permission.WAKE_LOCK"/>
     <application
         android:label="Stillpoint"
         android:name="${applicationName}"
@@ -38,6 +44,14 @@
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
+        <service
+            android:name=".FlipService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Focus timer flip mode: detects whether the phone lies face down with the screen off, to pause the user's focus session when the phone is picked up." />
+        </service>
         <receiver
             android:name=".FocusWidgetProvider"
             android:exported="true"

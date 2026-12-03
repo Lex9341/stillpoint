@@ -41,4 +41,18 @@ void main() {
     }
     expect(machine.isFaceDown, isTrue);
   });
+
+  test('a slanted desk still reads as face down', () {
+    final machine = FlipStateMachine();
+    // About 40° off flat: raw z is only -7.5, but most of gravity.
+    machine.add(-7.5, at(0), g: 9.8);
+    expect(machine.add(-7.5, at(400), g: 9.8), isTrue);
+  });
+
+  test('readings while the phone is moving are ignored', () {
+    final machine = FlipStateMachine();
+    machine.add(-15, at(0), g: 20);
+    expect(machine.add(-15, at(600), g: 20), isNull);
+    expect(machine.isFaceDown, isFalse);
+  });
 }
