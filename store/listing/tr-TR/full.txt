@@ -4,6 +4,7 @@ Telefonu ekranı aşağı bakacak şekilde bırak ve işe koyul. Stillpoint basi
 • Başlatmak için telefonu çevir; eline alınca oturum duraklar
 • Ekran kapalıyken de çalışır, pil tasarrufu sağlar
 • Her eline alış sayılır: gerçekte ne kadar odaklandığını görürsün
+• Çevirme ve katı mod herkese ücretsiz, Pro gerekmez
 
 KATI MOD
 • Telefonu mu aldın? Geri bırakmak için 10 saniyen var

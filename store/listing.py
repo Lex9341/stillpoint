@@ -28,7 +28,7 @@ L["en"] = dict(
         "Strict mode: pick it up and the session fails",
         "A daily goal and a streak to protect",
         "See where your time really goes",
-        "Your whole year at a glance",
+        "VIP: one purchase, no subscription",
         "Pomodoro, intervals, stopwatch",
         "Rain or waves while you focus",
     ],
@@ -42,6 +42,7 @@ FLIP TO FOCUS
 • Turn the phone over to start; pick it up and the session pauses
 • Works with the screen off, so the phone can sleep and save battery
 • Every pick-up is counted, so you see how focused you really were
+• Flip mode and strict mode are free for everyone, no Pro needed
 
 STRICT MODE
 • Picked the phone up? You have 10 seconds to put it back
@@ -90,7 +91,7 @@ L["ru"] = dict(
         "Строгий режим: подняли телефон — сессия провалена",
         "Цель на день и серия, которую жалко терять",
         "Видно, куда на самом деле уходит время",
-        "Весь год одним взглядом",
+        "VIP: один раз и навсегда, без подписки",
         "Помодоро, интервалы, секундомер",
         "Дождь или волны, пока вы работаете",
     ],
@@ -104,6 +105,7 @@ L["ru"] = dict(
 • Переверните телефон, чтобы начать; подняли — сессия на паузе
 • Работает при выключенном экране: телефон спит и бережёт батарею
 • Каждое поднятие считается — видно, насколько вы были сосредоточены
+• Переворот и строгий режим бесплатны для всех, без Pro
 
 СТРОГИЙ РЕЖИМ
 • Подняли телефон? У вас 10 секунд, чтобы положить его обратно
@@ -152,7 +154,7 @@ L["de"] = dict(
         "Strenger Modus: aufheben heißt scheitern",
         "Ein Tagesziel und eine Serie, die du halten willst",
         "Sieh, wohin deine Zeit wirklich geht",
-        "Dein ganzes Jahr auf einen Blick",
+        "VIP: einmal kaufen, kein Abo",
         "Pomodoro, Intervalle, Stoppuhr",
         "Regen oder Wellen beim Arbeiten",
     ],
@@ -166,6 +168,7 @@ UMDREHEN UND FOKUSSIEREN
 • Handy umdrehen zum Starten; aufheben pausiert die Sitzung
 • Funktioniert bei ausgeschaltetem Bildschirm und spart Akku
 • Jedes Aufheben wird gezählt – du siehst, wie konzentriert du warst
+• Umdrehen und strenger Modus sind für alle kostenlos, ohne Pro
 
 STRENGER MODUS
 • Handy aufgehoben? Du hast 10 Sekunden, um es zurückzulegen
@@ -212,7 +215,7 @@ L["es"] = dict(
         "Modo estricto: si lo levantas, la sesión falla",
         "Una meta diaria y una racha que proteger",
         "Mira a dónde se va tu tiempo",
-        "Todo tu año de un vistazo",
+        "VIP: un solo pago, sin suscripción",
         "Pomodoro, intervalos, cronómetro",
         "Lluvia u olas mientras te enfocas",
     ],
@@ -226,6 +229,7 @@ VOLTEA Y ENFÓCATE
 • Voltea el teléfono para empezar; si lo levantas, la sesión se pausa
 • Funciona con la pantalla apagada y ahorra batería
 • Cada vez que lo levantas se cuenta: ves cuánto te concentraste de verdad
+• El giro y el modo estricto son gratis para todos, sin Pro
 
 MODO ESTRICTO
 • ¿Levantaste el teléfono? Tienes 10 segundos para dejarlo
@@ -272,7 +276,7 @@ L["fr"] = dict(
         "Mode strict : le reprendre fait échouer la séance",
         "Un objectif quotidien et une série à préserver",
         "Voyez où passe vraiment votre temps",
-        "Toute votre année d'un coup d'œil",
+        "VIP : un seul achat, sans abonnement",
         "Pomodoro, intervalles, chronomètre",
         "Pluie ou vagues pendant que vous travaillez",
     ],
@@ -286,6 +290,7 @@ RETOURNEZ ET CONCENTREZ-VOUS
 • Retournez le téléphone pour démarrer ; le reprendre met la séance en pause
 • Fonctionne écran éteint et économise la batterie
 • Chaque prise en main est comptée : vous voyez votre vraie concentration
+• Le retournement et le mode strict sont gratuits pour tous, sans Pro
 
 MODE STRICT
 • Téléphone repris ? Vous avez 10 secondes pour le reposer
@@ -332,7 +337,7 @@ L["pt"] = dict(
         "Modo rigoroso: pegou o celular, a sessão falha",
         "Uma meta diária e uma sequência para manter",
         "Veja para onde seu tempo vai",
-        "Seu ano inteiro num relance",
+        "VIP: compra única, sem assinatura",
         "Pomodoro, intervalos, cronômetro",
         "Chuva ou ondas enquanto você foca",
     ],
@@ -346,6 +351,7 @@ VIRE E FOQUE
 • Vire o celular para começar; ao pegar, a sessão pausa
 • Funciona com a tela desligada e economiza bateria
 • Cada vez que você pega o celular é contada: veja seu foco real
+• A virada e o modo estrito são grátis para todos, sem Pro
 
 MODO RIGOROSO
 • Pegou o celular? Você tem 10 segundos para devolvê-lo
@@ -392,7 +398,7 @@ L["tr"] = dict(
         "Katı mod: elini sürersen oturum başarısız",
         "Günlük hedef ve korumaya değer bir seri",
         "Zamanının nereye gittiğini gör",
-        "Bütün yılın tek bakışta",
+        "VIP: tek seferlik, abonelik yok",
         "Pomodoro, aralıklar, kronometre",
         "Odaklanırken yağmur ya da dalgalar",
     ],
@@ -406,6 +412,7 @@ L["tr"] = dict(
 • Başlatmak için telefonu çevir; eline alınca oturum duraklar
 • Ekran kapalıyken de çalışır, pil tasarrufu sağlar
 • Her eline alış sayılır: gerçekte ne kadar odaklandığını görürsün
+• Çevirme ve katı mod herkese ücretsiz, Pro gerekmez
 
 KATI MOD
 • Telefonu mu aldın? Geri bırakmak için 10 saniyen var
@@ -452,7 +459,7 @@ L["id"] = dict(
         "Mode ketat: diangkat terlalu lama, sesi gagal",
         "Target harian dan runtunan yang layak dijaga",
         "Lihat ke mana waktumu sebenarnya pergi",
-        "Setahun penuh dalam sekali lihat",
+        "VIP: sekali beli, tanpa langganan",
         "Pomodoro, interval, stopwatch",
         "Suara hujan atau ombak saat fokus",
     ],
@@ -466,6 +473,7 @@ BALIK DAN FOKUS
 • Balik ponsel untuk mulai; angkat dan sesi berhenti sejenak
 • Bekerja saat layar mati sehingga hemat baterai
 • Setiap kali ponsel diangkat dihitung: lihat seberapa fokus kamu sebenarnya
+• Mode balik dan mode ketat gratis untuk semua, tanpa Pro
 
 MODE KETAT
 • Ponsel terangkat? Kamu punya 10 detik untuk meletakkannya lagi
@@ -512,7 +520,7 @@ L["hi"] = dict(
         "सख़्त मोड: फ़ोन उठाया तो सत्र विफल",
         "रोज़ का लक्ष्य और बचाने लायक स्ट्रीक",
         "देखें आपका समय असल में कहाँ जाता है",
-        "पूरा साल एक नज़र में",
+        "VIP: एक बार ख़रीदें, कोई सदस्यता नहीं",
         "पोमोडोरो, इंटरवल, स्टॉपवॉच",
         "फ़ोकस के दौरान बारिश या लहरों की आवाज़",
     ],
@@ -526,6 +534,7 @@ L["hi"] = dict(
 • शुरू करने के लिए फ़ोन पलटें; उठाने पर सत्र रुक जाता है
 • स्क्रीन बंद होने पर भी काम करता है, बैटरी बचती है
 • हर बार फ़ोन उठाना गिना जाता है: देखें आप कितने केंद्रित थे
+• फ़ोन पलटना और सख़्त मोड सबके लिए मुफ़्त, Pro की ज़रूरत नहीं
 
 सख़्त मोड
 • फ़ोन उठा लिया? वापस रखने के लिए 10 सेकंड हैं
@@ -572,7 +581,7 @@ L["zh"] = dict(
         "严格模式：拿起手机，专注即失败",
         "每日目标和值得守护的连续天数",
         "看清时间都去了哪里",
-        "一眼看完全年",
+        "VIP：一次购买，无需订阅",
         "番茄钟、间隔计时、秒表",
         "专注时听雨声或海浪",
     ],
@@ -586,6 +595,7 @@ L["zh"] = dict(
 • 翻转手机开始计时，拿起即暂停
 • 熄屏也能工作，更省电
 • 每次拿起都会被记录，看清你真正的专注程度
+• 翻转和严格模式对所有人免费，无需 Pro
 
 严格模式
 • 拿起了手机？你有 10 秒把它放回去

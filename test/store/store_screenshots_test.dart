@@ -195,6 +195,8 @@ void main() {
       await pumpApp(tester, locale, RunScreen(runId: run.id));
       flips.add(true);
       await tester.pump();
+      // Held face down through the start countdown.
+      await tester.pump(const Duration(seconds: 3));
       time.advance(const Duration(minutes: 12));
       await tester.pump(const Duration(seconds: 1));
       flips.add(false);

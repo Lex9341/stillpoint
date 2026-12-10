@@ -4,6 +4,7 @@ VOLTEA Y ENFÓCATE
 • Voltea el teléfono para empezar; si lo levantas, la sesión se pausa
 • Funciona con la pantalla apagada y ahorra batería
 • Cada vez que lo levantas se cuenta: ves cuánto te concentraste de verdad
+• El giro y el modo estricto son gratis para todos, sin Pro
 
 MODO ESTRICTO
 • ¿Levantaste el teléfono? Tienes 10 segundos para dejarlo

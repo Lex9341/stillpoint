@@ -4,6 +4,7 @@ FLIP TO FOCUS
 • Turn the phone over to start; pick it up and the session pauses
 • Works with the screen off, so the phone can sleep and save battery
 • Every pick-up is counted, so you see how focused you really were
+• Flip mode and strict mode are free for everyone, no Pro needed
 
 STRICT MODE
 • Picked the phone up? You have 10 seconds to put it back

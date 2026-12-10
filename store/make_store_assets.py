@@ -25,8 +25,9 @@ CJK = os.path.expanduser("~/.local/share/fonts/NotoSansCJK/NotoSansCJK-Regular.t
 BG_TOP, BG_BOTTOM = (12, 13, 10), (26, 30, 16)
 LIME = (204, 255, 51)
 WHITE = (244, 246, 236)
-# Store order: hero, strict, home, stats, heatmap, timers, settings.
-ORDER = [1, 2, 3, 4, 5, 6, 7]
+# Store order (design report 2026-12-10): flip, strict, all timer modes,
+# stats, VIP without a subscription (year heatmap), daily goal, sounds.
+ORDER = [1, 2, 6, 4, 5, 3, 7]
 
 
 def font(loc, size, medium=False):
