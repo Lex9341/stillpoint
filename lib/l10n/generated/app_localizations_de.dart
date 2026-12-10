@@ -2164,4 +2164,84 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get vipBenefitFreeze =>
       'Serienschutz: ein verpasster Tag pro Woche wird verziehen';
+
+  @override
+  String flipStartingIn(int seconds) {
+    return 'Start in $seconds…';
+  }
+
+  @override
+  String pickupsCount(int count) {
+    return 'Aufgenommen: $count';
+  }
+
+  @override
+  String pickupsSummary(num count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.compact(
+      locale: localeName,
+    );
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Handy $countString-mal aufgenommen',
+      one: 'Handy einmal aufgenommen',
+      zero: 'Handy nie aufgenommen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get strictModeBadge => 'Strenger Modus';
+
+  @override
+  String get restartSession => 'Neu starten';
+
+  @override
+  String get flipIntroTitle1 => 'Leg das Handy mit dem Display nach unten';
+
+  @override
+  String get flipIntroBody1 =>
+      'Der Timer läuft nur, solange der Bildschirm zum Tisch zeigt. Probier es jetzt aus.';
+
+  @override
+  String get flipIntroSensorWaiting => 'Warte aufs Umdrehen…';
+
+  @override
+  String get flipIntroSensorOk =>
+      'Sensor funktioniert – das Handy liegt mit dem Display nach unten';
+
+  @override
+  String get flipIntroNoSensor =>
+      'Der Sensor antwortet nicht (eine Klapphülle kann ihn verdecken). Du kannst Sitzungen trotzdem von Hand starten.';
+
+  @override
+  String get flipIntroTitle2 => 'Hochnehmen – Fokus pausiert';
+
+  @override
+  String get flipIntroBody2 =>
+      'Jedes Hochnehmen pausiert den Timer und wird gezählt. Leg das Handy wieder hin, dann läuft er weiter.';
+
+  @override
+  String get flipIntroTitle3 => 'Was zählt';
+
+  @override
+  String get flipIntroBody3 =>
+      'Nur die Zeit mit dem Display nach unten zählt für Statistik und Serie. Pausen brauchen kein Umdrehen. Im strengen Modus hast du 10 Sekunden, um das Handy zurückzulegen, sonst scheitert die Sitzung.';
+
+  @override
+  String get flipIntroDone => 'Verstanden';
+
+  @override
+  String get flipIntroSkip => 'Überspringen';
+
+  @override
+  String get flipIntroSetting => 'So funktioniert das Umdrehen';
+
+  @override
+  String get flipIntroSettingSubtitle => 'Kurze Tour mit Sensortest';
+
+  @override
+  String get breakNoFlip => 'Mach Pause – du darfst das Handy nehmen';
 }

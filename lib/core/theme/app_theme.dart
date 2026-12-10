@@ -204,8 +204,38 @@ abstract final class AppTheme {
     );
     // Components take their type from the text theme: one type scale.
     final text = _textTheme(scheme);
-    final baseTokens = AppTokens.fromScheme(scheme)
-        .copyWith(breakTint: _breakTint(scheme, surface, background));
+    final breakTint = _breakTint(scheme, surface, background);
+    final baseTokens = AppTokens.fromScheme(scheme).copyWith(
+      breakTint: breakTint,
+      longBreakTint: _longBreakTint(scheme, breakTint, surface, background),
+      pausedTint: ensureContrast(
+        ensureContrast(
+          brightness == Brightness.dark
+              ? const Color(0xFFF2B544)
+              : const Color(0xFF8A5A00),
+          surface,
+          4.5,
+        ),
+        background,
+        4.5,
+      ),
+      failedTint: ensureContrast(
+        ensureContrast(scheme.error, surface, 4.5),
+        background,
+        4.5,
+      ),
+      doneTint: ensureContrast(
+        ensureContrast(
+          brightness == Brightness.dark
+              ? const Color(0xFF6BCB77)
+              : const Color(0xFF2E7D32),
+          surface,
+          4.5,
+        ),
+        background,
+        4.5,
+      ),
+    );
 
     return ThemeData(
       useMaterial3: true,
@@ -351,6 +381,34 @@ abstract final class AppTheme {
       light ? const Color(0xFF8A5A00) : const Color(0xFFFFCA78),
     ].firstWhere(distinct, orElse: () => s.tertiary);
     return ensureContrast(ensureContrast(candidate, surface, 3), background, 3);
+  }
+
+  /// The long break: the short break's hue turned 30° and a little deeper,
+  /// so "long rest" is its own phase but still reads as rest. Kept away
+  /// from the focus hue and at 3:1 like every progress fill.
+  static Color _longBreakTint(
+    ColorScheme s,
+    Color breakTint,
+    Color surface,
+    Color background,
+  ) {
+    final hsl = HSLColor.fromColor(breakTint);
+    final focusHue = HSLColor.fromColor(s.primary).hue;
+    double away(double hue) {
+      final d = (hue - focusHue).abs() % 360;
+      return d > 180 ? 360 - d : d;
+    }
+
+    final a = (hsl.hue + 30) % 360;
+    final b = (hsl.hue + 330) % 360;
+    final hue = away(a) >= away(b) ? a : b;
+    final dark = s.brightness == Brightness.dark;
+    final c = hsl
+        .withHue(hue)
+        .withSaturation((hsl.saturation * 0.9).clamp(0.0, 1.0))
+        .withLightness((hsl.lightness + (dark ? -0.08 : 0.06)).clamp(0.0, 1.0))
+        .toColor();
+    return ensureContrast(ensureContrast(c, surface, 3), background, 3);
   }
 
   /// Five sizes (12 / 14 / 16 / 20 / 28) and two weights (400 / 600).

@@ -106,6 +106,47 @@ class FlipDetector {
         .handleError((Object _) {});
   }
 
+  /// Foreground-only readings for the flip tour's sensor test: no
+  /// background service and no notification.
+  Stream<bool> previewChanges() {
+    final injected = debugStream;
+    if (injected != null) return injected;
+    final machine = FlipStateMachine();
+    return accelerometerEventStream(samplingPeriod: SensorInterval.uiInterval)
+        .map(
+          (e) => machine.add(
+            e.z,
+            DateTime.now(),
+            g: math.sqrt(e.x * e.x + e.y * e.y + e.z * e.z),
+          ),
+        )
+        .where((change) => change != null)
+        .cast<bool>()
+        .handleError((Object _) {});
+  }
+
+  /// Whether the accelerometer answers at all within [wait]. A phone in a
+  /// folio case or without the sensor gets an honest message and a manual
+  /// start instead of a flip prompt that never reacts.
+  Future<bool> sensorAnswers({
+    Duration wait = const Duration(seconds: 2),
+  }) async {
+    if (debugStream != null) return debugSensorAnswers ?? true;
+    if (!isSupported) return false;
+    try {
+      await accelerometerEventStream(samplingPeriod: SensorInterval.uiInterval)
+          .first
+          .timeout(wait);
+      return true;
+    } on Object {
+      return false;
+    }
+  }
+
+  /// Tests: what [sensorAnswers] reports with an injected stream.
+  @visibleForTesting
+  bool? debugSensorAnswers;
+
   Stream<bool> _nativeChanges(String title, String body) {
     late StreamController<bool> controller;
     StreamSubscription<dynamic>? events;

@@ -2087,4 +2087,79 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get vipBenefitFreeze => '连续天数保护：每周可原谅一天未专注';
+
+  @override
+  String flipStartingIn(int seconds) {
+    return '$seconds 秒后开始…';
+  }
+
+  @override
+  String pickupsCount(int count) {
+    return '拿起次数：$count';
+  }
+
+  @override
+  String pickupsSummary(num count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.compact(
+      locale: localeName,
+    );
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '拿起手机 $countString 次',
+      zero: '全程没有拿起手机',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get strictModeBadge => '严格模式';
+
+  @override
+  String get restartSession => '重新开始';
+
+  @override
+  String get flipIntroTitle1 => '把手机屏幕朝下放';
+
+  @override
+  String get flipIntroBody1 => '只有屏幕朝向桌面时计时器才会走。现在试试。';
+
+  @override
+  String get flipIntroSensorWaiting => '等待翻转…';
+
+  @override
+  String get flipIntroSensorOk => '传感器正常：手机已屏幕朝下';
+
+  @override
+  String get flipIntroNoSensor => '传感器没有响应（翻盖保护套可能挡住了它）。你仍可以手动开始专注。';
+
+  @override
+  String get flipIntroTitle2 => '拿起就暂停';
+
+  @override
+  String get flipIntroBody2 => '每次拿起都会暂停计时并被记录。放回去计时就会继续。';
+
+  @override
+  String get flipIntroTitle3 => '什么会被计入';
+
+  @override
+  String get flipIntroBody3 =>
+      '只有屏幕朝下的时间计入统计和连续天数。休息时无需翻转。严格模式下你有 10 秒把手机放回，否则本次专注失败。';
+
+  @override
+  String get flipIntroDone => '知道了';
+
+  @override
+  String get flipIntroSkip => '跳过';
+
+  @override
+  String get flipIntroSetting => '翻转如何工作';
+
+  @override
+  String get flipIntroSettingSubtitle => '带传感器测试的简短介绍';
+
+  @override
+  String get breakNoFlip => '休息一下，可以用手机';
 }

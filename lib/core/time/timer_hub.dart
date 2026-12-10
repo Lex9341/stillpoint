@@ -464,7 +464,9 @@ class TimerHub extends ChangeNotifier {
   }
 
   /// Starts the same program again as a new run.
-  ProgramRun? repeat(String id) {
+  /// With [autoStart] false the new run waits (a flip session waits for the
+  /// phone to go face down).
+  ProgramRun? repeat(String id, {bool autoStart = true}) {
     final run = byId(id);
     if (run is! ProgramRun) return null;
     unawaited(dismiss(id));
@@ -476,6 +478,7 @@ class TimerHub extends ChangeNotifier {
       color: run.color,
       source: run.source,
       tag: run.tag,
+      autoStart: autoStart,
     );
   }
 

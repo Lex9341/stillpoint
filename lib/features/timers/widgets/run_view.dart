@@ -18,6 +18,7 @@ import '../../../data/repositories/session_repository.dart';
 import '../../../data/repositories/toolkit_settings_repository.dart';
 import '../../../data/services/screen_awake_service.dart';
 import '../../../data/services/toolkit_feedback_service.dart';
+import '../../session/flip_session_layer.dart';
 import '../timer_labels.dart';
 import 'timer_ring.dart';
 
@@ -84,7 +85,11 @@ class _Look {
       final palette = runPalette(scheme);
       color = r.color > 0 && !isBreak
           ? palette[r.color % palette.length]
-          : (isBreak ? tokens.breakTint : stageColor(kind, scheme));
+          : switch (kind) {
+              StageKind.longRest => tokens.longBreakTint,
+              StageKind.rest => tokens.breakTint,
+              _ => stageColor(kind, scheme),
+            };
       stageIndex = pos.index;
       stageKind = kind;
     } else {
@@ -388,9 +393,14 @@ class _Dial extends StatelessWidget {
     final thin =
         settings.ringStyle == RingStyle.thin ||
         settings.ringStyle == RingStyle.minimal;
+    final tokens = context.tokens;
     final statusColor = switch (status) {
       RunStatus.running => look.color,
-      RunStatus.finished => theme.colorScheme.tertiary,
+      RunStatus.finished =>
+        r.endReason == RunEndReason.failed
+            ? tokens.failedTint
+            : tokens.doneTint,
+      RunStatus.paused => tokens.pausedTint,
       _ => theme.colorScheme.onSurfaceVariant,
     };
     final endsText = endsAt == null
@@ -473,7 +483,16 @@ class _Dial extends StatelessWidget {
               const SizedBox(width: Space.xs),
               Flexible(
                 child: Text(
-                  [runStatusLabel(status, l10n), ?endsText].join('  ·  '),
+                  [
+                    // A flip session's break: say the phone is free.
+                    if (look.isBreak &&
+                        status == RunStatus.running &&
+                        FlipSessionLayer.appliesTo(r))
+                      l10n.breakNoFlip
+                    else
+                      runStatusLabel(status, l10n),
+                    ?endsText,
+                  ].join('  ·  '),
                   maxLines: 2,
                   style: theme.textTheme.labelLarge?.copyWith(
                     color: statusColor,
@@ -894,7 +913,7 @@ class _FinishedSummaryState extends State<_FinishedSummary> {
             children: [
               Icon(
                 Icons.check_circle_rounded,
-                color: theme.colorScheme.primary,
+                color: context.tokens.doneTint,
                 size: 22,
               ),
               const SizedBox(width: Space.sm),
@@ -920,6 +939,30 @@ class _FinishedSummaryState extends State<_FinishedSummary> {
               [run.tag, run.project, run.task].whereType<String>().join(' · '),
               textAlign: TextAlign.center,
               style: theme.textTheme.bodyMedium,
+            ),
+          ],
+          // The pickup count is a mirror of attention, not a penalty.
+          if (FlipSessionLayer.appliesTo(run) ||
+              (run.isSession && run.interruptions > 0)) ...[
+            const SizedBox(height: Space.xs),
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(
+                  Icons.pan_tool_alt_outlined,
+                  size: 16,
+                  color: run.interruptions == 0
+                      ? context.tokens.doneTint
+                      : theme.colorScheme.onSurfaceVariant,
+                ),
+                const SizedBox(width: Space.xs),
+                Flexible(
+                  child: Text(
+                    l10n.pickupsSummary(run.interruptions),
+                    style: theme.textTheme.bodySmall,
+                  ),
+                ),
+              ],
             ),
           ],
           if (countsTowardGoal)

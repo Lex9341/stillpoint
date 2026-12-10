@@ -19,6 +19,7 @@ import '../../../data/services/flip_detector.dart';
 import '../../../data/services/notification_service.dart';
 import '../../../data/services/reminder_service.dart';
 import '../../home/widgets/daily_goal_card.dart';
+import '../../session/flip_intro_screen.dart';
 import '../../themes/controllers/theme_controller.dart';
 import '../../themes/screens/themes_screen.dart';
 import '../../timers/screens/toolkit_settings_screen.dart';
@@ -367,6 +368,14 @@ class _SettingsScreenState extends State<SettingsScreen>
                       ),
                       value: preferences.strictModeEnabled,
                       onChanged: preferences.setStrictModeEnabled,
+                    ),
+                  if (FlipDetector.instance.isSupported &&
+                      preferences.flipModeEnabled)
+                    SettingsTile(
+                      icon: Icons.help_outline_rounded,
+                      title: l10n.flipIntroSetting,
+                      subtitle: l10n.flipIntroSettingSubtitle,
+                      onTap: () => FlipIntroScreen.show(context),
                     ),
                   SettingsTile(
                     icon: Icons.flag_outlined,

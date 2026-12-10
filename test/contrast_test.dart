@@ -72,6 +72,18 @@ void main() {
       a.check('progress fill vs background', s.primary, bg, 3);
       a.check('break fill vs track', t.breakTint, track, 3);
       a.check('break fill vs background', t.breakTint, bg, 3);
+      a.check('long break fill vs track', t.longBreakTint, track, 3);
+      a.check('long break fill vs background', t.longBreakTint, bg, 3);
+
+      // Phase colors are also used for status text.
+      for (final (phase, c) in [
+        ('paused', t.pausedTint),
+        ('failed', t.failedTint),
+        ('done', t.doneTint),
+      ]) {
+        a.check('$phase text on background', c, bg, 4.5);
+        a.check('$phase text on card', c, surface, 4.5);
+      }
 
       // Switches, both states.
       final sw = theme.switchTheme;
@@ -133,6 +145,23 @@ void main() {
       );
     });
   }
+
+  test('phase colors keep their meaning in every theme', () {
+    for (final MapEntry(key: name, value: theme) in themes.entries) {
+      final t = theme.extension<AppTokens>()!;
+      // Amber, coral-red, green: the hue says the phase before the text.
+      final paused = hueOf(t.pausedTint);
+      final done = hueOf(t.doneTint);
+      expect(paused, inInclusiveRange(25, 55), reason: '$name paused');
+      expect(done, inInclusiveRange(90, 150), reason: '$name done');
+      expect(
+        hueDistance(theme.colorScheme.primary, t.longBreakTint) >= 45 ||
+            contrastRatio(theme.colorScheme.primary, t.longBreakTint) >= 1.8,
+        isTrue,
+        reason: '$name: long break looks like focus',
+      );
+    }
+  });
 
   test('brand lime is only a fill in the light theme', () {
     final s = AppTheme.signalLight.colorScheme;

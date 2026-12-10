@@ -46,6 +46,10 @@ class AppTokens extends ThemeExtension<AppTokens> {
     required this.onFlipCard,
     required this.flipHinge,
     required this.breakTint,
+    required this.longBreakTint,
+    required this.pausedTint,
+    required this.failedTint,
+    required this.doneTint,
     required this.scrim,
     required this.runPalette,
     required this.timerDigits,
@@ -66,6 +70,18 @@ class AppTokens extends ThemeExtension<AppTokens> {
           ? Colors.black.withValues(alpha: 0.55)
           : scheme.surface.withValues(alpha: 0.7),
       breakTint: scheme.tertiary,
+      longBreakTint: scheme.tertiary,
+      pausedTint: ensureContrast(
+        dark ? const Color(0xFFF2B544) : const Color(0xFF8A5A00),
+        scheme.surface,
+        4.5,
+      ),
+      failedTint: ensureContrast(scheme.error, scheme.surface, 4.5),
+      doneTint: ensureContrast(
+        dark ? const Color(0xFF6BCB77) : const Color(0xFF2E7D32),
+        scheme.surface,
+        4.5,
+      ),
       scrim: Colors.black.withValues(alpha: 0.4),
       runPalette: kRunColors,
       timerDigits: const TextStyle(
@@ -84,6 +100,17 @@ class AppTokens extends ThemeExtension<AppTokens> {
   /// Breaks (rest stages) are tinted with this so focus and rest never look
   /// the same.
   final Color breakTint;
+
+  /// The long break: deeper than [breakTint], so a long rest reads as a
+  /// different phase in every mode, notification and widget.
+  final Color longBreakTint;
+
+  /// Phase colors shared by every mode (see docs/design: "Цвет по фазам"):
+  /// paused because the phone was picked up (a warning without alarm),
+  /// a failed strict session, and a finished one. Always paired with text.
+  final Color pausedTint;
+  final Color failedTint;
+  final Color doneTint;
   final Color scrim;
 
   /// Run colors the user picks to tell timers apart (index 0 is the theme
@@ -113,6 +140,10 @@ class AppTokens extends ThemeExtension<AppTokens> {
     Color? onFlipCard,
     Color? flipHinge,
     Color? breakTint,
+    Color? longBreakTint,
+    Color? pausedTint,
+    Color? failedTint,
+    Color? doneTint,
     Color? scrim,
     List<Color>? runPalette,
     TextStyle? timerDigits,
@@ -121,6 +152,10 @@ class AppTokens extends ThemeExtension<AppTokens> {
     onFlipCard: onFlipCard ?? this.onFlipCard,
     flipHinge: flipHinge ?? this.flipHinge,
     breakTint: breakTint ?? this.breakTint,
+    longBreakTint: longBreakTint ?? this.longBreakTint,
+    pausedTint: pausedTint ?? this.pausedTint,
+    failedTint: failedTint ?? this.failedTint,
+    doneTint: doneTint ?? this.doneTint,
     scrim: scrim ?? this.scrim,
     runPalette: runPalette ?? this.runPalette,
     timerDigits: timerDigits ?? this.timerDigits,
@@ -134,6 +169,10 @@ class AppTokens extends ThemeExtension<AppTokens> {
       onFlipCard: Color.lerp(onFlipCard, other.onFlipCard, t)!,
       flipHinge: Color.lerp(flipHinge, other.flipHinge, t)!,
       breakTint: Color.lerp(breakTint, other.breakTint, t)!,
+      longBreakTint: Color.lerp(longBreakTint, other.longBreakTint, t)!,
+      pausedTint: Color.lerp(pausedTint, other.pausedTint, t)!,
+      failedTint: Color.lerp(failedTint, other.failedTint, t)!,
+      doneTint: Color.lerp(doneTint, other.doneTint, t)!,
       scrim: Color.lerp(scrim, other.scrim, t)!,
       runPalette: t < 0.5 ? runPalette : other.runPalette,
       timerDigits: TextStyle.lerp(timerDigits, other.timerDigits, t)!,

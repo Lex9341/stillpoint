@@ -15,6 +15,7 @@ import '../../data/repositories/toolkit_settings_repository.dart';
 import '../../data/services/flip_detector.dart';
 import '../../data/services/toolkit_feedback_service.dart';
 import '../timers/screens/run_screen.dart';
+import 'flip_intro_screen.dart';
 
 /// Starts sessions from the home and focus tabs, with the one-time setup
 /// around them: notification permission and the exact-alarm explanation
@@ -115,6 +116,10 @@ abstract final class SessionLauncher {
     final flip =
         AppPreferencesRepository.instance.flipModeEnabled &&
         FlipDetector.instance.isSupported;
+    if (flip) {
+      await FlipIntroScreen.maybeShow(context);
+      if (!context.mounted) return;
+    }
     final ProgramRun run;
     try {
       run = TimerHub.instance.startProgram(

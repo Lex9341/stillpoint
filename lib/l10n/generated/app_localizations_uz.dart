@@ -2146,4 +2146,82 @@ class AppLocalizationsUz extends AppLocalizations {
   @override
   String get vipBenefitFreeze =>
       'Ketma-ketlik himoyasi: haftasiga bitta o‘tkazib yuborilgan kun kechiriladi';
+
+  @override
+  String flipStartingIn(int seconds) {
+    return '$seconds soniyadan keyin boshlanadi…';
+  }
+
+  @override
+  String pickupsCount(int count) {
+    return 'Ko‘tarishlar: $count';
+  }
+
+  @override
+  String pickupsSummary(num count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.compact(
+      locale: localeName,
+    );
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Telefon $countString marta ko‘tarildi',
+      zero: 'Telefon bir marta ham ko‘tarilmadi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get strictModeBadge => 'Qat’iy rejim';
+
+  @override
+  String get restartSession => 'Qaytadan boshlash';
+
+  @override
+  String get flipIntroTitle1 => 'Telefonni ekrani pastga qaratib qo‘ying';
+
+  @override
+  String get flipIntroBody1 =>
+      'Taymer faqat ekran stolga qaragan paytda ishlaydi. Hozir sinab ko‘ring.';
+
+  @override
+  String get flipIntroSensorWaiting => 'Ag‘darishingiz kutilmoqda…';
+
+  @override
+  String get flipIntroSensorOk => 'Sensor ishlayapti — telefon ekrani pastda';
+
+  @override
+  String get flipIntroNoSensor =>
+      'Sensor javob bermayapti (kitob g‘ilof uni to‘sib qo‘yishi mumkin). Seanslarni qo‘lda boshlashingiz mumkin.';
+
+  @override
+  String get flipIntroTitle2 => 'Ko‘tarsangiz — fokus to‘xtaydi';
+
+  @override
+  String get flipIntroBody2 =>
+      'Har bir ko‘tarish taymerni to‘xtatadi va hisoblanadi. Telefonni qaytarib qo‘ysangiz, davom etadi.';
+
+  @override
+  String get flipIntroTitle3 => 'Nima hisoblanadi';
+
+  @override
+  String get flipIntroBody3 =>
+      'Statistika va ketma-ketlikka faqat ekrani pastda o‘tgan vaqt yoziladi. Tanaffusda ag‘darish shart emas. Qat’iy rejimda telefonni qaytarishga 10 soniya bor, aks holda seans muvaffaqiyatsiz bo‘ladi.';
+
+  @override
+  String get flipIntroDone => 'Tushunarli';
+
+  @override
+  String get flipIntroSkip => 'O‘tkazib yuborish';
+
+  @override
+  String get flipIntroSetting => 'Ag‘darish qanday ishlaydi';
+
+  @override
+  String get flipIntroSettingSubtitle => 'Sensor sinovi bilan qisqa tanishuv';
+
+  @override
+  String get breakNoFlip => 'Dam oling — telefonni olsangiz bo‘ladi';
 }

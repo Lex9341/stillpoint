@@ -2153,4 +2153,83 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get vipBenefitFreeze =>
       'Streak freeze: one missed day a week is forgiven';
+
+  @override
+  String flipStartingIn(int seconds) {
+    return 'Starting in $seconds…';
+  }
+
+  @override
+  String pickupsCount(int count) {
+    return 'Pickups: $count';
+  }
+
+  @override
+  String pickupsSummary(num count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.compact(
+      locale: localeName,
+    );
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Phone picked up $countString times',
+      one: 'Phone picked up once',
+      zero: 'Phone never picked up',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get strictModeBadge => 'Strict mode';
+
+  @override
+  String get restartSession => 'Start again';
+
+  @override
+  String get flipIntroTitle1 => 'Put the phone face down';
+
+  @override
+  String get flipIntroBody1 =>
+      'The timer runs only while the screen faces the table. Try it now.';
+
+  @override
+  String get flipIntroSensorWaiting => 'Waiting for the flip…';
+
+  @override
+  String get flipIntroSensorOk => 'Sensor works — the phone is face down';
+
+  @override
+  String get flipIntroNoSensor =>
+      'The sensor isn\'t answering (a folio case can block it). You can still start sessions by hand.';
+
+  @override
+  String get flipIntroTitle2 => 'Pick it up — focus pauses';
+
+  @override
+  String get flipIntroBody2 =>
+      'Every pickup pauses the timer and is counted. Put the phone back down and it goes on.';
+
+  @override
+  String get flipIntroTitle3 => 'What counts';
+
+  @override
+  String get flipIntroBody3 =>
+      'Only face-down time goes to your stats and streak. Breaks don\'t need a flip. In strict mode you have 10 seconds to put the phone back, or the session fails.';
+
+  @override
+  String get flipIntroDone => 'Got it';
+
+  @override
+  String get flipIntroSkip => 'Skip';
+
+  @override
+  String get flipIntroSetting => 'How flipping works';
+
+  @override
+  String get flipIntroSettingSubtitle => 'A short tour with a sensor test';
+
+  @override
+  String get breakNoFlip => 'Take a break — you can use the phone';
 }

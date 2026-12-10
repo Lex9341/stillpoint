@@ -2151,4 +2151,82 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get vipBenefitFreeze =>
       'Seri koruması: haftada bir kaçırılan gün affedilir';
+
+  @override
+  String flipStartingIn(int seconds) {
+    return '$seconds sn içinde başlıyor…';
+  }
+
+  @override
+  String pickupsCount(int count) {
+    return 'Kaldırma: $count';
+  }
+
+  @override
+  String pickupsSummary(num count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.compact(
+      locale: localeName,
+    );
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Telefon $countString kez kaldırıldı',
+      zero: 'Telefon hiç kaldırılmadı',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get strictModeBadge => 'Katı mod';
+
+  @override
+  String get restartSession => 'Yeniden başlat';
+
+  @override
+  String get flipIntroTitle1 => 'Telefonu ekranı aşağı gelecek şekilde koyun';
+
+  @override
+  String get flipIntroBody1 =>
+      'Zamanlayıcı yalnızca ekran masaya bakarken çalışır. Şimdi deneyin.';
+
+  @override
+  String get flipIntroSensorWaiting => 'Çevirmeniz bekleniyor…';
+
+  @override
+  String get flipIntroSensorOk => 'Sensör çalışıyor: telefon ekranı aşağıda';
+
+  @override
+  String get flipIntroNoSensor =>
+      'Sensör yanıt vermiyor (kapaklı kılıf engelliyor olabilir). Oturumları yine de elle başlatabilirsiniz.';
+
+  @override
+  String get flipIntroTitle2 => 'Kaldırınca odak duraklar';
+
+  @override
+  String get flipIntroBody2 =>
+      'Her kaldırma zamanlayıcıyı duraklatır ve sayılır. Telefonu geri koyunca devam eder.';
+
+  @override
+  String get flipIntroTitle3 => 'Neler sayılır';
+
+  @override
+  String get flipIntroBody3 =>
+      'İstatistiklere ve seriye yalnızca ekran aşağıdayken geçen süre yazılır. Molalarda çevirmek gerekmez. Katı modda telefonu geri koymak için 10 saniyeniz var, yoksa oturum başarısız olur.';
+
+  @override
+  String get flipIntroDone => 'Anladım';
+
+  @override
+  String get flipIntroSkip => 'Atla';
+
+  @override
+  String get flipIntroSetting => 'Çevirme nasıl çalışır';
+
+  @override
+  String get flipIntroSettingSubtitle => 'Sensör testli kısa tur';
+
+  @override
+  String get breakNoFlip => 'Mola verin, telefonu kullanabilirsiniz';
 }

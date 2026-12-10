@@ -2155,4 +2155,84 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get vipBenefitFreeze =>
       'Proteção de sequência: um dia perdido por semana é perdoado';
+
+  @override
+  String flipStartingIn(int seconds) {
+    return 'Começa em $seconds…';
+  }
+
+  @override
+  String pickupsCount(int count) {
+    return 'Levantadas: $count';
+  }
+
+  @override
+  String pickupsSummary(num count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.compact(
+      locale: localeName,
+    );
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Celular levantado $countString vezes',
+      one: 'Celular levantado uma vez',
+      zero: 'Celular nunca levantado',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get strictModeBadge => 'Modo estrito';
+
+  @override
+  String get restartSession => 'Começar de novo';
+
+  @override
+  String get flipIntroTitle1 => 'Vire o celular com a tela para baixo';
+
+  @override
+  String get flipIntroBody1 =>
+      'O timer só corre enquanto a tela está virada para a mesa. Experimente agora.';
+
+  @override
+  String get flipIntroSensorWaiting => 'Aguardando a virada…';
+
+  @override
+  String get flipIntroSensorOk =>
+      'O sensor funciona: o celular está com a tela para baixo';
+
+  @override
+  String get flipIntroNoSensor =>
+      'O sensor não responde (uma capa tipo carteira pode bloqueá-lo). Você ainda pode iniciar sessões manualmente.';
+
+  @override
+  String get flipIntroTitle2 => 'Levantou, o foco pausa';
+
+  @override
+  String get flipIntroBody2 =>
+      'Cada vez que você levanta o celular, o timer pausa e isso é contado. Vire de volta e ele continua.';
+
+  @override
+  String get flipIntroTitle3 => 'O que conta';
+
+  @override
+  String get flipIntroBody3 =>
+      'Só o tempo com a tela para baixo vai para as estatísticas e a sequência. Pausas não exigem virar. No modo estrito você tem 10 segundos para devolver o celular, ou a sessão falha.';
+
+  @override
+  String get flipIntroDone => 'Entendi';
+
+  @override
+  String get flipIntroSkip => 'Pular';
+
+  @override
+  String get flipIntroSetting => 'Como funciona a virada';
+
+  @override
+  String get flipIntroSettingSubtitle => 'Um tour rápido com teste do sensor';
+
+  @override
+  String get breakNoFlip => 'Descanse: pode usar o celular';
 }

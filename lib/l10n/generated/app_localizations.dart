@@ -3865,6 +3865,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Streak freeze: one missed day a week is forgiven'**
   String get vipBenefitFreeze;
+
+  /// No description provided for @flipStartingIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting in {seconds}…'**
+  String flipStartingIn(int seconds);
+
+  /// No description provided for @pickupsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickups: {count}'**
+  String pickupsCount(int count);
+
+  /// No description provided for @pickupsSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Phone never picked up} =1{Phone picked up once} other{Phone picked up {count} times}}'**
+  String pickupsSummary(num count);
+
+  /// No description provided for @strictModeBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Strict mode'**
+  String get strictModeBadge;
+
+  /// No description provided for @restartSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Start again'**
+  String get restartSession;
+
+  /// No description provided for @flipIntroTitle1.
+  ///
+  /// In en, this message translates to:
+  /// **'Put the phone face down'**
+  String get flipIntroTitle1;
+
+  /// No description provided for @flipIntroBody1.
+  ///
+  /// In en, this message translates to:
+  /// **'The timer runs only while the screen faces the table. Try it now.'**
+  String get flipIntroBody1;
+
+  /// No description provided for @flipIntroSensorWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the flip…'**
+  String get flipIntroSensorWaiting;
+
+  /// No description provided for @flipIntroSensorOk.
+  ///
+  /// In en, this message translates to:
+  /// **'Sensor works — the phone is face down'**
+  String get flipIntroSensorOk;
+
+  /// No description provided for @flipIntroNoSensor.
+  ///
+  /// In en, this message translates to:
+  /// **'The sensor isn\'t answering (a folio case can block it). You can still start sessions by hand.'**
+  String get flipIntroNoSensor;
+
+  /// No description provided for @flipIntroTitle2.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick it up — focus pauses'**
+  String get flipIntroTitle2;
+
+  /// No description provided for @flipIntroBody2.
+  ///
+  /// In en, this message translates to:
+  /// **'Every pickup pauses the timer and is counted. Put the phone back down and it goes on.'**
+  String get flipIntroBody2;
+
+  /// No description provided for @flipIntroTitle3.
+  ///
+  /// In en, this message translates to:
+  /// **'What counts'**
+  String get flipIntroTitle3;
+
+  /// No description provided for @flipIntroBody3.
+  ///
+  /// In en, this message translates to:
+  /// **'Only face-down time goes to your stats and streak. Breaks don\'t need a flip. In strict mode you have 10 seconds to put the phone back, or the session fails.'**
+  String get flipIntroBody3;
+
+  /// No description provided for @flipIntroDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get flipIntroDone;
+
+  /// No description provided for @flipIntroSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get flipIntroSkip;
+
+  /// No description provided for @flipIntroSetting.
+  ///
+  /// In en, this message translates to:
+  /// **'How flipping works'**
+  String get flipIntroSetting;
+
+  /// No description provided for @flipIntroSettingSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A short tour with a sensor test'**
+  String get flipIntroSettingSubtitle;
+
+  /// No description provided for @breakNoFlip.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a break — you can use the phone'**
+  String get breakNoFlip;
 }
 
 class _AppLocalizationsDelegate

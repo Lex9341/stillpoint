@@ -2180,4 +2180,86 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get vipBenefitFreeze =>
       'Защита серии: один пропуск в неделю прощается';
+
+  @override
+  String flipStartingIn(int seconds) {
+    return 'Старт через $seconds…';
+  }
+
+  @override
+  String pickupsCount(int count) {
+    return 'Поднятий: $count';
+  }
+
+  @override
+  String pickupsSummary(num count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.compact(
+      locale: localeName,
+    );
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Телефон подняли $countString раза',
+      many: 'Телефон подняли $countString раз',
+      few: 'Телефон подняли $countString раза',
+      one: 'Телефон подняли $countString раз',
+      zero: 'Телефон ни разу не поднимали',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get strictModeBadge => 'Строгий режим';
+
+  @override
+  String get restartSession => 'Начать заново';
+
+  @override
+  String get flipIntroTitle1 => 'Положите телефон экраном вниз';
+
+  @override
+  String get flipIntroBody1 =>
+      'Таймер идёт, только пока экран смотрит в стол. Попробуйте прямо сейчас.';
+
+  @override
+  String get flipIntroSensorWaiting => 'Ждём переворота…';
+
+  @override
+  String get flipIntroSensorOk =>
+      'Датчик работает — телефон лежит экраном вниз';
+
+  @override
+  String get flipIntroNoSensor =>
+      'Датчик не отвечает (его может закрывать чехол-книжка). Сессии можно запускать вручную.';
+
+  @override
+  String get flipIntroTitle2 => 'Подняли — фокус на паузе';
+
+  @override
+  String get flipIntroBody2 =>
+      'Каждый подъём ставит таймер на паузу и засчитывается. Положите телефон обратно — время пойдёт дальше.';
+
+  @override
+  String get flipIntroTitle3 => 'Что засчитывается';
+
+  @override
+  String get flipIntroBody3 =>
+      'В статистику и серию идёт только время лицом вниз. Перерывы переворота не требуют. В строгом режиме есть 10 секунд, чтобы вернуть телефон, иначе сессия провалится.';
+
+  @override
+  String get flipIntroDone => 'Понятно';
+
+  @override
+  String get flipIntroSkip => 'Пропустить';
+
+  @override
+  String get flipIntroSetting => 'Как работает переворот';
+
+  @override
+  String get flipIntroSettingSubtitle => 'Короткий тур с проверкой датчика';
+
+  @override
+  String get breakNoFlip => 'Отдохните — телефон можно взять';
 }

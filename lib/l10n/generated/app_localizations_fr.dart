@@ -2171,4 +2171,86 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get vipBenefitFreeze =>
       'Protection de série : un jour manqué par semaine est pardonné';
+
+  @override
+  String flipStartingIn(int seconds) {
+    return 'Début dans $seconds…';
+  }
+
+  @override
+  String pickupsCount(int count) {
+    return 'Reprises en main : $count';
+  }
+
+  @override
+  String pickupsSummary(num count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.compact(
+      locale: localeName,
+    );
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Téléphone repris $countString fois',
+      one: 'Téléphone repris une fois',
+      zero: 'Téléphone jamais repris',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get strictModeBadge => 'Mode strict';
+
+  @override
+  String get restartSession => 'Recommencer';
+
+  @override
+  String get flipIntroTitle1 => 'Posez le téléphone écran vers le bas';
+
+  @override
+  String get flipIntroBody1 =>
+      'Le minuteur ne tourne que lorsque l’écran est face à la table. Essayez maintenant.';
+
+  @override
+  String get flipIntroSensorWaiting => 'En attente du retournement…';
+
+  @override
+  String get flipIntroSensorOk =>
+      'Le capteur fonctionne : le téléphone est face cachée';
+
+  @override
+  String get flipIntroNoSensor =>
+      'Le capteur ne répond pas (un étui à rabat peut le masquer). Vous pouvez toujours lancer les sessions à la main.';
+
+  @override
+  String get flipIntroTitle2 => 'Le reprendre met en pause';
+
+  @override
+  String get flipIntroBody2 =>
+      'Chaque reprise en main met le minuteur en pause et est comptée. Reposez le téléphone et il repart.';
+
+  @override
+  String get flipIntroTitle3 => 'Ce qui compte';
+
+  @override
+  String get flipIntroBody3 =>
+      'Seul le temps face cachée compte pour vos statistiques et votre série. Les pauses n’exigent pas de retourner le téléphone. En mode strict, vous avez 10 secondes pour le reposer, sinon la session échoue.';
+
+  @override
+  String get flipIntroDone => 'Compris';
+
+  @override
+  String get flipIntroSkip => 'Passer';
+
+  @override
+  String get flipIntroSetting => 'Comment marche le retournement';
+
+  @override
+  String get flipIntroSettingSubtitle =>
+      'Une courte visite avec test du capteur';
+
+  @override
+  String get breakNoFlip =>
+      'Faites une pause : vous pouvez prendre le téléphone';
 }

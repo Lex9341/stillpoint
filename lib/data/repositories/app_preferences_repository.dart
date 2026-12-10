@@ -25,6 +25,7 @@ class AppPreferencesRepository extends ChangeNotifier {
   static const _lastTimerMinutesKey = 'last_timer_minutes';
   static const _reviewRequestedKey = 'review_requested';
   static const _exactAlarmPromptKey = 'exact_alarm_prompt_shown';
+  static const _flipIntroSeenKey = 'flip_intro_seen';
   static const _seenAchievementsKey = 'seen_achievements';
 
   SharedPreferences? _preferences;
@@ -46,6 +47,13 @@ class AppPreferencesRepository extends ChangeNotifier {
   /// [strictGraceSeconds] fails the session and its time is lost.
   bool strictModeEnabled = false;
   static const strictGraceSeconds = 10;
+
+  /// Face down this long before a flip session starts: putting the phone
+  /// down for a moment (or a wobble while lowering it) is not a start.
+  static const flipArmSeconds = 3;
+
+  /// The three-step flip tour (with a sensor test) was shown.
+  bool flipIntroSeen = false;
 
   /// Background sound during focus (VIP).
   AmbientSound ambientSound = AmbientSound.off;
@@ -110,6 +118,7 @@ class AppPreferencesRepository extends ChangeNotifier {
     exactAlarmPromptShown =
         preferences.getBool(_exactAlarmPromptKey) ?? exactAlarmPromptShown;
     seenAchievements = preferences.getStringList(_seenAchievementsKey)?.toSet();
+    flipIntroSeen = preferences.getBool(_flipIntroSeenKey) ?? flipIntroSeen;
     notifyListeners();
   }
 
@@ -202,6 +211,11 @@ class AppPreferencesRepository extends ChangeNotifier {
   Future<void> markReviewRequested() async {
     reviewRequested = true;
     await _requirePreferences().setBool(_reviewRequestedKey, true);
+  }
+
+  Future<void> markFlipIntroSeen() async {
+    flipIntroSeen = true;
+    await _requirePreferences().setBool(_flipIntroSeenKey, true);
   }
 
   Future<void> markExactAlarmPromptShown() async {

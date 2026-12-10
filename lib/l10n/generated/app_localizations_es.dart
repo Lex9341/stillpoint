@@ -2163,4 +2163,85 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get vipBenefitFreeze =>
       'Protección de racha: se perdona un día perdido por semana';
+
+  @override
+  String flipStartingIn(int seconds) {
+    return 'Empieza en $seconds…';
+  }
+
+  @override
+  String pickupsCount(int count) {
+    return 'Levantamientos: $count';
+  }
+
+  @override
+  String pickupsSummary(num count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.compact(
+      locale: localeName,
+    );
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Levantaste el móvil $countString veces',
+      one: 'Levantaste el móvil una vez',
+      zero: 'No levantaste el móvil',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get strictModeBadge => 'Modo estricto';
+
+  @override
+  String get restartSession => 'Empezar de nuevo';
+
+  @override
+  String get flipIntroTitle1 => 'Pon el móvil boca abajo';
+
+  @override
+  String get flipIntroBody1 =>
+      'El temporizador solo corre mientras la pantalla mira a la mesa. Pruébalo ahora.';
+
+  @override
+  String get flipIntroSensorWaiting => 'Esperando el giro…';
+
+  @override
+  String get flipIntroSensorOk =>
+      'El sensor funciona: el móvil está boca abajo';
+
+  @override
+  String get flipIntroNoSensor =>
+      'El sensor no responde (una funda tipo libro puede taparlo). Puedes iniciar las sesiones a mano.';
+
+  @override
+  String get flipIntroTitle2 => 'Si lo levantas, se pausa';
+
+  @override
+  String get flipIntroBody2 =>
+      'Cada vez que lo levantas, el temporizador se pausa y se cuenta. Vuelve a dejarlo boca abajo y sigue.';
+
+  @override
+  String get flipIntroTitle3 => 'Qué cuenta';
+
+  @override
+  String get flipIntroBody3 =>
+      'Solo el tiempo boca abajo cuenta para tus estadísticas y tu racha. Los descansos no necesitan girar el móvil. En modo estricto tienes 10 segundos para devolverlo o la sesión falla.';
+
+  @override
+  String get flipIntroDone => 'Entendido';
+
+  @override
+  String get flipIntroSkip => 'Omitir';
+
+  @override
+  String get flipIntroSetting => 'Cómo funciona el giro';
+
+  @override
+  String get flipIntroSettingSubtitle =>
+      'Un recorrido breve con prueba del sensor';
+
+  @override
+  String get breakNoFlip => 'Descansa: puedes usar el móvil';
 }

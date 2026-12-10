@@ -2138,4 +2138,82 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get vipBenefitFreeze =>
       'Pelindung runtunan: satu hari terlewat per minggu dimaafkan';
+
+  @override
+  String flipStartingIn(int seconds) {
+    return 'Mulai dalam $seconds…';
+  }
+
+  @override
+  String pickupsCount(int count) {
+    return 'Diangkat: $count';
+  }
+
+  @override
+  String pickupsSummary(num count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.compact(
+      locale: localeName,
+    );
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Ponsel diangkat $countString kali',
+      zero: 'Ponsel tidak pernah diangkat',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get strictModeBadge => 'Mode ketat';
+
+  @override
+  String get restartSession => 'Mulai lagi';
+
+  @override
+  String get flipIntroTitle1 => 'Telungkupkan ponsel';
+
+  @override
+  String get flipIntroBody1 =>
+      'Timer hanya berjalan saat layar menghadap meja. Coba sekarang.';
+
+  @override
+  String get flipIntroSensorWaiting => 'Menunggu ponsel ditelungkupkan…';
+
+  @override
+  String get flipIntroSensorOk => 'Sensor berfungsi — ponsel tertelungkup';
+
+  @override
+  String get flipIntroNoSensor =>
+      'Sensor tidak merespons (casing buku bisa menutupinya). Anda tetap bisa memulai sesi secara manual.';
+
+  @override
+  String get flipIntroTitle2 => 'Diangkat, fokus dijeda';
+
+  @override
+  String get flipIntroBody2 =>
+      'Setiap kali diangkat, timer dijeda dan dihitung. Telungkupkan lagi dan timer berlanjut.';
+
+  @override
+  String get flipIntroTitle3 => 'Apa yang dihitung';
+
+  @override
+  String get flipIntroBody3 =>
+      'Hanya waktu tertelungkup yang masuk ke statistik dan rangkaian. Istirahat tidak perlu dibalik. Di mode ketat Anda punya 10 detik untuk menaruh kembali ponsel, atau sesi gagal.';
+
+  @override
+  String get flipIntroDone => 'Mengerti';
+
+  @override
+  String get flipIntroSkip => 'Lewati';
+
+  @override
+  String get flipIntroSetting => 'Cara kerja membalik ponsel';
+
+  @override
+  String get flipIntroSettingSubtitle => 'Tur singkat dengan tes sensor';
+
+  @override
+  String get breakNoFlip => 'Istirahatlah — ponsel boleh dipakai';
 }

@@ -2145,4 +2145,83 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get vipBenefitFreeze => 'स्ट्रीक सुरक्षा: हफ़्ते में एक छूटा दिन माफ़';
+
+  @override
+  String flipStartingIn(int seconds) {
+    return '$seconds सेकंड में शुरू…';
+  }
+
+  @override
+  String pickupsCount(int count) {
+    return 'उठाया गया: $count';
+  }
+
+  @override
+  String pickupsSummary(num count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.compact(
+      locale: localeName,
+    );
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'फ़ोन $countString बार उठाया',
+      one: 'फ़ोन एक बार उठाया',
+      zero: 'फ़ोन एक बार भी नहीं उठाया',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get strictModeBadge => 'सख़्त मोड';
+
+  @override
+  String get restartSession => 'फिर से शुरू करें';
+
+  @override
+  String get flipIntroTitle1 => 'फ़ोन को स्क्रीन नीचे करके रखें';
+
+  @override
+  String get flipIntroBody1 =>
+      'टाइमर तभी चलता है जब स्क्रीन मेज़ की ओर हो। अभी आज़माएँ।';
+
+  @override
+  String get flipIntroSensorWaiting => 'फ़ोन पलटने का इंतज़ार…';
+
+  @override
+  String get flipIntroSensorOk => 'सेंसर काम कर रहा है — फ़ोन उल्टा रखा है';
+
+  @override
+  String get flipIntroNoSensor =>
+      'सेंसर जवाब नहीं दे रहा (फ़्लिप कवर उसे ढक सकता है)। आप फिर भी सत्र हाथ से शुरू कर सकते हैं।';
+
+  @override
+  String get flipIntroTitle2 => 'उठाया — फ़ोकस रुका';
+
+  @override
+  String get flipIntroBody2 =>
+      'हर बार उठाने पर टाइमर रुकता है और गिना जाता है। फ़ोन वापस रखें, टाइमर चलता रहेगा।';
+
+  @override
+  String get flipIntroTitle3 => 'क्या गिना जाता है';
+
+  @override
+  String get flipIntroBody3 =>
+      'आँकड़ों और लगातार दिनों में सिर्फ़ उल्टा रखा समय गिना जाता है। ब्रेक में पलटना ज़रूरी नहीं। सख़्त मोड में फ़ोन वापस रखने के लिए 10 सेकंड हैं, वरना सत्र विफल हो जाता है।';
+
+  @override
+  String get flipIntroDone => 'समझ गया';
+
+  @override
+  String get flipIntroSkip => 'छोड़ें';
+
+  @override
+  String get flipIntroSetting => 'फ़ोन पलटना कैसे काम करता है';
+
+  @override
+  String get flipIntroSettingSubtitle => 'सेंसर जाँच के साथ छोटा परिचय';
+
+  @override
+  String get breakNoFlip => 'आराम करें — फ़ोन इस्तेमाल कर सकते हैं';
 }

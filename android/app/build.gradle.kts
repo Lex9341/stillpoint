@@ -31,6 +31,13 @@ android {
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+        manifestPlaceholders["appLabel"] = "Stillpoint"
+        // QA copy next to the Play install on a real phone:
+        // flutter build apk --android-project-arg=qa=true
+        if (project.hasProperty("qa")) {
+            applicationIdSuffix = ".qa"
+            manifestPlaceholders["appLabel"] = "Stillpoint ТЕСТ"
+        }
     }
 
     signingConfigs {

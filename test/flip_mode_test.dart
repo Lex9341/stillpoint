@@ -101,6 +101,12 @@ void main() {
     await tester.pump();
   }
 
+  /// Face down and held there through the start countdown.
+  Future<void> flipDownAndStart(WidgetTester tester) async {
+    await flip(tester, down: true);
+    await elapse(tester, const Duration(seconds: 3));
+  }
+
   sessionTest('waits for a flip before starting, then starts face down', (
     tester,
   ) async {
@@ -114,9 +120,29 @@ void main() {
     expect(findClock('10:00'), findsOneWidget);
 
     await flip(tester, down: true);
+    expect(find.text('Starting in 3…'), findsOneWidget);
+    await elapse(tester, const Duration(seconds: 1));
+    expect(find.text('Starting in 2…'), findsOneWidget);
+    await elapse(tester, const Duration(seconds: 2));
+    expect(find.textContaining('Starting in'), findsNothing);
     expect(find.text('Flip your phone face down'), findsNothing);
     await elapse(tester, const Duration(seconds: 2));
     expect(findClock('09:58'), findsOneWidget);
+  });
+
+  sessionTest('lifting the phone during the start countdown cancels it', (
+    tester,
+  ) async {
+    final run = await pumpSession(tester);
+    await flip(tester, down: true);
+    await elapse(tester, const Duration(seconds: 2));
+    await flip(tester, down: false);
+    await elapse(tester, const Duration(seconds: 5));
+    expect(run.status, RunStatus.ready);
+    expect(find.text('Flip your phone face down'), findsOneWidget);
+
+    await flipDownAndStart(tester);
+    expect(run.status, RunStatus.running);
   });
 
   sessionTest('leaving before the flip discards the session', (tester) async {
@@ -144,11 +170,12 @@ void main() {
     tester,
   ) async {
     final run = await pumpSession(tester);
-    await flip(tester, down: true);
+    await flipDownAndStart(tester);
     await elapse(tester, const Duration(seconds: 5));
 
     await flip(tester, down: false);
     expect(find.text('Phone picked up'), findsOneWidget);
+    expect(find.text('Pickups: 1'), findsOneWidget);
     await elapse(tester, const Duration(seconds: 10));
     expect(findClock('09:55'), findsOneWidget);
 
@@ -225,7 +252,8 @@ void main() {
   ) async {
     AppPreferencesRepository.instance.strictModeEnabled = true;
     final run = await pumpSession(tester);
-    await flip(tester, down: true);
+    expect(find.text('Strict mode'), findsOneWidget);
+    await flipDownAndStart(tester);
     await elapse(tester, const Duration(seconds: 5));
 
     await flip(tester, down: false);
@@ -246,7 +274,7 @@ void main() {
   ) async {
     AppPreferencesRepository.instance.strictModeEnabled = true;
     final run = await pumpSession(tester);
-    await flip(tester, down: true);
+    await flipDownAndStart(tester);
     await elapse(tester, const Duration(seconds: 30));
 
     await flip(tester, down: false);
@@ -262,6 +290,15 @@ void main() {
     final session = jsonDecode(saved.single) as Map<String, dynamic>;
     expect(session['completedSeconds'], 0);
     expect(session['isFinished'], isFalse);
+
+    // "Start again": the same session, waiting for the flip.
+    await tester.tap(find.text('Start again'));
+    await tester.pumpAndSettle();
+    expect(TimerHub.instance.byId(run.id), isNull);
+    final fresh = TimerHub.instance.runs.single as ProgramRun;
+    expect(fresh.status, RunStatus.ready);
+    expect(fresh.tag, '@study');
+    expect(find.text('Flip your phone face down'), findsOneWidget);
     AppPreferencesRepository.instance.strictModeEnabled = false;
   });
 
@@ -272,7 +309,7 @@ void main() {
     addTearDown(() => FlipDetector.instance.debugWorksInBackground = null);
     await pumpSession(tester);
     expect(wakelock, isNot(contains(true)));
-    await flip(tester, down: true);
+    await flipDownAndStart(tester);
     await elapse(tester, const Duration(seconds: 2));
     expect(findClock('09:58'), findsOneWidget);
   });
