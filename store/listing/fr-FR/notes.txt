@@ -2,3 +2,4 @@
 • Mode strict : téléphone repris ? 10 secondes pour le reposer, sinon la séance échoue.
 • Le mode retournement fonctionne écran éteint et économise la batterie.
 • VIP : carte de l'année, rapport mensuel, sons de concentration (pluie, vagues, cheminée, bruit) et protection de série.
+• Retournement plus clair : départ après 3 secondes, compteur de reprises et courte visite avec test du capteur.

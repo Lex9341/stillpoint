@@ -8,6 +8,10 @@
 - **VIP now includes** a year heatmap and a monthly CSV report, focus sounds (rain, waves, fireplace, brown and pink noise) that play only during focus, and streak freeze (one missed day a week is forgiven).
 - Built on stable Flutter 3.50 / Dart 3.14 instead of a dev SDK; release builds are an obfuscated AAB plus per-CPU APKs (`tool/build_release.sh`), about 25 MB per phone instead of 66 MB.
 - README, privacy policy and in-app privacy text updated for the background sensor service.
+- **Flip states you can read at a glance** (timer design report): the session starts after 3 s face down (lifting cancels it), the pause screen and the session summary show the pickup count, strict mode has a lock badge and a coral countdown ring, a failed session offers "Start again", and each state has its own haptic.
+- **Phase colors shared by every mode**: paused amber, failed coral, done green, and a long break that no longer looks like a short one; contrast-tested in all 13 themes.
+- **Flip tour**: three steps with a live sensor test before the first flip session (and from Settings); an honest message when the sensor doesn't answer. Breaks say the phone is free.
+- VIP is now called "Stillpoint VIP" in Google Play. Build code 18 (17 was an unreleased internal draft).
 
 ## Earlier (unreleased in 1.3.x)
 

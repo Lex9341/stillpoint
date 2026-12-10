@@ -2,3 +2,4 @@
 • Strenger Modus: Nach dem Aufheben hast du 10 Sekunden, sonst scheitert die Sitzung.
 • Der Umdrehen-Modus funktioniert bei ausgeschaltetem Bildschirm und spart Akku.
 • VIP: Jahres-Heatmap, Monatsbericht, Fokus-Klänge (Regen, Wellen, Kamin, Rauschen) und Serienschutz.
+• Klareres Umdrehen: Start nach 3 Sekunden, Zähler fürs Aufnehmen und eine kurze Tour mit Sensortest.

@@ -2,3 +2,4 @@
 • Modo estricto: si levantas el teléfono tienes 10 segundos para dejarlo, o la sesión falla.
 • El modo volteo funciona con la pantalla apagada y ahorra batería.
 • VIP: mapa del año, informe mensual, sonidos de enfoque (lluvia, olas, chimenea, ruido) y protección de racha.
+• Giro más claro: inicio a los 3 segundos, contador de levantamientos y un breve recorrido con prueba del sensor.

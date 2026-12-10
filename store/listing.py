@@ -35,7 +35,8 @@ L["en"] = dict(
     notes="""• New name: Flip Focus is now Stillpoint, with a new icon.
 • Strict mode: pick up the phone and you have 10 seconds to put it back, or the session fails.
 • Flip mode works with the screen off, so it saves battery.
-• VIP: year heatmap, monthly report, focus sounds (rain, waves, fireplace, noise) and streak freeze.""",
+• VIP: year heatmap, monthly report, focus sounds (rain, waves, fireplace, noise) and streak freeze.
+• Clearer flip: a 3-second start, a pickup counter and a short tour with a sensor test.""",
     full="""Put your phone face down and get to work. Stillpoint is a simple, honest focus timer: it starts when you flip the phone over and pauses the moment you pick it up.
 
 FLIP TO FOCUS
@@ -98,7 +99,8 @@ L["ru"] = dict(
     notes="""• Новое имя: Flip Focus теперь Stillpoint, с новой иконкой.
 • Строгий режим: подняли телефон — есть 10 секунд, чтобы вернуть его, иначе сессия провалена.
 • Режим переворота работает при выключенном экране и бережёт батарею.
-• VIP: карта года, отчёт по месяцам, звуки фокуса (дождь, волны, камин, шум) и защита серии.""",
+• VIP: карта года, отчёт по месяцам, звуки фокуса (дождь, волны, камин, шум) и защита серии.
+• Понятнее переворот: старт через 3 секунды, счётчик подъёмов и короткий тур с проверкой датчика.""",
     full="""Положите телефон экраном вниз — и за работу. Stillpoint — простой и честный таймер фокуса: отсчёт начинается, когда вы переворачиваете телефон, и встаёт на паузу, стоит его поднять.
 
 ПЕРЕВЕРНИ И ФОКУСИРУЙСЯ
@@ -161,7 +163,8 @@ L["de"] = dict(
     notes="""• Neuer Name: Aus Flip Focus wird Stillpoint, mit neuem Symbol.
 • Strenger Modus: Nach dem Aufheben hast du 10 Sekunden, sonst scheitert die Sitzung.
 • Der Umdrehen-Modus funktioniert bei ausgeschaltetem Bildschirm und spart Akku.
-• VIP: Jahres-Heatmap, Monatsbericht, Fokus-Klänge (Regen, Wellen, Kamin, Rauschen) und Serienschutz.""",
+• VIP: Jahres-Heatmap, Monatsbericht, Fokus-Klänge (Regen, Wellen, Kamin, Rauschen) und Serienschutz.
+• Klareres Umdrehen: Start nach 3 Sekunden, Zähler fürs Aufnehmen und eine kurze Tour mit Sensortest.""",
     full="""Leg dein Handy mit dem Display nach unten und leg los. Stillpoint ist ein einfacher, ehrlicher Fokus-Timer: Er startet, wenn du das Handy umdrehst, und pausiert, sobald du es aufhebst.
 
 UMDREHEN UND FOKUSSIEREN
@@ -222,7 +225,8 @@ L["es"] = dict(
     notes="""• Nuevo nombre: Flip Focus ahora es Stillpoint, con un icono nuevo.
 • Modo estricto: si levantas el teléfono tienes 10 segundos para dejarlo, o la sesión falla.
 • El modo volteo funciona con la pantalla apagada y ahorra batería.
-• VIP: mapa del año, informe mensual, sonidos de enfoque (lluvia, olas, chimenea, ruido) y protección de racha.""",
+• VIP: mapa del año, informe mensual, sonidos de enfoque (lluvia, olas, chimenea, ruido) y protección de racha.
+• Giro más claro: inicio a los 3 segundos, contador de levantamientos y un breve recorrido con prueba del sensor.""",
     full="""Pon el teléfono boca abajo y ponte a trabajar. Stillpoint es un temporizador de enfoque simple y honesto: empieza cuando volteas el teléfono y se pausa en cuanto lo levantas.
 
 VOLTEA Y ENFÓCATE
@@ -283,7 +287,8 @@ L["fr"] = dict(
     notes="""• Nouveau nom : Flip Focus devient Stillpoint, avec une nouvelle icône.
 • Mode strict : téléphone repris ? 10 secondes pour le reposer, sinon la séance échoue.
 • Le mode retournement fonctionne écran éteint et économise la batterie.
-• VIP : carte de l'année, rapport mensuel, sons de concentration (pluie, vagues, cheminée, bruit) et protection de série.""",
+• VIP : carte de l'année, rapport mensuel, sons de concentration (pluie, vagues, cheminée, bruit) et protection de série.
+• Retournement plus clair : départ après 3 secondes, compteur de reprises et courte visite avec test du capteur.""",
     full="""Posez votre téléphone écran vers le bas et au travail. Stillpoint est un minuteur de concentration simple et honnête : il démarre quand vous retournez le téléphone et se met en pause dès que vous le reprenez.
 
 RETOURNEZ ET CONCENTREZ-VOUS
@@ -344,7 +349,8 @@ L["pt"] = dict(
     notes="""• Novo nome: Flip Focus agora é Stillpoint, com ícone novo.
 • Modo rigoroso: pegou o celular? 10 segundos para devolver, ou a sessão falha.
 • O modo virar funciona com a tela desligada e economiza bateria.
-• VIP: mapa do ano, relatório mensal, sons de foco (chuva, ondas, lareira, ruído) e proteção de sequência.""",
+• VIP: mapa do ano, relatório mensal, sons de foco (chuva, ondas, lareira, ruído) e proteção de sequência.
+• Virada mais clara: início em 3 segundos, contador de levantadas e um tour rápido com teste do sensor.""",
     full="""Vire o celular para baixo e mãos à obra. Stillpoint é um timer de foco simples e honesto: começa quando você vira o celular e pausa assim que você o pega.
 
 VIRE E FOQUE
@@ -405,7 +411,8 @@ L["tr"] = dict(
     notes="""• Yeni ad: Flip Focus artık Stillpoint, yeni simgesiyle.
 • Katı mod: telefonu aldıysan geri bırakmak için 10 saniyen var, yoksa oturum başarısız olur.
 • Çevirme modu ekran kapalıyken de çalışır ve pil tasarrufu sağlar.
-• VIP: yıl ısı haritası, aylık rapor, odak sesleri (yağmur, dalga, şömine, gürültü) ve seri koruması.""",
+• VIP: yıl ısı haritası, aylık rapor, odak sesleri (yağmur, dalga, şömine, gürültü) ve seri koruması.
+• Daha net çevirme: 3 saniyede başlama, kaldırma sayacı ve sensör testli kısa tur.""",
     full="""Telefonu ekranı aşağı bakacak şekilde bırak ve işe koyul. Stillpoint basit ve dürüst bir odak zamanlayıcısıdır: telefonu çevirdiğinde başlar, eline aldığın anda durur.
 
 ÇEVİR VE ODAKLAN
@@ -466,7 +473,8 @@ L["id"] = dict(
     notes="""• Nama baru: Flip Focus kini Stillpoint, dengan ikon baru.
 • Mode ketat: ponsel diangkat? Ada 10 detik untuk meletakkannya lagi, atau sesi gagal.
 • Mode balik bekerja saat layar mati dan menghemat baterai.
-• VIP: peta tahunan, laporan bulanan, suara fokus (hujan, ombak, perapian, derau) dan pelindung runtunan.""",
+• VIP: peta tahunan, laporan bulanan, suara fokus (hujan, ombak, perapian, derau) dan pelindung runtunan.
+• Membalik lebih jelas: mulai dalam 3 detik, penghitung angkat, dan tur singkat dengan tes sensor.""",
     full="""Telungkupkan ponselmu dan mulai bekerja. Stillpoint adalah timer fokus yang sederhana dan jujur: mulai saat kamu membalik ponsel dan berhenti begitu kamu mengangkatnya.
 
 BALIK DAN FOKUS
@@ -527,7 +535,8 @@ L["hi"] = dict(
     notes="""• नया नाम: Flip Focus अब Stillpoint है, नए आइकन के साथ।
 • सख़्त मोड: फ़ोन उठाया? वापस रखने के लिए 10 सेकंड, वरना सत्र विफल।
 • फ़्लिप मोड स्क्रीन बंद होने पर भी काम करता है और बैटरी बचाता है।
-• VIP: साल का हीटमैप, मासिक रिपोर्ट, फ़ोकस ध्वनियाँ (बारिश, लहरें, अलाव, नॉइज़) और स्ट्रीक सुरक्षा।""",
+• VIP: साल का हीटमैप, मासिक रिपोर्ट, फ़ोकस ध्वनियाँ (बारिश, लहरें, अलाव, नॉइज़) और स्ट्रीक सुरक्षा।
+• पलटना अब और साफ़: 3 सेकंड में शुरुआत, उठाने की गिनती और सेंसर जाँच वाला छोटा परिचय।""",
     full="""फ़ोन को उल्टा रखें और काम शुरू करें। Stillpoint एक सरल और ईमानदार फ़ोकस टाइमर है: फ़ोन पलटते ही शुरू होता है और उठाते ही रुक जाता है।
 
 पलटें और फ़ोकस करें
@@ -588,7 +597,8 @@ L["zh"] = dict(
     notes="""• 新名字：Flip Focus 更名为 Stillpoint，并换上新图标。
 • 严格模式：拿起手机后有 10 秒放回，否则本次专注失败。
 • 翻转模式在熄屏时也能工作，更省电。
-• VIP：年度热力图、月度报告、专注背景音（雨声、海浪、壁炉、噪音）和连续天数保护。""",
+• VIP：年度热力图、月度报告、专注背景音（雨声、海浪、壁炉、噪音）和连续天数保护。
+• 翻转更清晰：3 秒后开始、拿起次数统计，以及带传感器测试的简短介绍。""",
     full="""把手机屏幕朝下放好，开始工作。Stillpoint 是一款简单、诚实的专注计时器：翻转手机即开始，拿起手机即暂停。
 
 翻转即专注

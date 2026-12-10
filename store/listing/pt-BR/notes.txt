@@ -2,3 +2,4 @@
 • Modo rigoroso: pegou o celular? 10 segundos para devolver, ou a sessão falha.
 • O modo virar funciona com a tela desligada e economiza bateria.
 • VIP: mapa do ano, relatório mensal, sons de foco (chuva, ondas, lareira, ruído) e proteção de sequência.
+• Virada mais clara: início em 3 segundos, contador de levantadas e um tour rápido com teste do sensor.
