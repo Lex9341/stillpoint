@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Exported files are named `stillpoint-history-….csv` and `stillpoint-timers-….json` (were `flip-focus-…`). Old files still import.
+
 ## v1.4.0
 
 - **Renamed to Stillpoint** (`com.akiro.stillpoint`): "Flip Focus" was too close to an existing "Focus Flip" app. Timer files exported by Flip Focus still import.

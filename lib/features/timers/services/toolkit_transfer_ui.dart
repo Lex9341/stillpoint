@@ -78,7 +78,7 @@ Future<void> exportHistoryCsv(BuildContext context) async {
   await _guard(
     context,
     () => shareFile(
-      'flip-focus-history-${_stamp()}.csv',
+      'stillpoint-history-${_stamp()}.csv',
       Uint8List.fromList(utf8.encode(csv)),
       'text/csv',
     ),
@@ -96,7 +96,7 @@ Future<void> exportToolkit(BuildContext context) async {
   await _guard(
     context,
     () => shareFile(
-      'flip-focus-timers-${_stamp()}.json',
+      'stillpoint-timers-${_stamp()}.json',
       Uint8List.fromList(utf8.encode(json)),
       'application/json',
     ),
