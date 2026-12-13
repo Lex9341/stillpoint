@@ -1,39 +1,87 @@
+<div align="center">
+
+<img src="docs/images/icon.png" width="112" alt="Stillpoint icon">
+
 # Stillpoint
 
-Stillpoint (formerly Flip Focus) is a Flutter focus timer built around one
-habit: put the phone face down and leave it there. It works fully offline;
-an account is optional.
+**Flip the phone. Find your focus.**
 
-Google Play id: `com.FlipFocus.Akiro` (kept from Flip Focus so the app updates in place) · version 1.4.0.
+A quiet, honest focus timer: put your phone face down and it starts,
+pick it up and it pauses. Offline, no account, no ads, no subscription.
 
-## What it does
+<a href="https://play.google.com/store/apps/details?id=com.FlipFocus.Akiro"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" height="72" alt="Get it on Google Play"></a>
 
-- **Flip to focus.** A session starts when the phone lies face down and
-  pauses when it is picked up. On Android a foreground service reads the
-  accelerometer, so this works with the screen off (no need to keep the
-  screen lit). Detection uses the share of gravity on the screen axis, so a
-  slanted desk still counts as face down; readings while the phone moves are
-  ignored.
-- **Strict mode** (Settings). A pickup starts a 10-second countdown, shown
-  in the app and as a notification. If the phone isn't face down again in
-  time, the session fails: its time doesn't count toward stats or streaks.
-- **Timers:** countdown, Pomodoro, intervals, stopwatch with laps, several
-  timers at once, a program editor and a library of saved programs.
-- **Stats:** today, 7 days, month, all time, best day, streaks, 30-day chart,
-  labels, achievements, a shareable week card, history with delete and
-  JSON export/import.
-- **VIP** (one-time Google Play purchase): year heatmap and a monthly CSV
-  report, focus sounds (rain, waves, fireplace, brown and pink noise) that
-  play only during focus, streak freeze (one missed day per week is
-  forgiven), premium themes, extra sounds, unlimited labels.
-- 11 languages: en, ru, de, es, fr, pt, tr, id, hi, uz, zh.
-- Home-screen widget, daily reminder, daily goal.
+![Version](https://img.shields.io/badge/version-1.4.0-CCFF33?style=flat-square&labelColor=15170F)
+![Platform](https://img.shields.io/badge/platform-Android-CCFF33?style=flat-square&labelColor=15170F&logo=android&logoColor=white)
+![Flutter](https://img.shields.io/badge/Flutter-3.50-CCFF33?style=flat-square&labelColor=15170F&logo=flutter&logoColor=white)
+![Languages](https://img.shields.io/badge/languages-11-CCFF33?style=flat-square&labelColor=15170F)
+![Offline](https://img.shields.io/badge/offline-first-CCFF33?style=flat-square&labelColor=15170F)
 
-Optional accounts and sync need the separate `platform-server` backend and
-are hidden in builds that don't set `API_BASE_URL` (see
-`lib/data/network/api_client.dart`).
+<sub>Formerly <b>Flip Focus</b>.</sub>
 
-## Develop
+</div>
+
+<p align="center">
+  <img src="docs/images/screen-1.jpg" width="19%" alt="Flip to focus">
+  <img src="docs/images/screen-2.jpg" width="19%" alt="Strict mode">
+  <img src="docs/images/screen-3.jpg" width="19%" alt="Timer modes">
+  <img src="docs/images/screen-4.jpg" width="19%" alt="Stats">
+  <img src="docs/images/screen-5.jpg" width="19%" alt="VIP year heatmap">
+</p>
+
+## Why Stillpoint
+
+| | |
+|---|---|
+| 📱 **Flip to focus** | Face down starts the session after 3 s, picking the phone up pauses it. Works with the screen off. |
+| 🔒 **Strict mode** | Picked it up? 10 seconds to put it back, or the session fails and its time doesn't count. |
+| ⏱ **Every timer in one place** | Pomodoro, countdown, intervals, stopwatches with laps, programs and quick presets. |
+| 📊 **Honest stats** | Only face-down time counts. Pickups are shown as a mirror of your attention, not a penalty. |
+| 🕊 **Private by design** | Fully offline, no account, no analytics, no tracking, no ads. |
+| 💎 **VIP once, not monthly** | One purchase unlocks the year heatmap, CSV report, focus sounds and streak freeze. Flip and strict mode stay free. |
+
+## Features
+
+**Focus**
+- Flip mode with a 3-second start countdown, pickup counter and a short tour with a live sensor test
+- Strict mode with a countdown ring and a notification, plus "Start again" after a failed session
+- Breaks never need a flip; each state has its own color, text and vibration
+
+**Timers**
+- Pomodoro (focus, short and long breaks), countdown, intervals with rounds
+- Several stopwatches at once with laps, best and worst lap highlighted
+- Program editor, saved library, quick presets
+
+**Habit and stats**
+- Daily goal ring, streaks and a gentle daily reminder
+- Today / week / month / all-time totals, best day, 30-day chart, labels
+- 15 achievements, a shareable week card, home-screen widget
+- History export and import
+
+**VIP** (one-time purchase in Google Play)
+- Year heatmap and monthly CSV report
+- Focus sounds: rain, waves, fireplace, brown and pink noise
+- Streak freeze, premium themes, extra sounds, unlimited labels
+
+**Languages:** English, Русский, Deutsch, Español, Français, Português, Türkçe,
+Bahasa Indonesia, हिन्दी, O‘zbek, 简体中文.
+
+## How flip mode works
+
+On Android a foreground service reads the accelerometer only during a focus
+session, so the screen can turn off. Face down is the share of gravity on the
+screen axis (so a slanted desk still counts), with a hold time and two
+thresholds so a bump on the desk does not flap the state. Readings while the
+phone is moving are ignored. The service stops as soon as the session ends.
+
+## Tech
+
+Flutter 3.50 (stable) · Dart 3.14 · Kotlin foreground service for the sensor ·
+`shared_preferences` storage · Google Play Billing · 230+ unit, widget and
+golden tests · WCAG contrast checks for all 13 themes.
+
+<details>
+<summary><b>Develop</b></summary>
 
 Requires the **stable** Flutter channel (3.50+, Dart 3.14+).
 
@@ -50,7 +98,21 @@ Linux sound playback uses GStreamer through `audioplayers`. On Arch Linux:
 sudo pacman -S --needed gstreamer gst-plugins-base gst-plugins-good gst-plugins-bad gst-plugins-ugly gst-libav
 ```
 
-## Store page
+Optional accounts and sync need the separate `platform-server` backend and
+are hidden in builds that don't set `API_BASE_URL`
+(see `lib/data/network/api_client.dart`).
+
+A QA copy that installs next to the Play version (`com.FlipFocus.Akiro.qa`,
+"Stillpoint ТЕСТ", billing disabled):
+
+```sh
+flutter build apk --release --target-platform android-arm64 --android-project-arg=qa=true
+```
+
+</details>
+
+<details>
+<summary><b>Store page</b></summary>
 
 Texts, screenshots and feature graphics for Google Play live in `store/`:
 
@@ -63,49 +125,46 @@ python3 store/make_store_assets.py    # captioned screenshots + feature graphics
 Icon sources: `store/brand/icon.svg` (render with rsvg-convert, then
 `dart run flutter_launcher_icons`).
 
-## Release build
+</details>
+
+<details>
+<summary><b>Release build</b></summary>
 
 ```sh
 tool/build_release.sh
 ```
 
-It runs analyze and tests, then builds:
+It runs analyze and tests, then builds the AAB for Google Play
+(`build/app/outputs/bundle/release/app-release.aab`, about 25 MB per phone)
+and per-CPU APKs for testers. Dart code is obfuscated: keep `build/symbols/`
+for each released version to read crash stack traces (`flutter symbolize`).
 
-- `build/app/outputs/bundle/release/app-release.aab`, which you upload to
-  Google Play. Play delivers only the phone's own CPU code (about 25 MB for
-  arm64), not the 66 MB universal APK.
-- per-CPU APKs for testers (`app-arm64-v8a-release.apk` fits almost every
-  modern phone).
+Never commit signing keys: `android/key.properties`, `*.jks` and `*.keystore`
+must stay private.
 
-Dart code is obfuscated. Keep `build/symbols/` for each released version to
-read crash stack traces (`flutter symbolize`).
+</details>
 
-Never commit signing keys: `android/key.properties`, `*.jks` and
-`*.keystore` must stay private.
+<details>
+<summary><b>Known limitations</b></summary>
 
-## Known limitations
-
-- Focus sounds are OGG Vorbis (seamless loops on Android, Linux). iOS can't
-  play OGG; convert them before an iOS release.
+- Focus sounds are OGG Vorbis; iOS can't play OGG, convert them before an iOS release.
 - On iOS flip mode still needs the screen on (no background sensor service).
-- The VIP purchase is checked with Google Play on the device. Server-side
-  verification exists in the sync code but needs the backend deployed.
-- Translations other than English and Russian have not been reviewed by
-  native speakers.
-- Some phone makers (Xiaomi, Huawei, some Samsung modes) stop background
-  services aggressively; if flip mode stops with the screen off, exempt the
-  app from battery optimization.
+- The VIP purchase is checked with Google Play on the device; server-side verification needs the backend deployed.
+- Translations other than English and Russian have not been reviewed by native speakers.
+- Some phone makers stop background services aggressively; if flip mode stops with the screen off, exempt the app from battery optimization.
+
+</details>
 
 ## Docs
 
-- [CHANGELOG.md](CHANGELOG.md)
-- [PRIVACY.md](PRIVACY.md)
-- [ROADMAP.md](ROADMAP.md), [BACKLOG.md](BACKLOG.md)
-- [MANUAL_QA.md](MANUAL_QA.md), [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md)
-- Old audit reports from the Flip Focus beta: `docs/archive/`
+[Changelog](CHANGELOG.md) · [Privacy policy](PRIVACY.md) · [Roadmap](ROADMAP.md) ·
+[Backlog](BACKLOG.md) · [Manual QA](MANUAL_QA.md) · [Release checklist](RELEASE_CHECKLIST.md)
 
-## Reporting bugs
+**Reporting bugs:** open an issue with the device model, Android version, app
+version, language, timer settings, whether flip/strict mode were on, steps,
+expected and actual result. Never attach signing files.
 
-Include the device model, Android version, app version, language, the timer
-settings, whether flip/strict mode were on, steps, expected and actual
-result. Never attach signing files.
+## License
+
+© 2026 akiro. All rights reserved: the source is public for viewing only,
+see [LICENSE](LICENSE).
